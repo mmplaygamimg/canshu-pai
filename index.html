@@ -244,6 +244,23 @@
 .workshop summary{padding:12px 0}
 .caseCards .framed{display:block;width:100%;height:auto;margin:5px auto}
 .caseCards .framed img{margin:0}
+.yiBox{max-width:480px;margin:auto}
+.yiBox .tabs,.yiAnswers{display:flex;flex-wrap:wrap;gap:6px}
+.yiBox .tabs button{padding:9px;font-size:14px}
+.yiWheel{position:relative;max-width:330px;aspect-ratio:300/280;margin:auto}
+.yiWheel svg{width:100%;display:block}
+.yiWheel button{position:absolute;transform:translate(-50%,-50%);width:17%;aspect-ratio:1;border-radius:50%;font-size:20px;border:1px solid #b99b69;background:#fbf5e7;padding:0}
+.yiBox button[aria-pressed=true],.yiAnswers button.on{background:#214b42;color:#fff;opacity:1}
+.yiKey{display:flex;justify-content:space-evenly;color:#205848;font-size:20px}
+.yiKey b+b{color:#ab432c}
+.yiGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.yiGrid button,.yiBuild button{background:#f9f4e7;border:1px solid #dcd1ba;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:8px;gap:4px}
+.yiGrid button{flex-direction:column}
+.yiGrid button[aria-pressed=true] small{color:#f8ecd1}
+.yiBuild{display:grid;gap:5px;margin-bottom:10px}
+.yiBox .yao{width:40px;margin:3px 6px;vertical-align:middle}
+.yiBuild .yao{height:auto}
+.yiBox a{color:#944a35}
 </style>
 <canvas></canvas><svg id="paper"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header><button class="brand" onclick="go(0)"><img class="brandMark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgODgiIGZpbGw9Im5vbmUiPgogPGcgc3Ryb2tlPSIjZmFmN2VlIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHJlY3QgeD0iMTAiIHk9IjE0IiB3aWR0aD0iNDMiIGhlaWdodD0iNjMiIHJ4PSI3IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjIgMzEuNSA0NS41KSIgZmlsbD0iI2I0OGI1MCIvPgogIDxyZWN0IHg9IjQ3IiB5PSIxNCIgd2lkdGg9IjQzIiBoZWlnaHQ9IjYzIiByeD0iNyIgdHJhbnNmb3JtPSJyb3RhdGUoMjIgNjguNSA0NS41KSIgZmlsbD0iIzM0Njc1YyIvPgogPC9nPgogPHBhdGggZD0ibTEwIDI5IDkgMjJtNzEtMjItOSAyMiIgc3Ryb2tlPSIjZmZmMWNlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogPHJlY3QgeD0iMjIiIHk9IjIiIHdpZHRoPSI1NiIgaGVpZ2h0PSI4NCIgcng9IjkiIGZpbGw9IiNmYWY3ZWUiLz4KIDxyZWN0IHg9IjI2IiB5PSI2IiB3aWR0aD0iNDgiIGhlaWdodD0iNzYiIHJ4PSI2IiBmaWxsPSIjZmZmOGU5IiBzdHJva2U9IiMxOTNmMzciIHN0cm9rZS13aWR0aD0iNCIvPgogPGNpcmNsZSBjeD0iNTIiIGN5PSIzMCIgcj0iMTEiIGZpbGw9IiNiZDQ4MmUiLz4KIDxwYXRoIGZpbGw9IiM3NDk1ODkiIGQ9Ik0yOCA1MiAzNiA0MFEzOCAzNyA0MCA0MEw0OSA1MSA2MSAzNlE2MyAzMyA2NSAzNkw3MiA0NlY2OEgyOFoiLz4KIDxwYXRoIGZpbGw9IiMxOTNmMzciIGQ9Ik0yNyA2MVEzMiA1NyA0MyA0M1E0NSA0MCA0NyA0M1E1NiA1NiA2NSA1OUw3MyA1NVY3NlE3MyA4MSA2NyA4MUgzM1EyNyA4MSAyNyA3NloiLz4KIDxwYXRoIGQ9Ik03MiA1M1E0MiA2MCA1MSA2NVE2MiA3MSAzOCA4MEg0OVE2OCA3MCA1NiA2NVE0OCA2MiA3MiA1M1oiIGZpbGw9IiNmZmYzZDUiLz4KPC9zdmc+Cg==" alt=""><span>参述牌</span></button><nav></nav><button id="help" onclick="guide()">使用指南</button></header><main></main><dialog></dialog>
@@ -508,7 +525,7 @@ function learn(k=chapter){
  const area=$('#course')
  if(k===6)return basics()
  if(!k)area.innerHTML=`<section class="tutorial"><div><span>零基础　·　已完成 ${completed.length} / 7 课</span><h2>从甲乙、子丑开始</h2><p>从生肖认地支，再看懂牌名里的五行。</p><button onclick="unitGo(unit)">${unit||completed.length?"继续学习":"开始第一课"}　→</button></div><div class=fan>${[11,1,2].map(n=>art(n)).join('')}</div></section>
- <div class="lineEntry"><button class="box" onclick="learn(4)"><small>看演示　›</small><h3>学取卦</h3>换牌看左右卦怎么变</button><button class="box" onclick="beginLineTest()"><small>随机 5 题　›</small><h3>取卦测试</h3>从认爻到读顺逆币</button></div><button class="outline" onclick="trialLesson()">模拟解牌 · 5 个案例，先解再对照</button><div class=modules>${[['认清单牌','50 张','看图辨方向，对照顺逆位'],['选择牌阵','14 种','看摆法，学会按牌位提问'],['看牌间关系','31 组','辨别同向的合、冲与刑'],['卦象与数字','进阶','学取卦、顺逆币与数字读法'],['随堂练习','自测','先想答案，再看依据']].map(([t,n,d],i)=>`<button class="box" onclick="learn(${i+1})"><small>${n}　›</small><h3>${t}</h3>${d}</button>`).join('')}<button class=box onclick="exampleLesson()"><small>示范　›</small><h3>三牌连读</h3>用副业问题学会串联牌义</button></div><p class=tip>课程依据资料库手册整理。案例和练习为教学示例，学习进度单独保存在当前浏览器。</p>`
+ <div class="lineEntry"><button class="box" onclick="yiOpen()"><small>点图练习　›</small><h3>五行生克</h3>顺着箭头找生克</button><button class="box" onclick="yiOpen(1)"><small>拼卦练习　›</small><h3>后天八卦九宫</h3>变一爻，认新卦</button></div><button class="outline" onclick="yiOpen(2)">易学练习与错题本</button><div class="lineEntry"><button class="box" onclick="learn(4)"><small>看演示　›</small><h3>学取卦</h3>换牌看左右卦怎么变</button><button class="box" onclick="beginLineTest()"><small>随机 5 题　›</small><h3>取卦测试</h3>从认爻到读顺逆币</button></div><button class="outline" onclick="trialLesson()">模拟解牌 · 5 个案例，先解再对照</button><div class=modules>${[['认清单牌','50 张','看图辨方向，对照顺逆位'],['选择牌阵','14 种','看摆法，学会按牌位提问'],['看牌间关系','31 组','辨别同向的合、冲与刑'],['卦象与数字','进阶','学取卦、顺逆币与数字读法'],['随堂练习','自测','先想答案，再看依据']].map(([t,n,d],i)=>`<button class="box" onclick="learn(${i+1})"><small>${n}　›</small><h3>${t}</h3>${d}</button>`).join('')}<button class=box onclick="exampleLesson()"><small>示范　›</small><h3>三牌连读</h3>用副业问题学会串联牌义</button></div><p class=tip>课程依据资料库手册整理。案例和练习为教学示例，学习进度单独保存在当前浏览器。</p>`
  else if(k<=3){
  let choices=k===1?families:k===3?[...new Set(rels.map((_,i)=>relGroup(i)))]:['1 张','3 张','4 张','5 张','6 张','7 张']
  area.innerHTML=`<p>${['','先看牌名和编号，再对照两个方向的含义。','选一个问题，看看每张牌应该放在哪里。','只用天干、地支单牌配对。所有成员必须同为顺位或同为逆位。'][k]}</p><input type=search aria-label="搜索课程" placeholder="${['','找牌号、牌名或关键词','找牌阵名称或问题','找关系或组成牌，例如甲木'][k]}" value="${esc(term)}" oninput="term=this.value;catalog()"><div class="tabs choices">${['',...choices].map(t=>`<button class="${facet===t?'on':''}" onclick="facet='${t}';learn()">${t||'全部'}</button>`).join('')}</div><div id=items></div>`
@@ -905,7 +922,7 @@ function coinHint(i){
 }
 const faces=['顺风','逆水']
 function coinPanel(){
- return '<section id="coinStep" class="box"><details open><summary>'+(s===2?'第 3 张建议 · 取卦与抛币':'三牌取卦 · 顺逆币可选')+'</summary><div id="coinBody">'+coinBody()+'</div></details></section>'
+ return '<section id="coinStep" class="box"><details open><summary>'+(s===2?'第 3 张建议 · 取卦与抛币':'三牌取卦 · 顺逆币可选')+'</summary><div id="coinBody">'+coinBody()+'</div><button class="outline" onclick="yiOpen(1,Math.max(0,palaces.findIndex(p=>p.name===gua)))">看九宫图 · 练习变爻</button></details></section>'
 }
 function coinBody(){
  const settled=coins.every(Boolean), center=gua==='中宫'
@@ -3558,7 +3575,7 @@ function elementPanel(){
  const pairs=elementLinks(),cycles=draw.flatMap(({n,r},i)=>n>=33&&n<=44?['第 '+(i+1)+' 张 · '+cards[n].t+directionText(r)+'，'+plain[n][r]+'。']:[])
  if(!pairs.length&&!cycles.length)return ''
  const node=i=>'<span class="node phase'+elements.indexOf(elem(draw[i].n))+'">'+cards[draw[i].n].t+' · '+elem(draw[i].n)+'<small>'+esc(roleName(i))+'</small></span>'
- return '<section class="box relations" id="relations"><small>扩展分析 · 与手册固定组合分开看</small>'+(pairs.length?'<h2>五行关系图</h2><p>箭头从作用方指向另一方。点开每条关系，查看它落在哪两个牌位。</p>'+pairs.map(([i,j,t],k)=>'<details '+(k?'':'open')+'><summary>'+node(i)+'<b>'+(t==='同'?'同属':'相'+t+' →')+'</b>'+node(j)+'</summary><p>'+esc(linkStory([i,j,t]))+'</p></details>').join('')+'<small>按干支和五行牌的属性比较，逆位不改变五行。太极、十神和十二长生不强指定五行。生克不单独决定吉凶。</small>':'')+(cycles.length?'<h3>十二长生 · 阶段提示</h3><p>'+cycles.join('</p><p>')+'</p><small>按本次牌位解读，不据此推算日期或身体状况。</small>':'')+'</section>'
+ return '<section class="box relations" id="relations"><small>扩展分析 · 与手册固定组合分开看</small>'+(pairs.length?'<h2>五行关系图</h2><button class="outline" onclick="yiOpen(0,'+elements.indexOf(elem(draw[pairs[0][0]].n))+')">看生克图 · 从这组牌学起</button><p>箭头从作用方指向另一方。点开每条关系，查看它落在哪两个牌位。</p>'+pairs.map(([i,j,t],k)=>'<details '+(k?'':'open')+'><summary>'+node(i)+'<b>'+(t==='同'?'同属':'相'+t+' →')+'</b>'+node(j)+'</summary><p>'+esc(linkStory([i,j,t]))+'</p></details>').join('')+'<small>按干支和五行牌的属性比较，逆位不改变五行。太极、十神和十二长生不强指定五行。生克不单独决定吉凶。</small>':'')+(cycles.length?'<h3>十二长生 · 阶段提示</h3><p>'+cycles.join('</p><p>')+'</p><small>按本次牌位解读，不据此推算日期或身体状况。</small>':'')+'</section>'
 }
 function further(){
  const topics=['最该留意什么？','怎样判断有进展？','第一步怎么做？']
@@ -3693,6 +3710,69 @@ function gradeWorkshop(i,j){
  dlg.querySelector('.workshop small').textContent='教学案例 · 已答对 '+workshops.filter((_,n)=>caseMarks[n]===1).length+' / '+workshops.length
  $('#caseFeedback').innerHTML='<div class="insight"><b>'+(key===j?'答对了':'再看一下牌位与条件')+'</b><p>'+choices[key]+'</p><p>'+why+'</p>'+(saved?'':'<small>进度仅本次有效</small>')+'</div>'+(key!==j?'<button class="outline" onclick="trialLesson('+i+')">再练一次</button>':'')+(next>=0?'<button class="primary" onclick="trialLesson('+next+')">下一题 · '+workshops[next][0]+'</button>':'<button class="primary" onclick="dlg.close()">结束练习</button>')+(i===0?'<button class="outline" onclick="lesson(3,5)">查组合原文</button>':'')
  $('#caseFeedback').scrollIntoView({block:'nearest'})
+}
+
+const compass=['北','西南','东','东南','中央','西北','西','东北','南']
+const palaceOrder=[3,8,1,2,4,6,7,0,5]
+const memoryLines=['坎中满','坤六断','震仰盂','巽下断','居中','乾三连','兑上缺','艮覆碗','离中虚']
+const yiTasks=[]
+for(let i=0;i<5;i++)for(let step of [1,2]){
+ const verb=step===1?'生':'克',a=elements[i],b=elements[(i+step)%5]
+ yiTasks.push([a+verb+'什么？',[...elements],b,'沿木、火、土、金、水的圆环，从'+a+'顺时针走'+step+'步。'+a+verb+b+'。'])
+}
+palaces.forEach((p,i)=>{
+ if(i===4)return
+ const opts=palaceOrder.map(j=>palaces[j].name.slice(0,1))
+ const reason=p.name+'，'+memoryLines[i]+'。后天八卦中位于'+compass[i]+'方，对应'+p.num+'宫。'
+ yiTasks.push([yaoIcon(p.lines)+'这三爻组成哪一卦？',opts,p.name[0],reason],[compass[i]+'方是哪一卦？',opts,p.name[0],reason])
+})
+let yiErrors={},yiSet=[],yiPos=0,yiHits=0
+try{yiErrors=JSON.parse(localStorage.getItem('cs-yi-v1')||'{}')||{}}catch{}
+function yiOpen(k=0,index=0){
+ modal('易学图解','<div class="yiBox"><div class="tabs">'+['五行生克','八卦九宫','练习与错题'].map((t,i)=>'<button class="'+(i===k?'on':'')+'" onclick="yiOpen('+i+')">'+t+'</button>').join('')+'</div><div id="yiBody"></div></div>')
+ if(k===0)yiWheel(index)
+ else if(k===1)yiPalace(index)
+ else yiMenu()
+}
+function yiWheel(i){
+ const coords=Array.from({length:5},(_,n)=>[150+111*Math.sin(n*2*Math.PI/5),147-111*Math.cos(n*2*Math.PI/5)])
+ const arrow=(j,color)=>{
+ const [x,y]=coords[i],[a,b]=coords[j],r=31/Math.hypot(x-a,y-b)
+ return '<path d="M'+(x+r*(a-x))+' '+(y+r*(b-y))+' L'+(a+r*(x-a))+' '+(b+r*(y-b))+'" stroke="'+color+'" stroke-width="2.8" marker-end="url(#yi'+j+')"/><defs><marker id="yi'+j+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="'+color+'"/></marker></defs>'
+ }
+ const a=elements[i],b=elements[(i+1)%5],c=elements[(i+2)%5]
+ $('#yiBody').innerHTML='<p>点一个五行，看它生谁、克谁。</p><div class="yiWheel"><svg viewBox="0 0 300 280" aria-hidden="true"><circle cx="150" cy="147" r="111" fill="none" stroke="#c5b797" stroke-dasharray="4 4"/>'+arrow((i+1)%5,'#205848')+arrow((i+2)%5,'#ab432c')+'</svg>'+coords.map(([x,y],n)=>'<button aria-pressed="'+(n===i)+'" style="left:'+x/3+'%;top:'+y/2.8+'%" onclick="yiWheel('+n+')">'+elements[n]+'</button>').join('')+'</div><div class="yiKey"><b>'+a+' 生 '+b+'</b><b>'+a+' 克 '+c+'</b></div><p>顺时针走一步是生，走两步是克。反过来看，'+elements[(i+4)%5]+'生'+a+'，'+elements[(i+3)%5]+'克'+a+'。</p><small>传统五行 · 记忆方法。制约也能帮助保持平衡，不能单凭生克判断好坏。</small><p><button class="outline" onclick="yiStart(0)">练习五行 →</button></p>'
+}
+function yiPalace(i){
+ const p=palaces[i]
+ $('#yiBody').innerHTML='<p>上南下北，左东右西。点一宫看卦，点下方爻线切换阴阳。</p><div class="yiGrid">'+palaceOrder.map(j=>'<button aria-pressed="'+(i===j)+'" onclick="yiPalace('+j+')">'+yaoIcon(palaces[j].lines)+'<b>'+(j+1)+' '+palaces[j].name.slice(0,1)+'</b><small>'+compass[j]+'</small></button>').join('')+'</div><h3>'+p.name+' · '+memoryLines[i]+'</h3>'+(p.lines?'<div class="yiBuild">'+[...p.lines].map((bit,n)=>'<button onclick="yiFlip('+i+','+n+')">'+yaoIcon(bit)+'　'+['上','中','下'][n]+'爻 · '+(bit==='1'?'阳':'阴')+'</button>').join('')+'</div><small>从下往上读。整条为阳，断开为阴。这里的变化仅供练习，不改变你的牌局。</small>':'<p>中宫居中，没有三爻卦形。参述牌手册另列中宫的用法。</p>')+'<p>'+p.core+'</p><small>方位参照<a href="https://zh.wikisource.org/wiki/周易/說卦" target="_blank" rel="noopener noreferrer">《说卦传》</a>，宫数与意象对照参述牌手册第 '+p.pages+' 页，解说为教学整理。</small><p><button class="outline" onclick="yiStart(1)">练习认卦 →</button></p>'
+}
+function yiFlip(i,n){
+ const bits=[...palaces[i].lines];bits[n]=bits[n]==='1'?'0':'1'
+ yiPalace(palaces.findIndex(p=>p.lines===bits.join('')))
+}
+function yiMenu(){
+ const count=Object.keys(yiErrors).length
+ $('#yiBody').innerHTML='<h3>每轮最多 5 题</h3><p>先看图或读题，选完看依据。答错的题会保存在本机，答对后移出错题本。</p>'+['五行生克 · 10 题','卦形与方位 · 16 题','重练错题 · '+count+' 题'].map((t,i)=>'<button class="outline caseChoice" '+(i===2&&!count?'disabled':'')+' onclick="yiStart('+i+')">'+t+'</button>').join('')
+}
+function yiStart(k){
+ const pool=yiTasks.flatMap((_,i)=>(k===2?yiErrors[i]:k===0?i<10:i>=10)?[i]:[])
+ yiSet=[];yiPos=yiHits=0
+ while(pool.length&&yiSet.length<5)yiSet.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
+ yiOpen(2);yiQuestion()
+}
+function yiQuestion(){
+ const [question,answers]=yiTasks[yiSet[yiPos]]
+ $('#yiBody').innerHTML='<p>第 '+(yiPos+1)+' / '+yiSet.length+' 题</p><h3>'+question+'</h3><div class="yiAnswers">'+answers.map((x,i)=>'<button class="outline" onclick="yiAnswer('+i+')">'+x+'</button>').join('')+'</div><div id="yiFeedback" aria-live="polite"></div>'
+}
+function yiAnswer(i){
+ const id=yiSet[yiPos],[,opts,right,why]=yiTasks[id],ok=opts[i]===right
+ if(ok){yiHits++;delete yiErrors[id]}else yiErrors[id]=1
+ let msg=''
+ try{localStorage.setItem('cs-yi-v1',JSON.stringify(yiErrors))}catch{msg='进度仅本次有效。'}
+ dlg.querySelectorAll('.yiAnswers button').forEach((btn,j)=>{btn.disabled=true;btn.classList.toggle('on',opts[j]===right)})
+ const end=yiPos+1===yiSet.length
+ $('#yiFeedback').innerHTML='<p><b>'+(ok?'答对了':'你选了'+opts[i]+'，答案是'+right)+'</b></p><p>'+why+'</p><small>'+msg+'</small>'+(end?'<h3>本轮答对 '+yiHits+' / '+yiSet.length+'</h3><button class="primary" onclick="yiMenu()">回到练习与错题</button>':'<button class="primary" onclick="yiPos++;yiQuestion()">下一题 →</button>')
 }
 
 function reading(){
