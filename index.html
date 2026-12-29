@@ -623,6 +623,22 @@ body>header #help svg{width:14px;height:14px;margin:0}
  body>header #help{font-size:11px;gap:3px}
  body>header #help svg{width:13px;height:13px}
 }
+.verdict .wholeRead,.verdict .whyRead{border-top:1px solid #b39c743d;padding:8px 0;font-size:14px}
+.verdict .wholeRead summary,.verdict .whyRead summary{font-weight:600;color:#205349;cursor:pointer}
+.verdict .whyRead h4,.verdict .wholeRead h4,.pairAnswer h3{margin:14px 0 5px;color:#934630;font-size:15px}
+.verdict .whyRead button{color:#205349;text-decoration:underline;background:none;border:none;padding:0 3px;font-size:13px;min-height:0}
+.fiveBars,.pickPair{display:grid;gap:8px;grid-template-columns:repeat(5,1fr);margin:12px 0}
+.fiveBars span{font-size:13px;background:linear-gradient(#e7e3d8,#e7e3d8) bottom/100% 4px no-repeat}
+.fiveBars i{height:4px;display:block;background:#216653;margin-top:4px}
+.fiveBars span:nth-child(2) i{background:#ae4936}.fiveBars span:nth-child(3) i{background:#986038}.fiveBars span:nth-child(4) i{background:#b09546}.fiveBars span:last-child i{background:#365676}
+.pickPair{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:center}
+.pickPair .framed{display:block;width:64px;height:auto;margin:0 auto 8px}
+.pickPair select,.pickPair button{background:#faf7ee;color:#20473d;border:1px solid #d6ceba;padding:6px;font-size:15px;height:40px;width:100%;border-radius:8px}
+.pickPair button{width:50%;margin-top:6px;font-size:14px}
+.pickPair button[aria-pressed=true]{background:#235248;color:white}
+.pickPair button:last-child[aria-pressed=true]{background:#9e4936}
+.pairAnswer{font-size:14px;line-height:1.7}
+.pairAnswer p{margin:6px 0 10px}
 </style>
 <svg id="paper"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header><button class="brand" onclick="go(0)"><img class="brandMark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIj4KIDxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQ3IiBmaWxsPSIjZmFmNGUzIiBzdHJva2U9IiMxYTQ5NDAiIHN0cm9rZS13aWR0aD0iNCIvPgogPGNsaXBQYXRoIGlkPSJzZWFsIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NCIvPjwvY2xpcFBhdGg+CiA8ZyBjbGlwLXBhdGg9InVybCgjc2VhbCkiPgogIDxjaXJjbGUgY3g9IjYyIiBjeT0iMjgiIHI9IjEyIiBmaWxsPSIjYmM0YjMyIi8+CiAgPHBhdGggZD0iTTMgNjMgMzQgMjVsMjUgMzEgMTctMTYgMjMgMjV2MzBIM1oiIGZpbGw9IiM3ZDliODciLz4KICA8cGF0aCBkPSJNMCA1OXExNy0xMiAzNC0zNGwtOSAyMyAxMC04IDE2IDIycTE4LTEwIDI5LTI0bDIxIDIwdjQzSDBaIiBmaWxsPSIjMTk0ODNmIi8+CiAgPHBhdGggZD0iTTMgNTdRMjkgNTUgNTAgNzAgNzEgNTUgOTcgNTdNMTAgNjhxMTggMCAzMyA5bTE0IDBxMTUtOSAzMy05IiBzdHJva2U9IiNmYWY0ZTMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTM3IDg1aDI2IiBzdHJva2U9IiNkOWFkNmQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiA8L2c+Cjwvc3ZnPgo=" alt=""><span>参述<small>参一象，述万物。</small></span></button><nav></nav><button id="help" onclick="guide()">使用说明</button></header><main></main><dialog></dialog>
@@ -1199,9 +1215,7 @@ function explainCombo(i,r,v){
 }
 function comboPanel(v){
  if(draw.length<2)return ''
- const hits=combinations(draw)
- let clash=rels.filter(c=>members(c).every(n=>draw.some(d=>d.n===n))&&!hits.some(h=>h.c===c))
- let absent=rels.filter(c=>members(c).length===3&&members(c).filter(n=>draw.some(d=>d.n===n)).length===2)
+ const {hits,clash,absent}=wholeData(draw)
  let reason=clash.map(c=>c.t+'的成员方向不同，不能按这个组合解读。').join('')+absent.map(c=>c.t+'还缺'+cards[members(c).find(n=>!draw.some(d=>d.n===n))].t+'，三合需要三张同向。').join('')
  return `<section id="bookCombo" class="box combo"><h2>牌间组合${hits.length?' · '+hits.length+' 组':''}</h2>
  ${hits.map(({c,i,r})=>`<article><h3>${c.t} · ${c.g}</h3><small>${relGroup(i)} · 手册 ${c.page}</small>${relImages(c,draw)}<p>这${members(c).length===3?'三':'两'}张牌都是${directionText(r)}，符合${c.t}的条件。</p>${pairText(i,r)}</article>`).join('')}
@@ -3991,14 +4005,13 @@ function quickRead(){
  title=['下一步取决于过程中的「'+keyAt(j)+'」','','先从「'+keyAt(1)+'」找原因','','','先处理阻碍，再用好手中的资源','目标与现状之间，还差哪一步？','抓住机会前，先看眼前的挑战','合作能否持续，先看分歧怎么处理','先看双方有没有相互回应','关系的转折点在相处过程里','比较继续与分开各自的代价','最值得核对的是隐藏因素','先抓住核心，再看变化的迹象'][s]
  body=throughLine(draw.map((_,i)=>keyAt(i)))+(s===0?'':' '+actAt(k)+'。')
  }
- const hit=combinations(draw)[0]
- const reason=hit?'<p><b>'+hit.c.t+' · '+directionText(hit.r)+'</b>　'+pairNotes[hit.i][hit.r]+'。</p>':''
+ const overview=wholeData(draw)
  return '<section class="box verdict"><small>本次解读</small>'+(s===4?decisionRead():'<h2>'+esc(title)+'</h2><p>'+esc(body)+'</p>') + 
   (s!==4?'<p class="nextAction"><b>下一步</b> '+(priorities[c.goal]||themeStep())+'</p>':'')+
  (info?'<p class="caseNote">'+esc(info)+'</p>':'')+
- (reason||status||c.fact?'<details><summary>结合牌面与背景看原因</summary>'+reason+
+ wholePanel(overview)+'<details class="whyRead"><summary>为什么这样解？</summary>'+whyRead(overview)+
  (status?'<p>'+status+'</p>':'')+
- (c.fact?'<p>把「'+esc(c.fact)+'」作为约束。如果这条条件不能改变，先排除需要打破它才能成立的做法。</p>':'')+'</details>':'')+
+ (c.fact?'<p>把「'+esc(c.fact)+'」作为约束。如果这条条件不能改变，先排除需要打破它才能成立的做法。</p>':'')+'</details>'+
  '<div class="tabs">'+jumpBook('originals','手册原文')+(elementLinks().length?jumpBook('relations','五行关系'):draw.some(d=>d.n>=33&&d.n<=44)?jumpBook('relations','阶段提示'):'')+jumpBook('analysis','逐张分析')+jumpBook('further','继续追问')+jumpBook('review','保存与复盘')+'</div><small>由本地规则整理，供学习参考。</small></section>'
 }
 function jointRead(){
@@ -4013,8 +4026,8 @@ function jointRead(){
  return '<div class="insight"><b>牌卦合参 · '+p.name+' · 双'+coins[0]+'</b><p>'+spreads[s][3]+'位的'+cards[draw[2].n].t+'提示「'+keyAt(2)+'」，'+p.name+(side?'逆面':'顺面')+'的重点是「'+lines[0]+'」。'+turn+'</p><p>'+lines[field]+'。'+(sideJob()?'把「'+keyAt(1)+'」放进试单过程，先和客户约定交付内容、验收时间和修改次数，再决定是否接第二单。':'结合前一张的「'+keyAt(1)+'」，下一步可以这样做。'+actAt(2)+'。')+'</p><small>按牌位与卦象整理的补充分析</small></div>'
 }
 function elem(n){return n>=1&&n<=22?cards[n].t.slice(-1):('土金水木火'[n-45]||'')}
-function linkOf(i,j){
- const a=elem(draw[i].n),b=elem(draw[j].n)
+function linkOf(i,j,ds=draw){
+ const a=elem(ds[i].n),b=elem(ds[j].n)
  if(!a||!b)return null
  const delta=(elements.indexOf(b)-elements.indexOf(a)+5)%5
  return delta>2?[j,i,delta===4?'生':'克']:[i,j,['同','生','克'][delta]]
@@ -4032,6 +4045,7 @@ function roleName(i){
  return pick?pick+' · '+spreads[s][i+1].slice(1):spreads[s][i+1]
 }
 function linkStory([i,j,verb]){
+ if(s===11&&i&&j&&(i>2)!==(j>2))return '「'+roleName(i)+'」和「'+roleName(j)+'」分属两条选择。'+(verb==='同'?'同属'+elem(draw[i].n):elem(draw[i].n)+verb+elem(draw[j].n))+'只用于对照两条路，不表示两者同时发生。'
  const from='「'+roleName(i)+'」的'+keyAt(i),to='「'+roleName(j)+'」的'+keyAt(j)
  const a=elem(draw[i].n),b=elem(draw[j].n)
  const describe=verb==='同'?'两张都属'+a+'。'+from+'与'+to+'有相似的侧重点，留意是否过度依赖同一种做法。':a+verb+b+'。'+from+(verb==='克'?'可能限制':'可以支撑')+to+'。'
@@ -4064,6 +4078,92 @@ function reviewInfo(x){
  const c=x.contextData||{},date=new Date(x.id)
  date.setDate(date.getDate()+(Number(c.days)||0))
  return (contextLines(c,x.s)?'<p class="caseNote">'+esc(contextLines(c,x.s))+'</p>':'')+(c.days?'<b class="red">'+(reviewState(x))+' · '+date.toLocaleDateString()+'</b>':'')+(c.outcome?'<p>'+esc(c.outcome)+'</p>':'')
+}
+
+function wholeData(ds){
+ const hits=combinations(ds),has=n=>ds.some(d=>d.n===n)
+ const clash=rels.filter(c=>members(c).every(has)&&!hits.some(h=>h.c===c))
+ const absent=rels.filter(c=>members(c).length===3&&members(c).filter(has).length===2)
+ const counts=[...elements].map(e=>ds.filter(d=>elem(d.n)===e).length)
+ const stems=ds.filter(d=>d.n>0&&d.n<=22),yang=stems.filter(d=>d.n%2).length
+ return {ds,hits,clash,absent,counts,yang,yin:stems.length-yang}
+}
+function ruleList({ds,hits,clash,absent},full=false){
+ const lines=hits.map(({c,i,r})=>'<p><b>'+c.t+' · '+directionText(r)+'</b><br><small>'+relGroup(i)+' · 手册 '+c.page+' · '+members(c).length+' 张同向</small><br>'+pairNotes[i][r]+'。</p>'+(full?'<details><summary>查看组合原文</summary>'+pairText(i,r)+'</details>':''))
+ return lines.join('')+clash.map(c=>'<p>'+c.t+'的牌已齐，但方向不同，不按固定组合解。</p>').join('')+absent.map(c=>'<p>'+c.t+'还缺'+cards[members(c).find(n=>!ds.some(d=>d.n===n))].t+'，三张同向才成立。</p>').join('')||'<p>没有符合手册条件的固定组合，保留各自的牌义。</p>'
+}
+function nature(n){
+ return family(n)+(n>0&&n<=22?' · '+(n%2?'阳':'阴')+elem(n):elem(n)?' · '+elem(n):'')
+}
+function spreadFocus(){
+ const k=anchorIndex(),j=concernIndex(),at=i=>roleName(i)+'「'+keyAt(i)+'」'
+ if(s===4)return [1,2].map(i=>at(i)+' → '+at(i+2)+'。'+(pressure(i)?'先核对过程中的困难。':pressure(i+2)?'起步可行，仍要核对后续代价。':'可以先验证这一步。')+actAt(i)+'。').join('\n')
+ if(s===11)return [1,3].map(i=>at(i)+'，代价要看'+at(i+1)+'。'+actAt(i+1)+'。').join('\n')
+ if(s===1)return at(0)+'。'+plain[draw[0].n][draw[0].r]+'。'
+ const a=[0,0,0,0,0,1,2,1,2,0,3,0,3,3][s]
+ const point=([
+  ()=>at(1)+'是转折点。沿用现在的做法，'+at(2)+'可能是下一阶段要面对的情况。',
+  null,
+  ()=>at(1)+'可能解释问题为何持续。试着把'+at(2)+'用在这个环节，观察问题是否缓解。',
+  ()=>at(1)+'是获得上述好处可能付出的代价。'+(pressure(2)?at(2)+'也提示阻力，先定好退出条件。':'即便'+at(2)+'看起来有利，也要确认这种代价能否承受。'),
+  null,
+  ()=> '用这项资源处理'+at(2)+'时，留意'+at(3)+'。把精力放到'+at(4)+'上。',
+  ()=> '从'+at(0)+'走向'+at(1)+'，先看'+at(3)+'会不会抵消优势。结合'+at(4)+'，再判断'+at(5)+'是否符合目标。',
+  ()=> '机会能否延续，取决于怎样应对'+at(2)+'。先处理这项挑战，再观察'+at(3)+'。',
+  ()=> '优势能否发挥，要看双方能否就'+at(3)+'达成约定。'+at(4)+'需要结合实际分工来验证。',
+  ()=> '再对照'+at(1)+'与'+at(2)+'。看看双方最近的回应是否对得上，不能凭这张牌替对方表态。',
+  ()=> '把'+at(0)+'与'+at(1)+'放在一起看。若'+at(2)+'持续出现，留意它怎样影响'+at(4)+'。',
+  null,
+  ()=> '从'+at(0)+'到'+at(1)+'，容易忽略的是'+at(2)+'。先核实这个因素，再看'+at(4)+'。',
+  ()=> '从'+at(0)+'出发，核对'+at(1)+'能否应对'+at(2)+'。执行时看「'+keyAt(4)+'」，用「'+keyAt(5)+'」检查走向。'
+  ])[s]()
+ return ['先看'+at(a)+'。'+plain[draw[a].n][draw[a].r]+'。',point,actAt(s===2||s===5?k:s===13?4:s===9?0:j)+'。'+(pressure(k)?'如果情况没有改善，先保留调整余地。':'再观察「'+keyAt(k)+'」有没有实际迹象。')].join('\n')
+}
+function wholePanel(data){
+ if(draw.length<2)return ''
+ const {counts,yang,yin,hits}=data,total=counts.reduce((a,b)=>a+b),rev=draw.filter(d=>d.r).length
+ const phases=draw.flatMap(({n,r},i)=>n>=33&&n<=44?['<p>'+esc(roleName(i))+' · <b>'+cards[n].t+' '+directionText(r)+'</b>　'+plain[n][r]+'。</p>']:[])
+ const lines=spreadFocus().split('\n')
+ return '<details class="wholeRead"><summary>牌阵整体分析　<small>'+(draw.length-rev)+' 正 · '+rev+' 逆'+(hits.length?' · '+hits.length+' 组':'')+'</small></summary>'+
+ lines.map((t,i)=>'<p><b>'+([4,11].includes(s)?(s===4?['A','B']:['继续','分开']):['切入点','关键条件','先做什么'])[i]+'</b>　'+esc(t)+'</p>').join('')+
+ (total?'<div class="fiveBars">'+counts.map((c,i)=>'<span>'+elements[i]+' '+c+'<i style="width:'+100*c/total+'%"></i></span>').join('')+'</div>':'')+
+ '<small>'+(yang+yin?'干支本性 · '+yang+' 阳 '+yin+' 阴，不随正逆改变。':'本阵没有干支牌。')+'五行仅计干支和五行牌（'+total+'/'+draw.length+'），不按数量定吉凶。</small>'+
+ (phases.length?'<h4>十二长生 · 所在阶段</h4>'+phases.join(''):'')+
+ (hits.length?'<h4>合、冲与刑</h4>'+hits.map(h=>'<p><b>'+h.c.t+'</b>　'+members(h.c).map(n=>esc(roleName(draw.findIndex(d=>d.n===n)))).join(' × ')+'。'+pairNotes[h.i][h.r]+'。</p>').join(''):'')+'</details>'
+}
+function whyRead(data){
+ const j=concernIndex(),k=anchorIndex()
+ const links=elementLinks().sort((a,b)=>weight(b)-weight(a))
+ function weight([x,y,t]){if(s===4&&x&&y&&x%2!==y%2||s===11&&x&&y&&(x>2)!==(y>2))return -1;return +[x,y].includes(j)*2+ +[x,y].includes(k)+(t==='克'?1:0)}
+ const focus=s===4?'先比结果位。'+(pressure(3)!==pressure(4)?(pressure(3)?'A':'B')+' 的结果位有阻力提示，因此优先验证另一条路。':pressure(1)!==pressure(2)?'两边结果位的阻力提示相近，再比较起步条件，'+(pressure(1)?'B':'A')+' 更适合先试。':'两边的过程和结果没有明显的阻力差异，所以保留两个方案。'):s===11?'把「'+keyAt(1)+'」和「'+keyAt(2)+'」配对看继续的代价，再用「'+keyAt(3)+'」和「'+keyAt(4)+'」看分开的代价。':s===1?'结合本次方向看「'+keyAt(0)+'」。逆位也可能表示恢复，不能直接等同于否。':'先看'+roleName(j)+'的「'+keyAt(j)+'」，再回到'+roleName(k)+'的「'+keyAt(k)+'」。'
+ return '<h4>01　先看牌位</h4><p>'+sequences[s]+'</p><h4>02　按实际方向读牌</h4>'+draw.map(({n,r},i)=>'<p><b>'+esc(roleName(i))+' · '+cards[n].t+' '+directionText(r)+'</b><br><small>'+nature(n)+' · 手册 '+cards[n].page+'</small><br>'+plain[n][r]+'。 '+jumpBook('book'+i,'看原文')+'</p>').join('')+
+ (draw.length>1?'<h4>03　核对手册组合</h4>'+ruleList(data)+'<h4>04　五行怎样影响牌位</h4>'+(links.length?'<p>'+(weight(links[0])<0?'这两张牌分属不同选择，只用来比较两边条件，不推定两条路线互相影响。':esc(linkStory(links[0])))+'</p>'+jumpBook('relations','查看全部五行关系'):'<p>有明确五行的牌不足两张，跳过生克判断。</p>'):'')+
+ '<h4>最后怎样取舍</h4><p>'+esc(focus)+'牌位和本次牌义决定阅读顺序，组合与五行用来补充说明。</p>'
+}
+function pairLookup(){
+ const ds=[{n:1,r:0},{n:7,r:0}]
+ modal('两牌速查','<div class="pickPair">'+ds.map((d,i)=>'<div><div class="pairArt"></div><select aria-label="第'+(i+1)+'张牌">'+cards.map((c,n)=>'<option value="'+n+'" '+(n===d.n?'selected':'')+'>'+pad(n)+' '+c.t+'</option>').join('')+'</select><div>'+[0,1].map(r=>'<button type="button" aria-label="第'+(i+1)+'张'+directionText(r)+'">'+directionText(r)+'</button>').join('')+'</div></div>').join('')+'</div><div class="pairAnswer" aria-live="polite"></div>')
+ const fields=[...dlg.querySelectorAll('.pickPair>div')]
+ function refresh(){
+ fields.forEach((f,i)=>{
+ const d=ds[i]
+ f.querySelector('.pairArt').innerHTML=art(d.n,d.r)
+ for(const opt of f.querySelector('select').options)opt.disabled=+opt.value===ds[1-i].n
+ f.querySelectorAll('button').forEach((b,r)=>b.setAttribute('aria-pressed',r===d.r))
+ })
+ const data=wholeData(ds),l=linkOf(0,1,ds)
+ let story='两张牌没有同时标明五行，按各自牌义对照。'
+ if(l){
+ const [i,j,t]=l,a=ds[i],b=ds[j]
+ story=t==='同'?'两张同属'+elem(a.n)+'，可以比较「'+tips[a.n][a.r][0]+'」和「'+tips[b.n][b.r][0]+'」的共同点。':cards[a.n].t+' '+t+' '+cards[b.n].t+'。「'+tips[a.n][a.r][0]+'」可能'+(t==='生'?'支持':'牵制')+'「'+tips[b.n][b.r][0]+'」。'
+ }
+ dlg.querySelector('.pairAnswer').innerHTML='<h3>固定组合 · '+data.hits.length+' 组</h3>'+ruleList(data,true)+'<h3>五行对照</h3><p>'+story+'</p>'+ds.map(({n,r})=>'<p><b>'+cards[n].t+' · '+directionText(r)+'</b>　<small>'+nature(n)+'</small><br>'+plain[n][r]+'。</p>').join('')
+ }
+ fields.forEach((f,i)=>{
+ f.querySelector('select').onchange=e=>{ds[i].n=+e.target.value;refresh()}
+ f.querySelectorAll('button').forEach((b,r)=>b.onclick=()=>{ds[i].r=r;refresh()})
+ })
+ refresh()
 }
 
 function askPanel(){
@@ -4257,6 +4357,6 @@ function removeItem(i){modal('删除这条记录？',`<p>删除后无法恢复�
 function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([historyList.map(x=>[new Date(x.id).toLocaleString(),spreads[x.s][0],x.q,contextLines(x.contextData||{},x.s),x.contextData?.outcome,...(x.contextData?.follow||[]).flat(),...x.draw.map((d,i)=>spreads[x.s][i+1]+' '+cards[d.n].t+(d.r?'逆':'顺')+'位'),x.gua||'',...(x.coins||[]),x.note].filter(Boolean).join('\n')).join('\n\n')],{type:'text/plain'}));a.download='参述解读记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function findIndexCard(t){document.querySelectorAll('.indexCard').forEach(x=>x.hidden=!(x.dataset.key+bookKeywords(lib,Number(x.dataset.index))).includes(t.trim()))}
 function library(){
-main.innerHTML=`<div class=pageHead><h1>牌典</h1>${woodcut("book")}</div><div class=tabs>${['单牌 50','牌间组合 31'].map((t,i)=>`<button class="${i===lib?'on':''}" onclick="lib=${i};library()">${t}</button>`).join('')}<button onclick="practice()">组合练习</button><button onclick="guide()">玩法与卦象</button></div>`+(`<input placeholder="搜索牌号、牌名、分类或原文" oninput="findIndexCard(this.value)"><div class="indexCards">${[cards,rels][lib].map((c,i)=>`<article class="indexCard" data-index="${i}" data-key="${c.n}${c.t}${c.g}${lib?relGroup(i)+members(c).map(n=>cards[n].t).join(''):family(i)}"><h3>${c.n} · ${c.t}</h3>${lib?relImages(c,[])+relationSides(i,null,false):compareCard(i,null,false)}<button onclick="detail(${lib},${i})">查看完整原文与解读</button></article>`).join('')}</div>`)}
+main.innerHTML=`<div class=pageHead><h1>牌典</h1><button class="outline" onclick="pairLookup()">两牌速查 ›</button></div><div class=tabs>${['单牌 50','牌间组合 31'].map((t,i)=>`<button class="${i===lib?'on':''}" onclick="lib=${i};library()">${t}</button>`).join('')}<button onclick="practice()">组合练习</button><button onclick="guide()">玩法与卦象</button></div>`+(`<input placeholder="搜索牌号、牌名、分类或原文" oninput="findIndexCard(this.value)"><div class="indexCards">${[cards,rels][lib].map((c,i)=>`<article class="indexCard" data-index="${i}" data-key="${c.n}${c.t}${c.g}${lib?relGroup(i)+members(c).map(n=>cards[n].t).join(''):family(i)}"><h3>${c.n} · ${c.t}</h3>${lib?relImages(c,[])+relationSides(i,null,false):compareCard(i,null,false)}<button onclick="detail(${lib},${i})">查看完整原文与解读</button></article>`).join('')}</div>`)}
 go(0)
 </script></html>
