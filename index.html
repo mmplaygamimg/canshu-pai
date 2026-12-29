@@ -809,7 +809,7 @@ function welcome(){
  <div class="actions entryActions" role=group aria-label="选择起牌方式"><button class=primary onclick="review()">在线起牌</button><button class=enterPhysical onclick="review(true)">实体牌</button></div>
  </section>
  <div class=sampleHead><b>不知道怎么问？</b><button onclick="sampleRound=(sampleRound+1)%sampleSets.length;$('.options').innerHTML=sampleList()">换一批 ↻</button></div>
- <div class=options>${sampleList()}</div></div><footer class=brandNote>第三方研习工具 · 推荐配合正版参述牌使用</footer>`
+ <div class=options>${sampleList()}</div></div><footer class=brandNote>强烈建议购买正版参述牌，亲手抽取实体牌。<br>「参述」是第三方工具，辅助学习与解读。</footer>`
 }
 
 function exampleText(){let el=$('.prompt textarea');if(el.value.trim()&&!confirm('用示例替换当前问题？'))return;el.value=q=currentPlan()[3];el.focus();el.select();warn('')}
