@@ -594,6 +594,14 @@ main .homeAsk textarea{display:block;border:1px solid #94a89a;padding:14px 15px;
  .sampleHead{margin:6px 0 0}
  .journey.homeAsk .options button{min-height:40px;padding:5px 0}
 }
+.homeAsk .sampleHead{margin:15px 0 6px;font-size:13px}
+.homeAsk #askTopics{margin:0 0 4px;padding:3px;gap:2px;scroll-margin-top:12px}
+.homeAsk #askTopics button{font-size:clamp(12px,3.4vw,13px);line-height:32px}
+.journey.homeAsk .options button{min-height:35px;padding:5px 0}
+.journey.homeAsk .options button b{font:400 14px/1.45 var(--sans)}
+.journey.homeAsk .options button .arrow{font-size:17px}
+@media(min-width:721px){.journey.homeAsk .options{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}}
+@media(max-height:680px){.homeAsk .sampleHead{margin:9px 0 4px}.homeAsk #askTopics button{line-height:30px}}
 </style>
 <svg id="paper"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header><button class="brand" onclick="go(0)"><img class="brandMark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIj4KIDxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQ3IiBmaWxsPSIjZmFmNGUzIiBzdHJva2U9IiMxYTQ5NDAiIHN0cm9rZS13aWR0aD0iNCIvPgogPGNsaXBQYXRoIGlkPSJzZWFsIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NCIvPjwvY2xpcFBhdGg+CiA8ZyBjbGlwLXBhdGg9InVybCgjc2VhbCkiPgogIDxjaXJjbGUgY3g9IjYyIiBjeT0iMjgiIHI9IjEyIiBmaWxsPSIjYmM0YjMyIi8+CiAgPHBhdGggZD0iTTMgNjMgMzQgMjVsMjUgMzEgMTctMTYgMjMgMjV2MzBIM1oiIGZpbGw9IiM3ZDliODciLz4KICA8cGF0aCBkPSJNMCA1OXExNy0xMiAzNC0zNGwtOSAyMyAxMC04IDE2IDIycTE4LTEwIDI5LTI0bDIxIDIwdjQzSDBaIiBmaWxsPSIjMTk0ODNmIi8+CiAgPHBhdGggZD0iTTMgNTdRMjkgNTUgNTAgNzAgNzEgNTUgOTcgNTdNMTAgNjhxMTggMCAzMyA5bTE0IDBxMTUtOSAzMy05IiBzdHJva2U9IiNmYWY0ZTMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTM3IDg1aDI2IiBzdHJva2U9IiNkOWFkNmQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiA8L2c+Cjwvc3ZnPgo=" alt=""><span>参述<small>参一象，述万物。</small></span></button><nav></nav><button id="help" onclick="guide()">使用指南</button></header><main></main><dialog></dialog>
@@ -733,7 +741,6 @@ function startOver(){contextData={};questionStem=null;spreadPicked=false;round=n
 function selectPlan(i){spreadPicked=true;if(guided&&intent!==i&&q===currentPlan()[3])q='';intent=i;s=i>=14?extra[i-14][0]:i;guided=true;stageTo(1)}
 function topic(i){category=i;welcome()}
 function heading(t){return `<div class=center><i class=line></i><h1>${t}</h1><i class=line></i></div>`}
-let sampleRound=0
 const sampleSets=[
  [[9,'这段关系会怎样发展？'],[3,'我现在适合换工作吗？'],[4,'留在原团队还是转岗，怎么选？']],
  [[2,'备考进度总是落后，问题卡在哪里？'],[16,'周末接副业值得投入吗？'],[8,'我适合和朋友一起开店吗？']],
@@ -781,21 +788,22 @@ function updateAsk(value){
 }
 function resumeRecommend(){spreadPicked=false;setRecommended(recommendedPlan(q));welcome()}
 function sampleList(){
- return sampleSets[sampleRound].map(([i,t],j)=>`<button onclick="fillSample(${i},this.firstElementChild.textContent)"><span><b>${t}</b></span><span class=arrow>›</span></button>`).join('')
+ return groups[category].slice(1).map(i=>{
+ const title=i<14?plans[i][0]:extra[i-14][1]
+ return `<button onclick="fillSample(${i},this.firstElementChild.textContent)"><span><b>${title}</b></span><span class=arrow>›</span></button>`
+ }).join('')
 }
 function fillSample(i,text){
- if(q.trim()&&!sampleSets.flat().some(x=>x[1]===q)&&!confirm('用这条示例替换已写的问题？'))return
+ if(q.trim()&&!plans.some(x=>x[0]===q)&&!extra.some(x=>x[1]===q)&&!confirm('用这条示例替换已写的问题？'))return
  quiet=false;q=text
  if(!spreadPicked)setRecommended(i)
  welcome()
  const box=$('.prompt textarea');box.focus({preventScroll:true});box.setSelectionRange(q.length,q.length);box.scrollIntoView({block:'nearest'})
 }
-function browseQuestions(i=category){
+function browseQuestions(i){
  category=i
- modal('按主题找问法',`<div class="topics sampleTopics">${groups.map(([t],j)=>`<button aria-pressed="${j===i}" onclick="browseQuestions(${j})">${t}</button>`).join('')}</div>`+groups[i].slice(1).map(n=>{
- const p=n<14?plans[n]:extra[n-14].slice(1)
- return `<button class=list onclick="dlg.close();fillSample(${n},this.firstElementChild.textContent)"><b>${p[0]}</b><small>${p[1]}</small></button>`
- }).join(''))
+ document.querySelectorAll('#askTopics button').forEach((btn,n)=>btn.setAttribute('aria-pressed',n===category))
+ $('.homeAsk .options').innerHTML=sampleList()
 }
 function welcome(){
  if(!spreadPicked&&intent<0)setRecommended(recommendedPlan(q))
@@ -803,12 +811,13 @@ function welcome(){
  main.innerHTML=`<div class="journey homeAsk">${frontispiece()}
  <section class="prompt fastAsk">
  ${quiet?'':`<textarea aria-label="我的问题" maxlength=160 rows=2 placeholder="写下此刻最想问的事…" oninput="if(!event.isComposing)updateAsk(this.value)" oncompositionend="updateAsk(this.value)">${esc(q)}</textarea>`}
- <div class=row><label class=quiet><input type=checkbox ${quiet?'checked':''} onchange="quiet=this.checked;q='';if(!spreadPicked)setRecommended(0);welcome()">只在心中默念</label><button class="browseAsk" onclick="browseQuestions()">按主题找问法 ›</button></div>
+ <div class=row><label class=quiet><input type=checkbox ${quiet?'checked':''} onchange="quiet=this.checked;q='';if(!spreadPicked)setRecommended(0);welcome()">只在心中默念</label><button class="browseAsk" onclick="document.getElementById('askTopics').scrollIntoView({block:'start'})">按主题找问法 ›</button></div>
  <div id=suggestion aria-live="polite">${recommendation()}</div>
  <div role=alert class=red id=warn></div>
  <div class="actions entryActions" role=group aria-label="选择起牌方式"><button class=primary onclick="review()">在线起牌</button><button class=enterPhysical onclick="review(true)">实体牌</button></div>
  </section>
- <div class=sampleHead><b>不知道怎么问？</b><button onclick="sampleRound=(sampleRound+1)%sampleSets.length;$('.options').innerHTML=sampleList()">换一批 ↻</button></div>
+ <div class=sampleHead><b>不知道怎么问？</b></div>
+ <div id=askTopics class=topics role=group aria-label="问法分类">${groups.map(([t],i)=>`<button aria-pressed="${category===i}" onclick="browseQuestions(${i})">${t}</button>`).join('')}</div>
  <div class=options>${sampleList()}</div></div><footer class=brandNote>强烈建议购买正版参述牌，亲手抽取实体牌。<br>「参述」是第三方工具，辅助学习与解读。</footer>`
 }
 
