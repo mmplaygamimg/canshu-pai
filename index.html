@@ -91,13 +91,9 @@
 .brandMark{display:block;width:56px;height:auto}
 @media(max-width:900px){.brand{font-size:22px;gap:7px;letter-spacing:.12em}.brandMark{width:43px}}
 @media(max-width:720px){header{padding-top:9px}#help{margin-top:2px}.brandMark{width:44px}}
-.physicalEntry{display:flex;align-items:center;justify-content:space-between;width:min(100%,620px);margin:16px auto 0;padding:13px 17px;border-radius:12px;background:#214b42;color:#fffaf0;box-shadow:0 3px 8px #12342816}
-.physicalEntry span{font-weight:bold;font-size:16px}
-.physicalEntry small{color:#f4e1b8}
-.physicalEntry:hover,.entryActions .enterPhysical:hover{color:white;background:#34675c}
+.entryActions .enterPhysical:hover{color:white;background:#34675c}
 .entryActions .primary,.entryActions .enterPhysical{flex:1;min-width:0;padding:13px 2px;letter-spacing:0;font-size:16px;border-radius:26px;line-height:22px;font-weight:bold}
 .entryActions .enterPhysical{background:#214b42;color:white}
-.physicalFirst .enterPhysical{order:-1}
 .home:has(.physical){padding:10px 12px 0}
 .physical{max-width:650px;margin:auto;text-align:left;background:#fffcf6f5;border-radius:16px;padding:0 14px;box-shadow:0 4px 22px #16393210;display:flex;flex-direction:column;height:calc(100dvh - 94px);min-height:400px}
 .physical .row{display:flex;justify-content:space-between;align-items:center;margin:0;gap:4px}
@@ -130,11 +126,9 @@
 @media(max-width:720px){
 .physical{height:calc(100dvh - 116px);padding:0 12px}
 .cardList{grid-template-columns:repeat(3,1fr)}
-.physicalEntry{padding:11px 12px}
 }
 @media(max-width:360px){
-.physicalEntry span,.entryActions .primary,.entryActions .enterPhysical,#physicalStatus b{font-size:14px}
-.physicalEntry small{font-size:11px}
+.entryActions .primary,.entryActions .enterPhysical,#physicalStatus b{font-size:14px}
 .entryDir button,#physicalNext{padding:8px;font-size:14px}
 #physicalStatus span{width:25px;height:44px}
 .entrySteps button{padding:4px}
@@ -302,10 +296,10 @@ const notices=['围绕实际收支反思，不预测金额、股票涨跌或赌�
 let intent=-1
 const kind=()=>intent<14?-1:intent<20?0:intent<24?1:2
 const currentPlan=()=>intent>=14?extra[intent-14].slice(1):plans[s]
-let castOnline=false,preferPhysical=false,spreadPicked=false,stage=0,category=0,quiet=false,guided=false,gua='',coins=['','']
+let castOnline=false,spreadPicked=false,stage=0,category=0,quiet=false,guided=false,gua='',coins=['','']
 function stageTo(n){stage=n;go(0)}
-function startOver(){questionStem=null;preferPhysical=false;spreadPicked=false;round=null;intent=-1;q="";quiet=false;guided=false;category=0;stage=0;done=manual=false;s=0;draw=[];note=gua="";coins=["",""];castOnline=false;dlg.close();go(0)}
-function selectPlan(i){preferPhysical=false;spreadPicked=true;if(guided&&intent!==i&&q===currentPlan()[3])q='';intent=i;s=i>=14?extra[i-14][0]:i;guided=true;stageTo(1)}
+function startOver(){questionStem=null;spreadPicked=false;round=null;intent=-1;q="";quiet=false;guided=false;category=0;stage=0;done=manual=false;s=0;draw=[];note=gua="";coins=["",""];castOnline=false;dlg.close();go(0)}
+function selectPlan(i){spreadPicked=true;if(guided&&intent!==i&&q===currentPlan()[3])q='';intent=i;s=i>=14?extra[i-14][0]:i;guided=true;stageTo(1)}
 function topic(i){category=i;welcome()}
 function heading(t){return `<div class=center><i class=line></i><h1>${t}</h1><i class=line></i></div>`}
 function welcome(){
@@ -313,10 +307,9 @@ function welcome(){
  let content
  if(stage===0){
  content=heading('此刻，你心中有什么困惑？')+`<p class=muted>选一个最接近的问法，再写下自己的问题。</p>
-<button class=physicalEntry onclick="preferPhysical=true;choose()"><span>${ico('起牌')}用自己的实体牌</span><small>选问法，录入牌面 ›</small></button>
 <div class="topics">${groups.map(([t],i)=>`<button aria-pressed="${category===i}" onclick="topic(${i})">${t}</button>`).join('')}</div>
 <div class="options">${groups[category].slice(1).map(i=>{let p=i<14?plans[i]:extra[i-14].slice(1);return `<button onclick="selectPlan(${i})"><span><b>${p[0]}</b><small>${p[1]}</small></span><span class=arrow>›</span></button>`}).join('')}</div>
-<button class="expert" onclick="preferPhysical=false;choose()">我熟悉牌阵，直接选择 ›</button>`
+<button class="expert" onclick="choose()">我熟悉牌阵，直接选择 ›</button>`
  }else{
  content=heading('把问题问具体')+`<section class="box prompt fastAsk">
  <h2>${ask}</h2><p>${hint}</p>
@@ -325,9 +318,9 @@ function welcome(){
  <div class=row><label class=quiet><input type=checkbox ${quiet?'checked':''} onchange="quiet=this.checked;if(quiet)q='';welcome()">只在心中默念</label>${quiet?'':'<button class=outline onclick="exampleText()">用示例改写</button>'}</div>
  <div class=spreadLine><b>这次怎么看</b><button class=expert onclick="choose()">换个牌阵 ›</button></div>
  <p>${why}</p><small>${spreads[s][0]} · ${spreads[s].slice(1).join('、')}</small>
- ${coinHint(s)}<p class=tip>${preferPhysical?"按你手中的牌序录入牌名和方向，无需线上洗牌。":"线上抽牌请默念问题三遍，每默念一次，点一次洗牌。"}</p>
+ ${coinHint(s)}<p class=tip>在线起牌时，默念一次问题，洗一次牌，共三遍。已有实体牌，直接按牌位录入。</p>
  <div role=alert class=red id=warn></div>
- <div class="actions entryActions ${preferPhysical?'physicalFirst':''}"><button class=primary onclick="review()">洗牌 · 第 1 遍</button><button class=enterPhysical onclick="review(true)">${ico('起牌')}录入实体牌</button></div>
+ <div class="actions entryActions" role=group aria-label="选择起牌方式"><button class=primary onclick="review()">在线起牌</button><button class=enterPhysical onclick="review(true)">实体牌</button></div>
  <div class=center><button onclick="startOverKeepingQuestion()">‹ 换个问法</button></div>
  ${kind()>=0?`<small>${notices[kind()]}</small>`:''}</section>`
  }
@@ -352,10 +345,10 @@ dlg.close()
 if(i!==s||!guided)intent=i
 s=i;spreadPicked=true;guided=true;draw=[];manual=false
 stageTo(1)}
-function guide(){modal('使用指南',`<p>先选最接近的问法，参照示例写下自己的问题，也可以只在心中默念。每种问法都配有牌阵，想调整时点「换个牌阵」。每默念一次问题，亲手点一次洗牌，共三遍。依次点选牌背，翻完最后一张就能看到结论。使用实体牌时，点「用自己的实体牌」，选择问法并输入问题，点「录入实体牌」。按实际牌面选择牌名与方向，核对后点下一张。点上方牌位可以修改，全部录好后点「查看解读」。</p><p>解读按牌位排列，先展示手册原文，再分析牌位与同向组合。推荐根据所选困惑匹配。解读按问题关键词匹配本地主题，结合牌位和抽到的方向展开。牌义是象征性的自省素材，不能用于诊断、投资或预测事实。</p><p>记录保存在当前浏览器，可在记录页导出。</p>`+['起牌规则与卦象参断','数字读法（个人约定）'].map((t,i)=>`<details><summary>${t}</summary><p>${esc(info[i?3:0].replaceAll('### ','').replace('',''))}</p></details>`).join('')+guaAtlas())}
+function guide(){modal('使用指南',`<p>先选最接近的问法，参照示例写下自己的问题，也可以只在心中默念。每种问法都配有牌阵，想调整时点「换个牌阵」。选择「在线起牌」开始第一遍洗牌，每洗一遍默念一次问题，共三遍。依次点选牌背，翻完最后一张就能看到结论。如果使用自己的牌，在同一提问页点「实体牌」，直接进入牌位录入。按实际牌面选择牌名与方向，核对后点下一张。点上方牌位可以修改，全部录好后点「查看解读」。</p><p>解读按牌位排列，先展示手册原文，再分析牌位与同向组合。推荐根据所选困惑匹配。解读按问题关键词匹配本地主题，结合牌位和抽到的方向展开。牌义是象征性的自省素材，不能用于诊断、投资或预测事实。</p><p>记录保存在当前浏览器，可在记录页导出。</p>`+['起牌规则与卦象参断','数字读法（个人约定）'].map((t,i)=>`<details><summary>${t}</summary><p>${esc(info[i?3:0].replaceAll('### ','').replace('',''))}</p></details>`).join('')+guaAtlas())}
 function go(i){page=i;document.title='参述牌 · '+['起牌','牌典','记录','学习'][i];$('nav').innerHTML=['起牌','牌典','记录','学习'].map((t,j)=>`<button class="${i===j?'on':''}" onclick="go(${j})">${ico(t)+t}</button>`).join('');main.className=i?'':'home';[home,library,records,()=>learn()][i]();scrollTo(0,0)}
 function reset(i=0){questionStem=null;round=null;s=i;stage=3;gua="";coins=["",""];castOnline=false;draw=[];manual=done=false;id=0;note='';dlg.close();go(0)}
-function choose(){modal(preferPhysical&&stage===0?'实体牌 · 选择问法':'选择牌阵',spreads.map(([t,...v],i)=>`<button class=list onclick="applyChoice(${i})">${plans[i][0]} ${spreadPicked&&i===s?' · 当前':''}<small>${t}<br>${v.join('　')}</small>${coinHint(i)}</button>`).join(''))}
+function choose(){modal('选择牌阵',spreads.map(([t,...v],i)=>`<button class=list onclick="applyChoice(${i})">${plans[i][0]} ${spreadPicked&&i===s?' · 当前':''}<small>${t}<br>${v.join('　')}</small>${coinHint(i)}</button>`).join(''))}
 const plain=[["事情刚起步，方向还有选择的余地", "头绪太多，眼前的细节遮住了大方向"], ["你有机会主导方向，带着事情往前走", "更适合配合他人，先从辅助角色做起"], ["像藤蔓借力生长，灵活调整更容易推进", "原有做法变得僵硬，留给变化的空间太少"], ["优势容易被看见，适合站出来表达主张", "原来的影响力减弱，想法暂时难被看见"], ["方向虽不显眼，细微的线索能照亮下一步", "看似有指引，但信息纷杂，容易误判"], ["基础扎实，可以承接更长远的安排", "看似稳固的前提正在松动"], ["有耐心也有空间，让新事物慢慢成长", "缺少持续的支持，投入暂时难有起色"], ["适合果断取舍，打破旧的做法", "旧习惯成了束缚，改变的动力不足"], ["细节和品质是优势，值得继续打磨", "细节疏漏，可能掩盖原本的价值"], ["资源和信息流动起来，发展空间变大", "原有渠道受阻，事情容易停在原地"], ["细小而持续的付出正在发挥作用", "事情来得太急太多，容易超出掌控"], ["表面安静，背后已有新的想法或联系", "无效的牵扯正在消耗注意力"], ["进展虽慢，已有的成果可以逐步积累", "消耗快于积累，原有储备容易流失"], ["新的行动机会出现，适合主动探索", "动力减弱，原定行动可能难以展开"], ["交流的窗口打开，容易建立新联系", "沟通遇到阻隔，关系容易产生误会"], ["条件正在变化，仍有转圜的空间", "原来的办法太固定，难以跟上变化"], ["情况多变，灵活应对能找到突破口", "局面缺少变化，重复旧方法难有进展"], ["热情与关注度正高，行动容易得到回应", "热度渐退，继续强推可能适得其反"], ["已有成果适合整理、保留和继续培养", "原有积累不稳，资源可能分散流失"], ["变化带来行动机会，适合调整做法", "习惯沿用旧办法，改变迟迟没有发生"], ["重视品质和呈现，长处容易被看见", "做工或表达不够细致，影响整体印象"], ["力量正在积聚，适合集中精力办一件事", "原来的热情冷却，支持也在减弱"], ["流动和交流带来新的可能", "联系或进展中断，暂时缺少推动力"], ["经验、学习或他人的帮助能提供支持", "原以为可靠的帮助，可能反而带来限制"], ["独立思考能发现不同寻常的办法", "过多的照顾可能削弱自主判断"], ["清楚的规则与责任能让局面稳定", "表面有规矩，实际执行可能并不公平"], ["压力也是挑战，考验决断和承担能力", "压力让人退缩，行动缺少把握"], ["回报来自持续劳动，重在稳定积累", "收入与支出节奏不稳，积累容易被消耗"], ["额外机会可能来自合作或新的收入渠道", "额外机会有限，回报更依赖实际付出"], ["彼此实力相近，既能合作也可能竞争", "过度依赖或暗中较劲，容易失去主见"], ["竞争和冲动可能加快资源消耗", "互助与分工有助于减轻个人负担"], ["温和地表达才华，更容易得到回应", "表达容易带刺，好意也可能引发摩擦"], ["有打破常规的创造力，也容易言辞过直", "更倾向照旧做事，新想法不易展现"], ["新事物刚萌芽，有继续成长的空间", "开始所需的条件不足，计划容易搁浅"], ["旧阶段正在过去，适合尝试新的方式", "放不下旧习惯，更新的脚步受阻"], ["能力逐渐成熟，开始准备承担责任", "对成长或承担责任仍有回避"], ["可以独立处理事情，把能力用到实践中", "对外部帮助依赖较多，自主空间有限"], ["势头正盛，有力量推进重要的事", "高峰后的消耗显现，原有势头减弱"], ["原有动力逐渐减弱，继续推进更费力", "低迷正在缓解，行动的力量逐步回来"], ["积累的问题开始显露，需要停下来处理", "原来的问题逐渐缓解，节奏有望恢复"], ["旧的路径走到尽头，事情陷入僵局", "僵局出现松动，事情有了新的走法"], ["适合收拢成果，暂时低调蓄力", "原来藏着的事开始显露，储备也有消耗"], ["旧路接近尽头，转变中仍有新可能", "眼前虽有转机，背后仍有不稳的因素"], ["想法正在成形，还需要安静准备", "计划尚未成熟，过早公开容易中断"], ["当前重在休整和培养条件，成果需要时间", "消耗多于补充，原有节奏难以维持"], ["信守承诺、包容差异，有助于稳定合作", "承诺与实际有落差，信任容易动摇"], ["讲原则、敢取舍，有助于推动改变", "迟疑或失信让原来的约定难以落实"], ["能随环境变化调整，找到可行的方向", "思路被旧经验困住，局面难以流动"], ["善意与持续照料让新事物有机会成长", "成长过程受到干扰，缺少延续的条件"], ["热情又得体的表达能带动彼此回应", "冷淡或失礼容易让双方拉开距离"]]
 function meaning(n,r){return `<span class="meaning"><b>${tips[n][r][0]}</b>${plain[n][r]}。</span>`}
 function home(){
@@ -367,7 +360,7 @@ main.innerHTML=`<div class=center><i class=line></i><button class=title onclick=
 ${done?`<p class=muted style="overflow-wrap:anywhere">${esc(q)||'本次牌面'}</p>`:`<p class=muted>${s===13?'请在安静处起牌，避开子时和午时':manual?'依次选牌，点击已录入的牌可调整顺逆位':'静心想一件事，洗牌后亲手选牌，再逐张翻开'}</p>${guided?`<p class=questionText>${quiet?"已在心中默念":esc(q)}</p>`:`<div class=question>${ico('pen')}<input maxlength=160 placeholder="写下你想问的事（选填）" value="${esc(q)}" oninput="q=this.value"></div>`}
 <button class=return onclick="returnTo(${guided?1:0})">${guided?"‹ 调整问题":"‹ 新手引导"}</button>`}
 ${done?'':`<div class="deck layout${s} ${v.length>3?'many':''}">${v.map((t,i)=>{let d=draw[i],c=d&&cards[d.n];return `<button class=slot onclick="${done?'detail(0,'+d.n+','+d.r+')':manual?'pick('+i+')':'finish()'}"><span class=card>${d?art(d.n,d.r):back()}</span><span class=label><span class=num>${pad(i+1)}</span>${t}</span>${d?`<span class="caption ${d.r?'red':''}">${c.n} ${c.t} · ${d.r?'逆':'顺'}位</span>${meaning(d.n,d.r)}`:''}</button>`}).join('')}</div>`}
-${done?reading():`<button class=primary onclick="finish()">${ico('star')}${manual?(full?'查看解读':'继续录入') :'开始洗牌'}</button><div class=tools><button onclick="${manual?'returnTo(guided?1:0)':'pick(0)'}">${ico('pen')}${manual?'改用线上抽牌':'录入实体牌'}</button><i></i><button onclick="choose()">${ico('shuffle')}切换牌阵</button></div>`}`
+${done?reading():`<button class=primary onclick="finish()">${ico('star')}${manual?(full?'查看解读':'继续录入') :'开始洗牌'}</button><div class=tools><button onclick="${manual?'returnTo(guided?1:0)':'pick(0)'}">${ico('pen')}${manual?'在线起牌':'实体牌'}</button><i></i><button onclick="choose()">${ico('shuffle')}切换牌阵</button></div>`}`
 }
 let physicalIndex=0,physicalDir=0
 function pick(i){
