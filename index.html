@@ -353,6 +353,74 @@ main>.tabs button,.academy>.lessons button{font-size:clamp(12px,3.4vw,15px);padd
 .academy .tutorial .print{width:64px}
 .academy .tutorial{padding:18px 13px;gap:10px}
 }
+/* 信息层级 */
+body{--quiet:#596961;--sans:"PingFang SC","Microsoft YaHei",sans-serif}
+header .brand small{display:none}
+header>nav button{font:400 15px var(--sans)}
+header>nav button.on{font-weight:650}
+header .brand span{font-size:25px}
+header #help{font-size:13px;color:var(--quiet)}
+.front>div{top:32%}
+.front h1{margin:0}
+.folioIndex span{font-size:14px;font-weight:500;color:var(--quiet)}
+.folioIndex button.expert{font:500 14px var(--sans);padding:13px 0 13px 12px}
+.journey .topics{border:0;background:#eae8dd;border-radius:9px;padding:4px;gap:2px}
+.journey .topics button{font:400 15px/40px var(--sans);color:#53615c;border-radius:6px}
+.journey .topics button[aria-pressed=true]{font-weight:600}
+.journey .options button{border-color:#25493721;min-height:64px;gap:0;padding:12px 0}
+.journey .options button:before{display:none}
+.journey .options button b{font:500 18px/1.5 var(--sans);letter-spacing:.015em;color:var(--pine)}
+.journey .options button .arrow{color:#73847b;font:24px var(--sans);padding:0 5px}
+main.home:has(.fastAsk){padding-top:18px}
+main .journey .box.fastAsk{margin:0 auto;padding:12px 0;border:none;text-align:left}
+.askTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.journey .askTitle h1{font:700 clamp(24px,4vw,31px)/1.35 var(--song);letter-spacing:.02em}
+.askTitle h1:before{display:none!important}
+.askTitle .print{width:65px}
+.fastAsk p.askHint{font:14px/1.6 var(--sans);color:var(--quiet);margin:6px 0 16px}
+main .fastAsk textarea{border-color:#b4bbaa;background:#fffef9;padding:15px;font-size:17px;border-radius:10px;line-height:1.6}
+.fastAsk .row label,.fastAsk .row button.outline,.fastAsk .backAsk button,.fastAsk .backAsk summary,.fastAsk .howAsk summary,.fastAsk .contextForm summary{font:400 14px/1.6 var(--sans);color:var(--quiet);cursor:pointer}
+.fastAsk .row button.outline{border:0;color:#964332;padding:8px 0}
+.fastAsk .row label{display:flex;align-items:center;gap:6px}
+.fastAsk .row input{width:18px;height:18px;margin:0}
+.fastAsk .howAsk summary,.fastAsk .contextForm summary{padding:9px 0}
+.fastAsk .contextForm{margin:0}
+.fastAsk .spreadLine{margin-top:15px;padding-top:16px}
+.fastAsk .spreadLine b{font:600 17px var(--sans)}
+.fastAsk .spreadLine button{font-size:14px;background:none}
+.fastAsk .roles{display:block;font:14px/1.7 var(--sans);color:var(--quiet)}
+.fastAsk .backAsk{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:14px;margin-top:14px}
+.fastAsk .backAsk button{padding:0}
+.fastAsk .backAsk summary{text-align:right}
+.fastAsk .backAsk p,.fastAsk .howAsk p{font-size:14px}
+.fastAsk .entryActions{margin-top:22px;gap:12px}
+.fastAsk .entryActions button{border-radius:9px!important;font:600 16px/24px var(--sans)}
+main .result .verdict{border:0;background:#fffdf6;border-radius:12px;padding:22px;text-align:left}
+.result .verdict>small{color:var(--quiet);font-size:13px}
+.result .verdict h2{font:700 clamp(22px,3vw,28px)/1.46 var(--song);margin:6px 0 14px;letter-spacing:.01em}
+.result .verdict p{font:400 15px/1.8 var(--sans);color:#465950;margin:12px 0}
+.result .verdict .nextAction{background:#eaf0e7;padding:13px 16px;border-radius:7px;color:#163f35}
+.nextAction b{display:block;margin-bottom:4px}
+.result .verdict .tabs button{font-size:13px;border:0;border-bottom:1px solid #b3bbaa;background:none;padding:4px;color:#285343}
+main .academy .shortLessons{display:grid;gap:0 30px;margin:16px 0 28px}
+.shortLessons button{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px 0;border-bottom:1px solid #25493721;gap:12px}
+.shortLessons span{font:500 17px var(--sans)}
+.shortLessons small{color:var(--quiet);font:14px var(--sans);white-space:nowrap}
+.courseTitle{font-size:21px}
+main .tabs.lessons button,main>.tabs button{font-family:var(--sans);font-weight:400}
+@media(max-width:720px){
+header{height:96px}
+header>nav{top:50px;height:46px}
+header .brandMark{width:34px}
+header .brand span{font-size:22px}
+.front{height:130px}
+.front h1{font-size:clamp(28px,8vw,34px)}
+.journey .topics{grid-template-columns:repeat(4,1fr);margin-bottom:7px}
+.journey .options button{min-height:56px}
+.journey .options button b{font-size:17px}
+main .academy .shortLessons{grid-template-columns:1fr}
+main .result .verdict{padding:17px}
+}
 </style>
 <svg id="paper"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header><button class="brand" onclick="go(0)"><img class="brandMark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIj4KIDxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQ3IiBmaWxsPSIjZmFmNGUzIiBzdHJva2U9IiMxYTQ5NDAiIHN0cm9rZS13aWR0aD0iNCIvPgogPGNsaXBQYXRoIGlkPSJzZWFsIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NCIvPjwvY2xpcFBhdGg+CiA8ZyBjbGlwLXBhdGg9InVybCgjc2VhbCkiPgogIDxjaXJjbGUgY3g9IjYyIiBjeT0iMjgiIHI9IjEyIiBmaWxsPSIjYmM0YjMyIi8+CiAgPHBhdGggZD0iTTMgNjMgMzQgMjVsMjUgMzEgMTctMTYgMjMgMjV2MzBIM1oiIGZpbGw9IiM3ZDliODciLz4KICA8cGF0aCBkPSJNMCA1OXExNy0xMiAzNC0zNGwtOSAyMyAxMC04IDE2IDIycTE4LTEwIDI5LTI0bDIxIDIwdjQzSDBaIiBmaWxsPSIjMTk0ODNmIi8+CiAgPHBhdGggZD0iTTMgNTdRMjkgNTUgNTAgNzAgNzEgNTUgOTcgNTdNMTAgNjhxMTggMCAzMyA5bTE0IDBxMTUtOSAzMy05IiBzdHJva2U9IiNmYWY0ZTMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTM3IDg1aDI2IiBzdHJva2U9IiNkOWFkNmQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiA8L2c+Cjwvc3ZnPgo=" alt=""><span>参述<small>参一象，述万物。</small></span></button><nav></nav><button id="help" onclick="guide()">使用指南</button></header><main></main><dialog></dialog>
@@ -417,7 +485,7 @@ function landscape(){
 }
 window.addEventListener('resize',landscape)
 function frontispiece(){
- return '<div class="front"><canvas aria-hidden="true" class="scrollArt"></canvas><div><span>参 述　·　问 事 篇</span><h1>今日何问<span>？</span></h1></div></div><div class="folioIndex"><span>选个问法，写下你的问题</span><button class="expert" onclick="choose()">直接选牌阵 ↗</button></div>'
+ return '<div class="front"><canvas aria-hidden="true" class="scrollArt"></canvas><div><h1>今日何问<span>？</span></h1></div></div><div class="folioIndex"><span>选择问法</span><button class="expert" onclick="choose()">直接选牌阵 ›</button></div>'
 }
 function woodcut(type){
  const prints={
@@ -455,7 +523,7 @@ const plans=[
 ['这件事会怎样发展？','按时间看现状、过程和可能的结果。','我的未来怎么样？','未来三个月，如果我按现在的计划备考，过程中要留意什么，进度可能怎样变化？','选一件正在发生的事，说明你会继续做什么、想看到什么时候。'],
 ['现在适合开始吗？','看看现在的条件是否足够，能不能迈出第一步。','我能成功吗？','按我目前的时间安排，这周适合开始一门新课程吗？','限定一个具体动作和开始时间。想同时看利弊，可以选「这件事要不要做？」。'],
 ['问题卡在哪里？','把问题本身、影响因素和建议分开看。','为什么总是不顺？','最近两周我的复习进度总是落后，主要卡在哪里，可以怎样调整？','描述一个反复出现的现象，问原因和可以改变的地方。'],
-['这件事要不要做？','看采取一项行动的好处、风险和趋势。','我要换工作吗？','如果我下个月申请内部转岗，对接下来半年的职业发展有什么利弊？','只考虑一个行动。若已有两个具体方案，请改选「两个方案怎么选」。'],
+['这件事要不要做？','看采取一项行动的好处、风险和趋势。','我要换工作吗？','如果我下个月申请内部转岗，对接下来半年的职业发展有什么利弊？','写下你想做的事，以及最想了解的影响。'],
 ['两个方案怎么选？','把两个方案的过程和结果放在一起比较。','我该怎么办？','以未来半年积累项目经验为目标，留在原团队和转到新团队各有什么机会与困难？','给两个方案设置同一个时间范围和衡量标准。先写或先默念的是 A，另一个是 B。'],
 ['下一步该怎么做？','找出可用资源、阻碍和最值得先做的行动。','怎样才能变好？','为了在月底前交出作品集初稿，我可以用哪些资源，应该先做什么？','说明想达成的目标、截止时间和手头的限制。'],
 ['怎样全面评估一个决定？','从目标和自身条件出发，评估一条路线。','读研好不好？','如果明年申请在职研究生，结合目前的工作安排，我有哪些优势和短板，可能遇到什么变化？','写明准备做的决定、目标和现实条件，聚焦一条路线。'],
@@ -477,10 +545,10 @@ const extra=[
 [2,'作息为什么总被打乱？','找到影响睡前安排的因素。','我能睡好吗？','最近一周我常比计划晚睡，是什么活动占用了睡前时间，可以先调整哪一项？','描述一个具体习惯和希望改变的时段。',['最常拖到很晚的事情是什么？','哪些临时安排反复出现？','今晚能提前结束哪件事？']],
 [5,'压力大时，怎样照顾自己？','盘点压力来源、可用支持和行动。','我什么时候会好？','这两周工作集中到期，我怎样调整日程，给自己留出休息时间？','聚焦日程和支持，不用牌面判断病情。',['最耗精力的事情是哪件？','谁能分担一点？','哪个限制最难协调？','哪些额外承诺可以暂缓？','今天想给自己留出哪段时间？']],
 [3,'适合开始新的生活习惯吗？','看看一项改变的好处和坚持难点。','我能坚持吗？','下周开始把午休时间留给自己，这个安排有哪些好处和困难？','选一个日常安排，设定一段试行时间。',['最希望腾出时间做什么？','什么最容易打断计划？','到周末怎样判断安排是否合适？']],
-[1,'有没有？','问一个机会或条件是否具备。','还有没有机会？','这周我有没有机会再向客户争取一次方案沟通？','说明什么机会、哪个对象和多长时间。',['有哪些明确回复或可确认的时间窗口？']],
-[1,'在不在？','聚焦一个条件是否仍然存在。','还在不在？','上次谈好的合作窗口现在还在不在？','说明对象和时间。找人或找物时，请直接联系或现场查找。',['谁能直接确认当前状态？']],
-[1,'是不是？','把猜测整理成一个可以核对的假设。','是不是这样？','这次进度慢，是不是因为双方还没确认交付标准？','一次只问一个假设，避免双重否定。',['什么证据可以支持或推翻这个猜测？']],
-[1,'能不能做？','按手册的单牌判断看行动可行性。','我能不能行？','按目前的准备情况，这周能不能先提交一版试稿？','写清准备采取的一个动作和时间。',['还差哪个必要条件？']]]
+[1,'这个机会还存在吗？','问一个机会或条件是否具备。','还有没有机会？','这周我有没有机会再向客户争取一次方案沟通？','说明什么机会、哪个对象和多长时间。',['有哪些明确回复或可确认的时间窗口？']],
+[1,'之前谈好的条件还算数吗？','聚焦一个条件是否仍然存在。','还在不在？','上次谈好的合作窗口现在还在不在？','说明对象和时间。找人或找物时，请直接联系或现场查找。',['谁能直接确认当前状态？']],
+[1,'我的猜测有依据吗？','把猜测整理成一个可以核对的假设。','是不是这样？','这次进度慢，是不是因为双方还没确认交付标准？','一次只问一个假设，避免双重否定。',['什么证据可以支持或推翻这个猜测？']],
+[1,'我现在能迈出这一步吗？','按手册的单牌判断看行动可行性。','我能不能行？','按目前的准备情况，这周能不能先提交一版试稿？','写清准备采取的一个动作和时间。',['还差哪个必要条件？']]]
 const labels=['财运与收入','健康与作息','是非判断']
 const notices=['围绕实际收支反思，不预测金额、股票涨跌或赌局结果。','仅用于日常习惯反思。身体不适请咨询医生，不能用牌面判断疾病、用药或治疗。','借用单牌判断作象征性参考。牌面不能确认人或物的位置、他人心意或客观事实。']
 let intent=-1
@@ -497,21 +565,22 @@ function welcome(){
  let content
  if(stage===0){
  requestAnimationFrame(landscape);content=frontispiece()+`
-<div class="topics">${groups.map(([t],i)=>`<button aria-pressed="${category===i}" onclick="topic(${i})">${t}</button>`).join('')}</div>
-<div class="options">${groups[category].slice(1).map(i=>{let p=i<14?plans[i]:extra[i-14].slice(1);return `<button onclick="selectPlan(${i})"><span><b>${p[0]}</b><small>${p[1]}</small></span><span class=arrow>›</span></button>`}).join('')}</div>
+<div class="topics">${groups.map(([t],i)=>`<button aria-pressed="${category===i}" onclick="topic(${i})" aria-label="${t}">${["常见","收支","健康","是非","发展","选择","事业","感情"][i]}</button>`).join('')}</div>
+<div class="options">${groups[category].slice(1).map(i=>{let p=i<14?plans[i]:extra[i-14].slice(1);return `<button onclick="selectPlan(${i})"><span><b>${p[0]}</b></span><span class=arrow>›</span></button>`}).join('')}</div>
 `
  }else{
- content=heading('把问题问具体').replace('</div>',woodcut('brush')+'</div>')+`<section class="box prompt fastAsk">
- <h2>${ask}</h2><p>${hint}</p>
- <div class=sample><small>比较宽泛</small><p>${vague}</p><small class=red>可以这样问</small><p>${example}</p></div>
- ${quiet?'':`<textarea aria-label="我的问题" rows=2 maxlength=160 placeholder="写下自己的问题…" oninput="q=this.value;warn('')">${esc(q)}</textarea>`}
+ content=`<section class="box prompt fastAsk">
+ <div class="askTitle"><h1>${ask}</h1>${woodcut('brush')}</div>
+ <p class="askHint">${hint}</p>
+ ${quiet?'':`<textarea aria-label="我的问题" rows=3 maxlength=160 placeholder="写下你的问题…" oninput="q=this.value;warn('')">${esc(q)}</textarea>`}
  <div class=row><label class=quiet><input type=checkbox ${quiet?'checked':''} onchange="quiet=this.checked;if(quiet)q='';welcome()">只在心中默念</label>${quiet?'':'<button class=outline onclick="exampleText()">用示例改写</button>'}</div>
- ${contextForm()}<div class=spreadLine><b>这次怎么看</b><button class=expert onclick="choose()">换个牌阵 ›</button></div>
- <p>${why}</p><small>${spreads[s][0]} · ${spreads[s].slice(1).join('、')}</small>
- ${coinHint(s)}<p class=tip>在线起牌时，默念一次问题，洗一次牌，共三遍。已有实体牌，直接按牌位录入。</p>
+ <details class="howAsk"><summary>怎么问更具体？</summary><div class=sample><small>比较宽泛</small><p>${vague}</p><small class=red>可以这样问</small><p>${example}</p></div></details>
+ ${contextForm()}<div class=spreadLine><b>${spreads[s][0]}</b><button class=expert onclick="choose()">换牌阵 ›</button></div>
+ <small class="roles">${spreads[s].slice(1).join('　·　')}</small>
+ ${s===2?coinHint(s):''}
  <div role=alert class=red id=warn></div>
  <div class="actions entryActions" role=group aria-label="选择起牌方式"><button class=primary onclick="review()">在线起牌</button><button class=enterPhysical onclick="review(true)">实体牌</button></div>
- <div class=center><button onclick="startOverKeepingQuestion()">‹ 换个问法</button></div>
+ <div class="backAsk"><button onclick="startOverKeepingQuestion()">‹ 换个问法</button><details><summary>起牌说明</summary><p>${why}</p>${s===2?"":coinHint(s)}<p>在线起牌时，默念一次问题，洗一次牌，共三遍。已有实体牌，直接按牌位录入。</p></details></div>
  ${kind()>=0?`<small>${notices[kind()]}</small>`:''}</section>`
  }
  main.innerHTML='<div class=journey>'+content+'</div>'+(stage===0?'<footer class=brandNote>第三方研习工具 · 推荐配合正版参述牌使用</footer>':'')
@@ -665,7 +734,7 @@ function learn(k=chapter){
  const area=$('#course')
  if(k===6)return basics()
  if(!k)area.innerHTML=`<section class="tutorial"><div><span>零基础　·　已完成 ${completed.length} / 7 课</span><h2>初识天干地支</h2><p>从生肖认地支，从牌名辨五行。</p><button onclick="unitGo(unit)">${unit||completed.length?"继续学习":"开始第一课"}　→</button></div>${woodcut("peaks")}<div class=fan>${[11,1,2].map(n=>art(n)).join('')}</div></section>
- <div class="lineEntry"><button class="box" onclick="yiOpen()"><small>点图练习　›</small><h3>五行生克</h3>顺着箭头找生克</button><button class="box" onclick="yiOpen(1)"><small>拼卦练习　›</small><h3>后天八卦九宫</h3>变一爻，认新卦</button></div><button class="outline" onclick="yiOpen(2)">易学练习与错题本</button><div class="lineEntry"><button class="box" onclick="learn(4)"><small>看演示　›</small><h3>学取卦</h3>换牌看左右卦怎么变</button><button class="box" onclick="beginLineTest()"><small>随机 5 题　›</small><h3>取卦测试</h3>从认爻到读顺逆币</button></div><button class="outline" onclick="trialLesson()">模拟解牌 · 5 个案例，先解再对照</button><div class=modules>${[['认清单牌','50 张','看图辨方向，对照顺逆位'],['选择牌阵','14 种','看摆法，学会按牌位提问'],['看牌间关系','31 组','辨别同向的合、冲与刑'],['卦象与数字','进阶','学取卦、顺逆币与数字读法'],['随堂练习','自测','先想答案，再看依据']].map(([t,n,d],i)=>`<button class="box" onclick="learn(${i+1})"><small>${n}　›</small><h3>${t}</h3>${d}</button>`).join('')}<button class=box onclick="exampleLesson()"><small>示范　›</small><h3>三牌连读</h3>用副业问题学会串联牌义</button></div><p class=tip>课程依据资料库手册整理。案例和练习为教学示例，学习进度单独保存在当前浏览器。</p>`
+ <div class="lineEntry shortLessons">${[['五行生克','yiOpen()','看图'],['后天八卦九宫','yiOpen(1)','变爻'],['学取卦','learn(4)','演示'],['取卦测试','beginLineTest()','5 题'],['模拟解牌','trialLesson()','案例'],['易学练习与错题本','yiOpen(2)','复习']].map(([name,fn,tag])=>`<button onclick="${fn}"><span>${name}</span><small>${tag} ›</small></button>`).join('')}</div><h3 class="courseTitle">课程目录</h3><div class=modules>${[['认清单牌','50 张','看图辨方向，对照顺逆位'],['选择牌阵','14 种','看摆法，学会按牌位提问'],['看牌间关系','31 组','辨别同向的合、冲与刑'],['卦象与数字','进阶','学取卦、顺逆币与数字读法'],['随堂练习','自测','先想答案，再看依据']].map(([t,n,d],i)=>`<button class="box" onclick="learn(${i+1})"><small>${n}　›</small><h3>${t}</h3>${d}</button>`).join('')}<button class=box onclick="exampleLesson()"><small>示范　›</small><h3>三牌连读</h3>用副业问题学会串联牌义</button></div><p class=tip>课程依据资料库手册整理。案例和练习为教学示例，学习进度单独保存在当前浏览器。</p>`
  else if(k<=3){
  let choices=k===1?families:k===3?[...new Set(rels.map((_,i)=>relGroup(i)))]:['1 张','3 张','4 张','5 张','6 张','7 张']
  area.innerHTML=`<p>${['','先看牌名和编号，再对照两个方向的含义。','选一个问题，看看每张牌应该放在哪里。','只用天干、地支单牌配对。所有成员必须同为顺位或同为逆位。'][k]}</p><input type=search aria-label="搜索课程" placeholder="${['','找牌号、牌名或关键词','找牌阵名称或问题','找关系或组成牌，例如甲木'][k]}" value="${esc(term)}" oninput="term=this.value;catalog()"><div class="tabs choices">${['',...choices].map(t=>`<button class="${facet===t?'on':''}" onclick="facet='${t}';learn()">${t||'全部'}</button>`).join('')}</div><div id=items></div>`
@@ -916,7 +985,7 @@ function changeCount(){
  showSample()
 }
 function actualDraw(v){
- return '<div class="actualDraw">'+draw.map(({n,r},i)=>`<article><small>${pad(i+1)} · ${v[i]}</small>${optionTag(i)}<button class="peek" onclick="framePeek(${n},${r})">${art(n,r)}<small>${readFrame(n).includes('?')?'爻线待核 · 补录':'放大看爻线'}</small></button><strong>${cards[n].t} <em>${directionText(r)}</em></strong></article>`).join('')+'</div>'
+ return '<div class="actualDraw">'+draw.map(({n,r},i)=>`<article><small>${pad(i+1)} · ${v[i]}</small>${optionTag(i)}<button class="peek" aria-label="放大查看${cards[n].t}的爻线" onclick="framePeek(${n},${r})">${art(n,r)}${readFrame(n).includes('?')?'<small>补录爻线</small>':''}</button><strong>${cards[n].t} <em>${directionText(r)}</em></strong></article>`).join('')+'</div>'
 }
 
 // 每条边转到牌底后的左右顺序。下、右（顺时针）、上（倒转）、左（逆时针）。
@@ -3668,11 +3737,11 @@ function quickRead(){
  }
  const hit=combinations(draw)[0]
  const reason=hit?'<p><b>'+hit.c.t+' · '+directionText(hit.r)+'</b>　'+pairNotes[hit.i][hit.r]+'。</p>':''
- return '<section class="box verdict"><small>本次解读 · 本地规则分析</small>'+(info?'<p class="caseNote">'+esc(info)+'</p>':'')+(s===4?decisionRead():'<h2>'+esc(title)+'</h2><p>'+esc(body)+'</p>')+reason+
+ return '<section class="box verdict"><small>本次解读</small>'+(s===4?decisionRead():'<h2>'+esc(title)+'</h2><p>'+esc(body)+'</p>')+(info?'<p class="caseNote">'+esc(info)+'</p>':'')+reason+
  (status?'<p><b>结合目前的状态</b>　'+status+'</p>':'')+
  (c.fact?'<p>把「'+esc(c.fact)+'」作为约束。如果这条条件不能改变，先排除需要打破它才能成立的做法。</p>':'')+
- (s!==4?'<p><b>下一步</b>　'+(priorities[c.goal]||themeStep())+'</p>':'')+
- '<div class="tabs">'+jumpBook('originals','手册原文')+(elementLinks().length?jumpBook('relations','五行关系'):draw.some(d=>d.n>=33&&d.n<=44)?jumpBook('relations','阶段提示'):'')+jumpBook('analysis','逐张分析')+jumpBook('further','继续追问')+jumpBook('review','保存与复盘')+'</div></section>'
+ (s!==4?'<p class="nextAction"><b>下一步</b> '+(priorities[c.goal]||themeStep())+'</p>':'')+
+ '<div class="tabs">'+jumpBook('originals','手册原文')+(elementLinks().length?jumpBook('relations','五行关系'):draw.some(d=>d.n>=33&&d.n<=44)?jumpBook('relations','阶段提示'):'')+jumpBook('analysis','逐张分析')+jumpBook('further','继续追问')+jumpBook('review','保存与复盘')+'</div><small>由本地规则整理，供学习参考。</small></section>'
 }
 function jointRead(){
  if(draw.length!==3)return ''
