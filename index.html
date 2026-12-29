@@ -149,6 +149,14 @@
 .bookText .relevant{background:#f1eddf;padding:10px 13px;border-left:3px solid #af8854}
 .originals article button{margin-top:10px}
 .result [id]{scroll-margin-top:76px}
+.whole .fullCopy,.whole .pairText,.whole .added,.whole.side,.whole .side p{text-align:left;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.whole .bookSide,.pair.whole .side{padding:14px;min-width:0}
+.whole h4{margin:16px 0 6px;color:#8e462f;font-size:17px}
+.whole .bookSide>h4{margin-top:0}
+.whole p{margin:7px 0}
+.whole .added{border-top:1px solid #cdbf9e;padding-top:14px;margin-top:18px}
+@media(max-width:680px){.parallel.whole,.pair.whole{display:grid;grid-template-columns:minmax(0,1fr)}.whole .marked,.whole .picked{order:-1}}
+@media(min-width:681px){.tabs.bookJump{display:none}} .bookSide{scroll-margin-top:14px}
 </style>
 <canvas></canvas><svg id="paper"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header><button class="brand" onclick="go(0)"><img class="brandMark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgODgiIGZpbGw9Im5vbmUiPgogPGcgc3Ryb2tlPSIjZmFmN2VlIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHJlY3QgeD0iMTAiIHk9IjE0IiB3aWR0aD0iNDMiIGhlaWdodD0iNjMiIHJ4PSI3IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjIgMzEuNSA0NS41KSIgZmlsbD0iI2I0OGI1MCIvPgogIDxyZWN0IHg9IjQ3IiB5PSIxNCIgd2lkdGg9IjQzIiBoZWlnaHQ9IjYzIiByeD0iNyIgdHJhbnNmb3JtPSJyb3RhdGUoMjIgNjguNSA0NS41KSIgZmlsbD0iIzM0Njc1YyIvPgogPC9nPgogPHBhdGggZD0ibTEwIDI5IDkgMjJtNzEtMjItOSAyMiIgc3Ryb2tlPSIjZmZmMWNlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogPHJlY3QgeD0iMjIiIHk9IjIiIHdpZHRoPSI1NiIgaGVpZ2h0PSI4NCIgcng9IjkiIGZpbGw9IiNmYWY3ZWUiLz4KIDxyZWN0IHg9IjI2IiB5PSI2IiB3aWR0aD0iNDgiIGhlaWdodD0iNzYiIHJ4PSI2IiBmaWxsPSIjZmZmOGU5IiBzdHJva2U9IiMxOTNmMzciIHN0cm9rZS13aWR0aD0iNCIvPgogPGNpcmNsZSBjeD0iNTIiIGN5PSIzMCIgcj0iMTEiIGZpbGw9IiNiZDQ4MmUiLz4KIDxwYXRoIGZpbGw9IiM3NDk1ODkiIGQ9Ik0yOCA1MiAzNiA0MFEzOCAzNyA0MCA0MEw0OSA1MSA2MSAzNlE2MyAzMyA2NSAzNkw3MiA0NlY2OEgyOFoiLz4KIDxwYXRoIGZpbGw9IiMxOTNmMzciIGQ9Ik0yNyA2MVEzMiA1NyA0MyA0M1E0NSA0MCA0NyA0M1E1NiA1NiA2NSA1OUw3MyA1NVY3NlE3MyA4MSA2NyA4MUgzM1EyNyA4MSAyNyA3NloiLz4KIDxwYXRoIGQ9Ik03MiA1M1E0MiA2MCA1MSA2NVE2MiA3MSAzOCA4MEg0OVE2OCA3MCA1NiA2NVE0OCA2MiA3MiA1M1oiIGZpbGw9IiNmZmYzZDUiLz4KPC9zdmc+Cg==" alt=""><span>参述牌</span></button><nav></nav><button id="help" onclick="guide()">使用指南</button></header><main></main><dialog></dialog>
@@ -288,7 +296,7 @@ stageTo(1)}
 function coinPanel(){
 let names=palaces.map(p=>p.name)
 return `<section class=box><details ${gua?'open':''}><summary>进阶选项 · 录入卦象和顺逆币</summary><p>如果已用牌框取卦，请选出对应卦象，再按两枚实体币的落面录入。堆叠、卡住或没落稳时选中宫。没有实体币可以跳过。</p><label>卦象 <select onchange="gua=this.value;coinRead()"><option value="">请选择</option>${names.map(t=>`<option ${t===gua?'selected':''}>${t}</option>`).join('')}</select></label><div class=coinrow>${coins.map((c,i)=>`<label>第${i+1}枚 <select onchange="coins[${i}]=this.value;coinRead()"><option value="">未录入</option>${['顺风','逆水'].map(t=>`<option ${t===c?'selected':''}>${t}</option>`).join('')}</select></label>`).join('')}</div><div id=coinout aria-live=polite>${coinText()}</div></details></section>`}
-function guide(){modal('使用指南',`<p>先选最接近的问法，参照示例写下自己的问题，也可以只在心中默念。每种问法都配有牌阵，想调整时点「换个牌阵」。每默念一次问题，亲手点一次洗牌，共三遍。依次点选牌背，翻完最后一张就能看到结论。使用实体牌时，点「用自己的实体牌」，选择问法并输入问题，点「录入实体牌」。按实际牌面选择牌名与方向，核对后点下一张。点上方牌位可以修改，全部录好后点「查看解读」。</p><p>解读按牌位排列，摘录手册并查找同向组合。推荐根据所选困惑匹配。解读按问题关键词匹配本地主题，结合牌位和抽到的方向展开。牌义是象征性的自省素材，不能用于诊断、投资或预测事实。</p><p>记录保存在当前浏览器，可在记录页导出。</p>`+['起牌规则与卦象参断','数字读法（个人约定）'].map((t,i)=>`<details><summary>${t}</summary><p>${esc(info[i?3:0].replaceAll('### ','').replace('',''))}</p></details>`).join('')+guaAtlas())}
+function guide(){modal('使用指南',`<p>先选最接近的问法，参照示例写下自己的问题，也可以只在心中默念。每种问法都配有牌阵，想调整时点「换个牌阵」。每默念一次问题，亲手点一次洗牌，共三遍。依次点选牌背，翻完最后一张就能看到结论。使用实体牌时，点「用自己的实体牌」，选择问法并输入问题，点「录入实体牌」。按实际牌面选择牌名与方向，核对后点下一张。点上方牌位可以修改，全部录好后点「查看解读」。</p><p>解读按牌位排列，先展示手册原文，再分析牌位与同向组合。推荐根据所选困惑匹配。解读按问题关键词匹配本地主题，结合牌位和抽到的方向展开。牌义是象征性的自省素材，不能用于诊断、投资或预测事实。</p><p>记录保存在当前浏览器，可在记录页导出。</p>`+['起牌规则与卦象参断','数字读法（个人约定）'].map((t,i)=>`<details><summary>${t}</summary><p>${esc(info[i?3:0].replaceAll('### ','').replace('',''))}</p></details>`).join('')+guaAtlas())}
 function go(i){page=i;document.title='参述牌 · '+['起牌','牌典','记录','学习'][i];$('nav').innerHTML=['起牌','牌典','记录','学习'].map((t,j)=>`<button class="${i===j?'on':''}" onclick="go(${j})">${ico(t)+t}</button>`).join('');main.className=i?'':'home';[home,library,records,()=>learn()][i]();scrollTo(0,0)}
 function reset(i=0){round=null;s=i;stage=3;gua="";coins=["",""];draw=[];manual=done=false;id=0;note='';dlg.close();go(0)}
 function choose(){modal(preferPhysical&&stage===0?'实体牌 · 选择问法':'选择牌阵',spreads.map(([t,...v],i)=>`<button class=list onclick="applyChoice(${i})">${plans[i][0]} ${spreadPicked&&i===s?' · 当前':''}<small>${t}<br>${v.join('　')}</small></button>`).join(''))}
@@ -381,8 +389,8 @@ function askAgain(){
 function newRound(){modal('重新起牌','<p>离开后未保存的内容会丢失。同一问题建议保留第一次的牌面。</p><button class=outline onclick="startOver()">开始新问题</button>')}
 function detail(group,i,r=0){
  const c=[cards,rels][group][i],focus=page===0&&kind()>=0
- const body=group?relImages(c,[])+relationSides(i,null,true):compareCard(i,page===0?r:null,!focus)+'<center>'+source(i)+'</center>'
- modal(c.n+' '+c.t,`<small>${group?'关系':'单牌'} · ${c.g} · ${c.page}</small>${body}<p class=tip>${focus?notices[kind()]:'手册摘录，仅供自我反思。'}</p>`)
+ const body=group?relImages(c,[])+relationSides(i,null,true):compareCard(i,page===0?r:null,true)+'<center>'+source(i)+'</center>'
+ modal(c.n+' '+c.t,`<small>${group?'关系':'单牌'} · ${c.g} · ${c.page}</small>${body}<p class=tip>${focus?notices[kind()]:'书页转录可能存在误字，仅供自我反思。'}</p>`)
 }
 const tips=[[["新的起点", "先写下最想实现的目标，细节留到下一步"], ["方向混乱", "暂停增加新任务，重新确认最初的目的"]], [["主动带头", "明确一件由你来负责的事，并约好反馈时间"], ["退居辅助", "先确认你能提供哪些支持，再决定是否接手"]], [["柔韧生长", "换一种更灵活的表达方式，给对方留出回应空间"], ["僵化受阻", "找出一条已经不适用的旧做法，试着放下它"]], [["公开表达", "把想法讲给关键的人听，看看哪里还需解释"], ["光芒减弱", "先在小范围内收集反馈，再决定是否公开"]], [["微光引路", "选一个小切口，把最困惑的一点弄明白"], ["信号混杂", "把听说的消息与亲自确认的事实分开"]], [["基础稳固", "把已经奏效的方法记下来，作为下一步的基础"], ["根基松动", "先检查最依赖的那个条件是否还在"]], [["包容滋养", "给刚起步的事情留一段不被打断的时间"], ["支持不足", "先补足最缺的一项资源，再考虑扩展"]], [["果断变革", "删掉一个拖慢进度的环节"], ["固守旧法", "用一次小测试看看旧方法还有没有用"]], [["精细打磨", "选一个最影响体验的细节，认真改一遍"], ["细节粗糙", "交付前按清单重新核对一遍"]], [["顺势流动", "找到目前进展最顺的渠道，先沿它推进"], ["停滞不前", "查清事情卡在哪个人或哪一步"]], [["润物无声", "用一个持续的小行动代替一次大承诺"], ["情绪漫溢", "先缓一缓，等能说清需求时再沟通"]], [["暗中酝酿", "留意还没被说出口的需求，先听再回应"], ["精力枯竭", "减少一次没有必要的消耗"]], [["缓慢积累", "记录每天的一点进展，过一周再比较"], ["消耗过快", "列出近期消耗最大的三件事，先减一件"]], [["行动萌发", "安排一次实地了解或主动联络"], ["动力不足", "把第一步缩到十分钟内能完成"]], [["人际机会", "主动打开一次轻松的对话"], ["沟通受阻", "先确认双方是否愿意继续交流"]], [["变化蓄势", "为关键条件的变化准备一个备选方案"], ["缺少弹性", "找到一个可以协商的条件"]], [["灵活调整", "做一次小范围试验，根据反馈调整"], ["一成不变", "尝试换个时间或顺序来处理"]], [["热度正盛", "抓住已有关注，把一件事落实下来"], ["热度回落", "了解对方的真实意愿，避免强推"]], [["稳定积累", "整理已有成果，留一份可复用的备份"], ["资源流失", "核对投入和去向，先堵住最明显的缺口"]], [["变革启动", "先推动阻力最小的一处改变"], ["守旧迟疑", "写清维持原状的代价"]], [["讲究品质", "先定义怎样才算完成，再做最后打磨"], ["品质下滑", "请一位熟悉情况的人帮你检查遗漏"]], [["积蓄热力", "把分散的力量集中到一个目标上"], ["热情冷却", "回顾最初的动机，看看是否值得继续"]], [["流动与远行", "试着接触一个新的环境或渠道"], ["流动受阻", "查明缺的是信息、时间还是协助"]], [["学习与支持", "带着具体问题向有经验的人请教"], ["支持变牵绊", "核实建议是否适合自己的处境"]], [["独立洞察", "给自己一段独处时间，记录不同寻常的想法"], ["过度依赖", "选一件惯常由别人包办的小事自己完成"]], [["规则与责任", "把各自的责任和边界写清楚"], ["规则失衡", "重新核对约定，保留重要的书面信息"]], [["迎接挑战", "把最困难的任务拆成可检查的阶段"], ["压力下退缩", "先争取一项具体支持，别独自硬撑"]], [["稳定回报", "盘点持续投入已经带来的实际收获"], ["开支失衡", "复查最近的支出，找出能省去的一项"]], [["外部机会", "先核实机会的来源和附带条件"], ["回归劳动", "重新估算完成这件事需要的时间与精力"]], [["独立协作", "约好分工，并保留自己的判断"], ["过度依附", "写下你自己真正同意和不同意的地方"]], [["竞争与消耗", "采取行动前先划定能承受的投入上限"], ["互助与自主", "找一个能互补的人，谈清各自能做什么"]], [["温和表达", "用一件具体作品或一句真诚的话表达心意"], ["言语尖锐", "发出消息前，删掉对人的评价，留下事实"]], [["创新突破", "提出一个不同的办法，同时听完反对意见"], ["循规蹈矩", "给熟悉的流程留一点试验空间"]], [["新事萌芽", "做出第一个可以看见的小成果"], ["启动困难", "先确认启动所需的条件是否齐备"]], [["去旧迎新", "清理一项已经过时的安排"], ["留恋旧习", "看看哪些习惯正在拖慢改变"]], [["成长担当", "为即将承担的责任补一项技能"], ["回避责任", "说清楚目前能承担多少，避免含糊答应"]], [["独立实践", "独立完成一件可以检验能力的任务"], ["依赖外援", "为外援暂时缺席准备替代方案"]], [["力量充足", "把最重要的一件事放在精力最好的时段"], ["高峰回落", "适当减少承诺，给自己留出余量"]], [["势头渐弱", "缩小目标，优先维持最重要的部分"], ["状态回升", "从一件曾经搁置的小事恢复节奏"]], [["问题浮现", "先处理已经显现的问题，给自己留出休息时间"], ["逐步恢复", "记录哪种调整起了作用，逐步恢复日常安排"]], [["陷入僵局", "暂停无效的重复尝试，评估是否该结束这一阶段"], ["僵局松动", "抓住刚出现的突破口，试着向前走一步"]], [["收敛蓄力", "先整理成果，暂缓对外公布"], ["消耗与显露", "检查信息的公开范围，保护仍需保密的部分"]], [["绝境转化", "把原方案放到一边，重新找一条可行的路"], ["转机伴随隐忧", "为初见起色的事情保留退路"]], [["计划酝酿", "先私下准备一个小样，等条件成熟再分享"], ["计划中断", "确认最容易半途而废的环节，提前准备补救办法"]], [["休养积蓄", "在日程里留出一段恢复精力的时间"], ["过度透支", "取消一个非必要安排，先把休息补回来"]], [["诚信承载", "把答应过的事情列出来，先兑现其中一项"], ["信任受损", "重新核实关键承诺，避免只靠口头保证"]], [["果断守约", "确定一条双方都能遵守的标准"], ["迟疑失信", "给决定设一个期限，并复核彼此的承诺"]], [["顺势适应", "根据眼下的条件调整一次计划"], ["思路僵化", "找一个持不同意见的人听听看法"]], [["生长与善意", "给值得培养的事情安排持续的照料"], ["成长受阻", "找出正在打断进展的因素，先减少一次干扰"]], [["热情与礼节", "用得体的方式表达你的积极态度"], ["冷淡疏离", "先尊重距离，确认合适的沟通时机"]]]
 const chapters=['入门','单牌','牌阵','牌间组合','卦象与数字','练习','零基础']
@@ -428,8 +436,8 @@ function catalog(){
  $('#items').innerHTML=[null,cards,spreads,rels][k].map((c,i)=>{
  let g=k===1?family(i):k===2?(c.length-1)+' 张':relGroup(i)
  let title=k===2?c[0]:c.n+' '+c.t,desc=k===1?tips[i][0][0]+' / '+tips[i][1][0]:k===2?plans[i][0]:members(c).map(n=>cards[n].t).join(' + ')
- if((facet&&facet!==g)||![title,g,desc,k===1?reference(i):"",k===2?plans[i].join(''):c.g+c.v.join('')].join('').includes(term.trim()))return ''
- return `<button class="lesson" onclick="lesson(${k},${i})"><span><small>${g} ${seen.includes(k+'-'+i)?' · 已学':''}</small><h3>${title}</h3></span>${k===1?compareCard(i,null,false):desc}</button>`
+ if((facet&&facet!==g)||![title,g,desc,k===1?reference(i):"",k===2?plans[i].join(''):c.g+bookKeywords(k===3?1:0,i)].join('').includes(term.trim()))return ''
+ return `<button class="lesson" onclick="lesson(${k},${i})"><span><small>${g} ${seen.includes(k+'-'+i)?' · 已学':''}</small><h3>${title}</h3></span>${k===1?compareCard(i,null,false):desc}${k===2?'':'<small>查看完整原文与解读 ›</small>'}</button>`
  }).join('')||'<p>没有匹配的课程，请换个关键词或切换分类。</p>'
 }
 function mark(k,i){
@@ -540,13 +548,14 @@ function compareCard(n,r,full=true){
  const picked=r===side
  const label=side?'逆位':'正位'
  return `<div class="side ${picked?'picked':''}"><div class="direction">${label}${picked?'<small>本次抽到</small>':r==null?'':'<small class=only>仅供对照</small>'}</div>
- ${art(n,side)}${artwork[n].photo?'':`<span class="artHint">${pad(n)} · ${card.t}<small>${({3:'太阳与光明',4:'灯烛与星光',6:'田园与滋养',19:'驿马与变化',21:'熔炉与守护',39:'疲惫与休整',42:'转化与新生',45:'诚信与包容'})[n]}</small></span>`}${meaning(n,side)}
+ ${art(n,side)}${artwork[n].photo?'':`<span class="artHint">${pad(n)} · ${card.t}<small>${({3:'太阳与光明',4:'灯烛与星光',6:'田园与滋养',19:'驿马与变化',21:'熔炉与守护',39:'疲惫与休整',42:'转化与新生',45:'诚信与包容'})[n]}</small></span>`}${full?'':meaning(n,side)}
  </div>`
  }).join('')}</div>${full?parallelNotes(n,r):''}`
 }
 function compareSpread(v){
- return `<section class="box compare"><h2>逐张详解</h2><small>正位即手册中的顺位。底色较深的一列是本次抽到的方向。</small>
- ${draw.map(({n,r},i)=>`<article><h3>${pad(i+1)} · ${v[i]} · ${cards[n].t}（${directionText(r)}）</h3>${parallelNotes(n,r,kind()<0)}</article>`).join('')}</section>`
+ return `<section class="box compare"><h2>逐张详解</h2><small>正位即手册中的顺位。标注「本次」的是抽到的方向。</small>
+ ${draw.map(({n,r},i)=>`<article><h3>${pad(i+1)} · ${v[i]} · ${cards[n].t}（${directionText(r)}）</h3>${parallelNotes(n,r)}</article>`).join('')}
+ ${combinations(draw).map(({c,i,r})=>`<article><h3>${c.t} · ${c.page}</h3>${relationSides(i,r)}</article>`).join('')}</section>`
 }
 
 function throughLine(b){
@@ -606,8 +615,8 @@ function spreadPairs(v){
 function relImages(c,ds){
  return '<div class="members">'+members(c).map(n=>{let d=ds.find(x=>x.n===n);return `<div>${art(n,d?.r||0)}${cards[n].t}${d?' · '+directionText(d.r):''}</div>`}).join('<b>＋</b>')+'</div>'
 }
-function relationSides(i,r=null,manual=false){
- return `<div class=pair>${pairNotes[i].map((x,j)=>`<div class="side ${j===r?'picked':''}"><div class=direction>${directionText(j)}${j===r?'<small>本次组合</small>':r==null?'':'<small class=only>仅供对照</small>'}</div><p>${x}。</p>${manual?'<p>'+bookPairs[i][j]+'</p>':''}</div>`).join('')}</div>`
+function relationSides(i,r=null,manual=true){
+ return '<div class="pair '+(manual?'whole':'')+'">'+pairNotes[i].map((x,j)=>'<div class="side '+(j===r?'picked':'')+'"><div class="direction">'+directionText(j)+(j===r?'<small>本次组合</small>':r==null?'':'<small class=only>仅供对照</small>')+'</div>'+(manual?pairText(i,j)+'<h4>补充解读</h4>':'')+'<p>'+esc(x)+'。</p></div>').join('')+'</div>'
 }
 function explainCombo(i,r,v){
  const ids=members(rels[i]),where=draw.flatMap((d,j)=>ids.includes(d.n)?[v[j]]:[]),theme=kind()
@@ -630,19 +639,15 @@ function comboPanel(v){
  ${!hits.length?'<p>本次没有形成手册收录的同向组合。按各张牌所在的位置连读即可。</p>':''}
  ${reason?'<p class=tip>'+reason+'</p>':''}</section>`
 }
-function parallelNotes(n,r,full=true){
- const rows=[['牌义',...plain[n]],['行动提示',...tips[n].map(x=>x[1])]]
- if(full){
- let sections=cards[n].v.map(txt=>{
- let data={'核心意象':''},key='核心意象'
- for(let t of txt.split(/(天象|人象|地象|本参|运述|事业|学业|财富|感情|健康|心理)/)){
- if(/^(天象|人象|地象|本参|运述|事业|学业|财富|感情|健康|心理)$/.test(t)&&!Object.hasOwn(data,t)){key=t;data[key]=''}
- else data[key]+=t.replace(/^：/,'')
- }
- return data})
- for(let key of new Set(sections.flatMap(o=>Object.keys(o))))if(sections.some(o=>o[key]))rows.push([key,...sections.map(o=>o[key]||'—')])
- }
- return '<div class=parallel>'+rows.map(([key,...vals])=>vals.map((x,k)=>`<div class="${k===r?'marked':''}"><b>${directionText(k)} · ${key}${r==null?'':k===r?'（本次）':'（对照）'}</b>${esc(x)}</div>`).join('')).join('')+'</div>'
+function bookKeywords(group,i){
+ return group?bookPairs[i].join(''):bookCards[i].flat().join('')+cardExamples[i].join('')
+}
+function parallelNotes(n,r){
+ const sides=[0,1].map(k=>{
+ const tag=r==null?'':k===r?' · 本次':' · 仅供对照'
+ return '<div data-dir="'+k+'" class="bookSide '+(k===r?'marked':'')+'"><h4>'+directionText(k)+tag+'</h4><div class="fullCopy">'+bookText(n,k,'study')+'</div><div class="added"><b>补充解读 · '+tips[n][k][0]+'</b><p>'+plain[n][k]+'。</p><p>'+cardExamples[n][k]+'</p><b>行动提示</b>'+tips[n][k][1]+'。</div></div>'
+ })
+ return '<h3>手册原文 · '+cards[n].page+'</h3><small>正位即顺位。根据书页照片转录，个别字句可能有误。'+([8,20].includes(n)?'核心述象采用资料库勘误。':'')+'健康与财富内容仅供象征学习。</small><div class="tabs bookJump"><button class="outline" type="button" onclick="this.parentElement.nextElementSibling.children[0].scrollIntoView()">看正位 ↓</button><button class="outline" type="button" onclick="this.parentElement.nextElementSibling.children[1].scrollIntoView()">看逆位 ↓</button></div><div class="parallel whole">'+sides.join('')+'</div>'
 }
 let sample=[{n:1,r:0},{n:6,r:0}]
 function practice(){
@@ -728,10 +733,11 @@ function scenery(p){
  return `<svg viewBox="0 0 180 90" aria-hidden="true" style="color:${ink};background:${ink}14"><circle cx="139" cy="23" r="13" fill="#cf7549" opacity=".64"/><path fill="currentColor" opacity=".3" d="${scenes[p.num-1]}"/><path d="${detail[p.num-1]}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="${[3,9].includes(p.num)?'currentColor':'none'}"/></svg>`
 }
 function palaceView(p,side=-1){
+ const [intro,desc,states]=palaceBook[p.num-1]
  const fields=['状态','事业','财富','情感','学业','行动','决策','人际','健康',...(p.num===5?['天赋','劣势','心态']:['天赋 / 劣势'])]
- return `<article class=guaView><div class=guaTitle>${yaoIcon(p.lines)}<div><strong>${pad(p.num)} · ${p.name}</strong><br><small>${p.sound}　手册 ${p.pages} 页</small></div></div><p>${p.core}</p><div class=sky>天象 · ${p.sky}　地象 · ${p.land}</div>
+ return `<article class=guaView><div class=guaTitle>${yaoIcon(p.lines)}<div><strong>${pad(p.num)} · ${p.name}</strong><br><small>${p.sound}　手册 ${p.pages} 页</small></div></div><h3>手册原文</h3><p><b>核心述象：</b>${esc(intro[0])}</p><div class=sky>${intro.slice(1).map(esc).join('<br>')}</div><p>${esc(desc[0])}</p><p class=red>${esc(desc[1])}</p>
  <table><thead><tr>${['顺面','逆面'].map((t,i)=>`<th class="${side===i?'chosen':''}">${t} · ${i?'双逆水':'双顺风'}${side===i?'<br>本次落面':''}</th>`).join('')}</tr></thead>
- <tbody>${fields.map((k,j)=>'<tr>'+p.sides.map((v,i)=>`<td class="${side===i?'chosen':''}"><b>${j===9&&p.num!==5?(i?'劣势':'天赋'):k}</b>${v[j]}</td>`).join('')+'</tr>').join('')}</tbody></table><small>手册简释，仅供学习和自我观察。健康与财富条目不用于诊断或投资决策。</small></article>`
+ <tbody>${fields.map((k,j)=>'<tr>'+states.map((v,i)=>`<td class="${side===i?'chosen':''}"><b>${j===9&&p.num!==5?(i?'劣势':'天赋'):k}</b>${v[j]}</td>`).join('')+'</tr>').join('')}</tbody></table><small>根据手册照片转录，个别字句可能有误。健康与财富条目不用于诊断或投资决策。</small><h3>补充解读</h3><p>${p.core}</p></article>`
 }
 function guaAtlas(){
  return `<section class="box atlas"><h2>后天八卦与中宫</h2><p>按手册编号找图。爻（yáo）是卦里的横线，整条为阳，断开为阴。从最下方的初爻往上读。</p><div class=guaTiles>${palaces.map((p,i)=>`<button aria-pressed="${i===0}" onclick="showPalace(this,${i})">${scenery(p)}${yaoIcon(p.lines)}${p.num} ${p.name}</button>`).join('')}</div>
@@ -920,7 +926,7 @@ function expandedReading(v,b,j){
  const special=single&&theme==='wed'&&n===39&&r
  const basis=special?'「病」在十二长生里指向一段受阻的状态。抽到逆位，感情上的含义是矛盾有机会缓和、信任可以慢慢重建。如果之前一提婚事就争执，现在能坐下来谈，这就是回暖的信号。只有一方在安排、另一方总说“以后再说”，婚期就还没有着落。':single?'「'+cards[n].t+'」落在'+v[0]+'，这次是'+directionText(r)+'。从「'+key+'」来看，'+plain[n][r]+'。'+(repair?'可以回头看一看，之前卡住的条件有没有松动。':slow?'先找出影响最大的限制，看看它能否改变。':'可以先做一次小范围确认，再决定要投入多少。'):throughLine(b)
  return `<section class="box expanded"><small>补充分析 · ${k>=0?labels[k]+' · ':''}${single?cards[n].t+' · '+directionText(r):'本次牌阵'}　${key}</small><h2>${title}</h2><p>${basis}</p><h3>${theme==="wed"?"婚期能否定下来":"结合"+topic+"来看"}</h3><p>${why}</p>
- ${draw.map(({n,r},i)=>`<div class=insight><strong>${single?'值得留意':v[i]+' · '+cards[n].t+' '+directionText(r)+' · '+b[i]}</strong>${fieldReading(n,r,theme,i)}<p>${single?'':plain[n][r]+'。'}${observations[n][r]}？</p>${k>=0&&(!single||theme===({24:'chance',25:'where',26:'guess',27:'try'})[intent])?'<p>'+extra[intent-14][6][i]+'</p>':''}</div>`).join('')}
+ ${draw.map(({n,r},i)=>`<div class=insight><strong>${single?'值得留意':v[i]+' · '+cards[n].t+' '+directionText(r)+' · '+b[i]}</strong>${single?'':'<p>'+plain[n][r]+'。</p>'}${fieldReading(n,r,theme,i)}<p>${observations[n][r]}？</p>${k>=0&&(!single||theme===({24:'chance',25:'where',26:'guess',27:'try'})[intent])?'<p>'+extra[intent-14][6][i]+'</p>':''}</div>`).join('')}
  <h3>接下来可以怎么做</h3><p>${action}</p><p>${check}</p>
 
  <small>${theme==='wed'?'牌面只能提供思路，婚期要由双方共同决定。':k>=0?notices[k]:'按本次牌位与方向作象征性解读，仅供自省。'}</small></section>`
@@ -3024,11 +3030,12 @@ const [bookCards,bookPairs]=[
   ]
  ]
 ];
+const [palaceBook,cardExamples]=[[[["重险相叠水流陷阻，君子当修德习坎，守诚信方能破局出险。", "天象：暴雨连绵，深渊暗流", "地象：江河险滩，阱陷之地", "意象：险陷、忍耐、危机、慎行"], ["坎卦是“水”的双重性，既能载舟亦能覆舟。它代表人生路上的坎坷与危险，但也象征着在险境中坚守内心的刚直与智慧。", "水深波浪阔，无使蛟龙得。《梦李白二首·其一》"], [["事业破局，财富增收，感情磨合，健康调理", "熟悉项目规则稳扎稳打，提前做好风险预案，切勿盲目冒进冲动推进。", "稳步积累现有资产，切勿贪快投机涉险，避免陷入高风险的投资陷阱。", "坦诚沟通彼此的顾虑，不要隐瞒问题，逐步化解双方的信任磨合问题。", "攻克难点补全知识短板，稳扎稳打逐步提升，适合攻坚薄弱科目。", "步步为营推进手头事务，提前做好风险预案，不要贸然行动冒进。", "谨慎评估所有潜在风险，优先选择稳妥的选项，不要贪快急于求成。", "坦诚沟通化解人际误会，不要隐瞒自身顾虑，逐步修复彼此的信任。", "重点护养肾脏与泌尿，不要熬夜劳累，规律作息调理身体的不适。", "逆境中坚守的强韧心性，能在危机里找到破局的机会。"], ["事业受阻，财富损耗，感情破裂，健康损伤", "暂停项目推进稳守待时，切勿强行涉险推进，避免造成更大的项目损失。", "暂停所有的投资动作，守好现有的资产，不要轻易进行任何的资金操作。", "冷静处理双方的矛盾，不要激化冲突，避免冷战导致感情彻底破裂。", "暂停攻坚调整学习状态，先巩固已掌握的内容，不要强行冲刺拔高。", "暂停所有冒进的动作，稳守待时不要强行推进，避免造成更大的损失。", "暂时不要做重大决定，先观察局势再做打算，不要冲动做出选择。", "冷静处理人际的矛盾，不要激化冲突，避免冷战导致关系彻底破裂。", "多休息减少身体负担，注意防护意外，避免出现泌尿相关的突发损伤。", "容易陷入悲观绝望情绪，遇到问题容易选择逃避退缩。"]]], [["纯阴柔顺大地承载，君子当厚德载物，以包容宽厚化育万物。", "天象：大地含弘，万物生长", "地象：平原田野，广袤沃土", "意象：包容、顺承、积蓄、付出"], ["坤卦是万物生长的母体，地势坤，君子以厚德载物。它代表了默默奉献、支持与承载的力量。", "春种一粒粟，秋收万颗子。《悯农二首·其一》"], [["事业稳进，财富积累，感情和睦，健康调和", "默默付出积累团队资源，不要盲目冒进扩张，稳扎稳打筑牢事业的根基。", "选择稳健的理财方式，长期定投稳步增值，不要追求短期的高收益。", "温柔包容体谅对方的不足，维系感情的温度，让彼此的相处更加和睦。", "稳步积累夯实知识基础，长期坚持逐步提升，适合打牢学习的根基。", "默默付出稳步推进事务，不要冒进盲目扩张，稳扎稳打筑牢自身根基。", "优先选择稳健的选项，不要追求短期的收益，着眼长期的发展。", "包容体谅他人的不足，维系人际的温度，让彼此的相处更加和睦。", "重点养护脾胃的运化，不要吃生冷的饮食，规律三餐调理身体的状态。", "包容承载的强韧承载力，能默默支撑团队与身边的人。"], ["事业受制，财富被算，感情失度，健康失运", "坚定自己的主见与底线，不要一味退让迁就，避免被他人欺压拿捏。", "警惕他人的诱导与忽悠，不要轻易投资项目，守好自己的资金资产。", "不要过度迁就失去自我，守住相处的边界，避免一味退让失去底线。", "坚定自己的学习节奏，不要盲从他人的计划，守住自己的步调。", "不要一味退让迁就他人，守住自己的底线，避免被他人拿捏欺负。", "不要轻信他人的诱导，优先守住自己的底线，不要盲目妥协让步。", "不要过度迁就他人，守住人际的边界，避免一味退让失去自我。", "规律饮食调理脾胃虚弱，不要吃生冷刺激，逐步恢复身体的运化功能。", "容易过度软弱退让，习惯性的讨好他人失去自身底线。"]]], [["雷霆震动惊醒戒惧，君子当恐惧修省，于变动之中开创新生。", "天象：雷霆霹雳，春雷惊蛰", "地象：动荡之地，新生源头", "意象：震动、变革、戒惧、迅捷"], ["震卦是打破沉寂的第一声春雷，代表变革、觉醒、强力启动。它意味着启动，出发和突如其来的变化。", "雷声忽送千峰雨，花气浑如百和香。《即事》"], [["事业开拓，财富增收，感情破冰，健康通畅", "借势开拓新的事业方向，戒慌乱冒进冲动，做好规划稳步推进新局。", "把握当下的发展机遇，适度进行开拓投资，不要错过增收的好时机。", "主动沟通解开彼此误会，打破冷战的僵局，推动感情的破冰复合。", "借势开拓新的学习方向，做好规划稳步推进，适合突破学习的瓶颈。", "主动行动抓住当下机遇，不要慌乱冒进冲动，做好规划再推进。", "果断抓住当下的机遇，适度进取开拓，不要错过好的时机。", "主动沟通解开彼此误会，打破冷战的僵局，推动关系的破冰。", "活动疏解肝胆的郁气，不要久坐不动，让气血保持通畅的状态。", "变动中的超强应变力，能在突发状况里快速调整适应。"], ["事业变动，财富突发，感情破裂，健康损伤", "提前做好变动的预案，稳定自己的情绪，不要冲动行事导致失稳。", "暂停所有的投资动作，防范突发的破财，守好现有的资金资产。", "冷静处理双方的矛盾，不要激化冲突，避免争吵导致感情破裂分离。", "提前做好变动的预案，稳定自己的状态，不要贸然调整学习计划。", "提前做好风险的预案，稳定自己的情绪，不要冲动行事。", "暂时不要做重大变动，先稳住当下的状态，防范突发的风险。", "冷静处理人际的矛盾，不要激化冲突，避免争吵导致关系破裂。", "注意防护意外的损伤，不要去危险的地方，避免出现肝胆的突发问题。", "易暴躁冲动失控，遇到变动容易慌乱自乱阵脚。"]]], [["双风相随柔顺渗透，君子当申命行事，顺势而为方能无往不利。", "天象：长风不绝，顺势渗透", "地象：通道风道，传播场所", "意象：柔顺、灵活、沟通、应变"], ["巽卦如风，无孔不入，代表信息的流通，教学的传播和商业的贸易。它既有顺从的一面，也有“风能破物”的摧毁力。", "随风潜入夜，润物细无声。《春夜喜雨》"], [["事业拓展，财富顺势，感情升温，健康调和", "坚定心志借势拓展事业，不要随波逐流，把握好当下的发展机遇。", "顺势进行理财的操作，借势实现资产增值，不要盲目跟风乱投资。", "多沟通增进彼此的了解，拉近双方的距离，推动感情的升温发展。", "借势拓展学习的范围，灵活调整学习方法，提升学习的效率。", "顺势而为借势推进事务，不要随波逐流，坚定自己的目标。", "灵活调整自己的计划，把握当下的机遇，不要盲目跟风。", "多沟通增进彼此的了解，拉近双方的距离，推动关系的升温。", "重点护养呼吸系统，防范过敏的侵扰，做好防护避免过敏不适。", "超强的环境适应力，能快速适应新的环境与新的变化。"], ["事业失向，财富亏损，感情摇摆，健康过敏", "明确自己的目标与主见，不要盲从他人，避免随波逐流失去方向。", "不要盲目跟风投资项目，守好自己的资产，避免盲目操作导致亏损。", "坚定自己的心意与选择，不要摇摆不定，避免暧昧导致误会嫌隙。", "明确自己的学习目标，不要盲从他人的方法，找到自己的节奏。", "坚定自己的前进方向，不要盲从他人，避免随波逐流失去方向。", "不要盲目跟风做决定，明确自己的需求，不要被他人影响。", "坚定自己的心意选择，不要摇摆不定，避免暧昧导致误会嫌隙。", "做好过敏的防护措施，远离过敏原，避免出现呼吸的过敏不适。", "容易没有主见随波逐流，遇到事情容易摇摆不定。"]]], [["中央统摄阴阳调和，当执中守正，以平衡稳定全局。", "天象：天地交汇，阴阳合抱", "地象：中央枢纽，核心地带", "意象：平衡、调和、过渡、中正", "心态：来回游离、追求完美"], ["注：此中宫之解为游魂，对于顺逆币在任意因素下未平稳落定而解。", "中宫玄自相通，四象三才总一同。《七言》"], [["事业承启，财富稳健，感情调和，健康调和", "公正调和团队矛盾，不要偏袒任何一方，稳定团队的整体局势。", "均衡配置自己的资产，选择稳健的理财，实现资产的稳步增值。", "居中调和双方的矛盾，促进彼此的理解，推动感情的和睦相处。", "均衡调整学习的计划，平衡各科的学习进度，稳步提升整体成绩。", "中正稳守当下的节奏，不要偏倚任何一方，稳定整体的局势。", "均衡评估所有的选项，不要偏袒任何一方，做出最平衡的选择。", "居中调和人际的矛盾，促进彼此的理解，稳定人际的局势。", "重点养护中焦的脾胃，忌油腻饮食，清淡饮食调理身体。", "调和平衡的统筹能力，能在混乱里稳定全局调和矛盾。", "容易过度追求完美，遇到事情容易犹豫不决难下决定。", "保持中正平和，不偏不倚，稳守当下节奏，勿因平稳掉以轻心。"], ["事业失序，财富失衡，感情干预，健康失衡", "放松控制回归中正之道，不要过度干预，避免独断专行致失序。", "调整资产的配置结构，回归均衡理财，不要失衡致投资亏损。", "不要过度管控对方，给彼此足够空间，避免干预致矛盾。", "调整失衡的学习计划，回归均衡的节奏，不要偏科严重失衡。", "放下过度的掌控欲望，回归中正的状态，不要强行干预局势。", "不要过度干预事情发展，回归平衡的状态，不要独断专行。", "不要过度管控他人，给彼此足够空间，避免干预导致矛盾。", "清淡饮食调理中焦，忌油腻刺激，逐步恢复身体的平衡。", "全局的整体掌控力，能快速把握事情的整体脉络。", "容易过度掌控干预，遇到事情容易独断专行失去平衡。", "放下过度掌控欲，回归平和本心，勿因执念强行干预局势。"]]], [["纯阳刚健天道运行，君子当自强不息，以刚健之力开拓创始。", "天象：苍穹运转，日月星辰", "地象：高山之巅，领导机构", "意象：开创、进取、权威、自强"], ["乾卦是万物始创的能量，如天行健，君子以自强不息。它代表了一切事物的开端，权威的中心和不可阻挡的向上力量。", "会当凌绝顶，一览众山小。《望岳》"], [["事业功成，财富增长，感情和睦，健康强健", "积极进取推进事业发展，保持谦逊的态度，不要刚愎自用孤立自己。", "把握当下的发展机遇，适度进取投资，实现资产的快速增长。", "互相尊重平等的相处，不要强势压迫，让彼此的感情势均力敌。", "积极进取提升自己，保持谦逊的态度，适合冲刺更高的目标。", "积极推进自己的计划，保持谦逊的态度，不要刚愎自用。", "果断进取抓住机遇，适度的开拓进取，不要骄傲自满。", "互相尊重平等的相处，不要强势压迫，让彼此的关系势均力敌。", "重点护养心脑的健康，不要过度劳累，规律作息保持身体强健。", "强大的团队领导力，能带领团队开拓新的局面。"], ["事业孤立，财富亏损，感情压迫，健康负担", "收敛锋芒谦和的待人，不要骄纵自满，避免刚愎自用导致孤立。", "放缓投资的节奏，选择稳健的理财，不要激进投资导致亏损。", "不要强势压迫对方，学会妥协与包容，避免压迫导致感情矛盾。", "收敛自己的锋芒，踏实打好基础，不要骄傲自满落后他人。", "收敛锋芒谦和的待人，不要骄纵自满，避免孤立自己。", "放缓激进的节奏，选择稳健的选项，不要激进冒进。", "不要强势压迫他人，学会妥协包容，避免导致关系矛盾。", "多休息减少心脑负担，不要过度劳累，防范心脑相关的问题。", "容易骄傲自满孤立，遇到事情容易刚愎自用不听劝。"]]], [["双泽相连喜悦交流，君子当朋友讲习，以言说之和欢聚相融。", "天象：两泽相通，波光相映", "地象：湖泊沼泽，欢聚场所", "意象：喜悦、交流、和谐、言说"], ["兑卦是欢欣的湖泊，象征着交流带来的愉悦。它代表一切与“说”相关的事物：演讲、谈判、音乐、娱乐。", "湖光秋月两相和，潭面无风镜未磨。《望洞庭》"], [["事业亨通，财富增收，感情欢聚，健康调和", "真诚交流促进人际发展，不要巧言令色，借人际推动事业的发展。", "借人际拓展合作机遇，把握合作的机会，实现财富的增收增长。", "多陪伴增进彼此的感情，维系亲密的关系，让彼此的相处更加欢聚。", "和同学交流学习经验，互相讲习共同进步，提升学习的效率。", "真诚交流推进手头事务，不要巧言令色，借人际推动发展。", "多听取他人的建议，借人际的助力，把握合作的机遇。", "真诚交流增进彼此感情，维系亲密的关系，让相处更加欢聚。", "重点护养肺部的健康，不要吃辛辣刺激，规律作息调理身体。", "出色的沟通表达力，能快速拉近和他人的距离获得认可。"], ["事业是非，财富损耗，感情失和，健康损伤", "谨言慎行不要妄言，不要过度享乐，避免口舌是非导致破财。", "节制自己的消费欲望，不要过度挥霍，避免享乐导致财富损耗。", "节制矛盾多沟通交流，不要争吵激化，避免矛盾导致感情失和。", "谨言慎行少说多做，不要轻信他人的忽悠，踏实做好自己的事。", "谨言慎行不要妄言，不要过度享乐，避免口舌是非。", "不要轻信他人的游说，节制自己的欲望，不要盲目消费。", "节制矛盾多沟通交流，不要争吵激化，避免导致关系失和。", "护养肺部不要烟酒刺激，不要吃辛辣，防范肺部的相关损伤。", "容易口舌是非享乐过度，遇到事情容易言过其实欺骗他人。"]]], [["双重静止山岳止息，君子当动静合时，适时而止方能稳守本分。", "天象：山岳峙立，云停风止", "地象：崇山峻岭，关卡阻地", "意象：静止、止息、守成、忍耐"], ["艮卦如大山，巍然不动，代表停止、沉思与界限。它教导在适当的时候停下脚步，它也象征着事物的终点和成果的积象。", "我见青山多妩媚，料青山见我应如是。《贺新郎·甚矣吾衰矣》"], [["事业稳守，财富储蓄，感情安稳，健康强健", "适时而止稳守积累，不要冒进突破，筑牢事业的根基稳步发展。", "稳健储蓄积累资产，不要冒进投资，守好资产实现稳步增值。", "安稳陪伴珍惜彼此，维系平淡的幸福，让感情保持安稳长久。", "稳守当下的学习成果，巩固已掌握的内容，不要冒进突破拔高。", "适时而止稳守积累，不要冒进突破，筑牢自己的根基。", "优先选择守成的选项，不要贸然扩张，稳扎稳打发展。", "安稳陪伴珍惜彼此，维系平淡的幸福，让关系安稳长久。", "重点护养关节的健康，不要久站劳累，多休息保持关节强健。", "超强的低谷忍耐力，能在低谷里坚守等待时机。"], ["事业停滞，财富难增，感情僵化，健康僵硬", "打开格局学会变通，不要顽固守旧，打破停滞的状态推动发展。", "适度调整资产配置，增加灵活的配置，打破守旧的状态实现增值。", "多互动增加新鲜感，避免平淡的冷漠，打破感情的僵化状态。", "打开自己的学习思路，学会变通调整，打破停滞的学习状态。", "学会变通不要顽固，打破停滞的状态，主动推动发展。", "调整保守的计划，增加灵活的配置，不要守旧不变。", "多互动增加新鲜感，打破平淡的冷漠，避免关系僵化。", "多活动活络关节，不要久坐不动，缓解关节的僵硬不适。", "容易顽固守旧僵化，遇到事情不愿意变通接受新事物。"]]], [["光明依附双火相叠，君子当继明照方，以文明之德薪火相传。", "天象：日月丽天，光明普照", "地象：灯火炉灶，文化场所", "意象：光明、文明、热情、依附"], ["离卦是光明与美丽的象征，如同火焰，必须依附于燃料才能燃烧。它代表文化、艺术、知识和一切让我们看清世界的事物。", "火树银花合，星桥铁锁开。《正月十五夜》"], [["事业兴盛，财富增收，感情升温，健康通畅", "依附正道发扬文化事业，不要过度张扬，推动事业的兴盛发展。", "依托事业稳步增收，不要激进投资，实现财富的稳步增长。", "热情陪伴多互动，增进彼此的感情，推动感情的升温发展。", "发挥自己的文化优势，发扬自己的特长，推动学业的兴盛。", "依附正道稳步推进，不要过度张扬，推动事务的发展。", "依托自己的优势决策，不要激进冒进，稳步推进发展。", "热情陪伴多互动，增进彼此的感情，推动关系的升温。", "重点护养心脏的健康，不要过度劳累，规律作息保持血脉通畅。", "强大的情绪感染力，能快速带动身边的人传递正能量。"], ["事业招损，财富亏损，感情过盛，健康负担", "收敛锋芒低调行事，不要过度张扬，避免张扬导致诋毁破财。", "低调理财不要激进，不要盲目投资，避免激进导致投资亏损。", "适度热情不要过盛，给彼此空间，避免热情过盛导致矛盾。", "收敛自己的锋芒，低调踏实学习，不要过度张扬招损。", "收敛锋芒低调行事，不要过度张扬，避免毁与破财。", "放缓激进的节奏，低调稳健的决策，不要盲目投资。", "适度热情不要过盛，给彼此空间，避免热情过盛导致矛盾。", "多休息减少心脏负担，不要过度劳累，防范心脏的相关问题。", "容易过度张扬急躁，遇到事情容易热情过盛灼伤他人。"]]]], [["刚拿到一个空白方案时，最大的空间在于还能自己定目标。先选一个最想验证的结果。", "手上开了好几件事，却说不清哪件最重要。设想只能保留一件，看看你会留下什么。"], ["一群人都在等安排，你先提出时间、分工和第一步，事情才有了开头。", "别人已经定了方向，你可以负责其中一环。把能决定和需要请示的部分分清。"], ["直接提出要求没有回应，换成两个可选时间，对方就容易接话了。", "表面上还在商量，实际上双方都只接受一种答案。先找一条可以改的条件。"], ["有成果却没人知道时，一次公开演示能让真正需要它的人看见。", "在热闹场合说了许多，关键的人却没听懂。找对方单独确认一次。"], ["大方向还看不清，但反复出现的一条小线索，足够指引下一步。", "听到几种不同的说法时，先找到最初说这句话的人，弄清原意。"], ["临时少了一个人，事情仍能按原计划进行，说明分工和准备经得起变化。", "计划靠一个口头承诺撑着。重新确认这项承诺，看看没有它还能做到哪一步。"], ["你把资料整理好交给新人，对方下次就能独立完成。这样的支持能持续起作用。", "大家都把难处交给你处理，你却没有人可以求助。先说清自己能承担多少。"], ["旧流程一直拖慢进度，取消一道重复审批就能节省时间。改之前先确认谁会受影响。", "明知旧方法已经失效，还因为投入过很多时间而继续。试着只换掉一个环节。"], ["一处用词可能改变整份约定的含义。把最容易误读的一句拿出来核对。", "看似已经完成，交付时才发现版本或日期不对。让没参与的人照说明试一次。"], ["一个渠道打开后，消息和资源开始接连传来。观察哪些联系能带来下一步行动。", "消息发出后总是停在同一环。找到有权继续推进的人，直接确认还缺什么。"], ["小而持续的关心容易被忽略，回看几周才看得出关系的变化。", "一次迟回复勾起了许多猜想。把看到的事实和自己担心的可能分开写。"], ["外面还没有消息，准备工作已经开始。可以先整理材料，等条件成熟再公开。", "白天勉强应付，晚上还在补进度。先删掉一件可以延期的事。"], ["每天多留下一点成果，月底就有了一套可以反复用的资料。", "新增的时间总被旧任务占走。记录一周，看看最常打断你的事情是什么。"], ["从讨论走到第一次行动，哪怕只做了一个样品，也能换来真实反馈。", "计划列得很细却迟迟没动手。把第一步缩小到今天能完成的程度。"], ["熟人牵线能打开话题，接下来还要靠双方直接确认意愿。", "双方都说“有空再约”，却一直没有日期。一次明确的邀请更能看清进展。"], ["材料已经齐了大半，差一个决定就能换到下一阶段。先找到能拍板的人。", "原定日期一变，后面的安排全部失效。给最容易延误的一步留出余地。"], ["同一件事换个顺序就好办了。先让对方看样稿，再决定是否继续做完。", "当初有效的方法遇到了新环境，照搬反而费力。重新看看条件变在哪里。"], ["大家正在兴头上，趁现在把口头意愿落实为下次见面或交付的日期。", "最初的热情过去了，看看还有哪些约定会被主动兑现。"], ["一件事做完后留下了工具、经验和伙伴，下次开始就容易得多。", "每次都从头摸索，做得越多越疲惫。把最常重复的一步整理下来。"], ["换了岗位、工具或搭档之后，旧分工也要跟着调整。先试一轮新安排。", "旧办法令人安心，却让新机会一直搁着。给试用新办法定一个截止日。"], ["双方说的“做好”可能不同。找一个已经认可的成品当作共同标准。", "最后几步最容易被省略。对照第一次交付时的标准，看看哪里开始打折。"], ["一段沉默里也可能有持续准备。判断时看对方是否仍在为约定留时间。", "以前很在意的事已经很久没人提起。确认大家是否还想继续。"], ["远方的联系带来了新选择，先确认距离、时间和见面成本能否接受。", "距离让小事变得复杂。先解决下一次怎样见面或交接，再谈长期安排。"], ["有人愿意示范一次，你再独立做一遍，经验才真正留在自己手里。", "身边人替你想好了每一步，自己的判断反而越来越少。先写下自己的选择。"], ["你注意到别人忽略的例外，可以拿另一个案例验证这个发现。", "总等某个人给答案，容易错过亲自验证的机会。先独立列出理由。"], ["有明确的职责和标准，遇到分歧就知道该由谁处理。", "出了问题要你负责，决定时却没有你的意见。先把权限和责任谈到一起。"], ["任务要求很高，先攻克最难的一关，就能知道还缺哪些支援。", "压力太大时容易连第一步都不敢迈。先找人一起拆解最担心的环节。"], ["持续做同一件事能换来约定好的回报，值得看的是这份交换能否保持。", "付出一直增加，回报却没跟上。对照最初约定，找出新增的负担。"], ["临时邀约带来了常规安排之外的机会。先确认具体条件和有效期限。", "外来的邀约没落实，手里已有的技能和任务仍能由自己安排。"], ["两个人各自能完成一部分，合在一起省去了互相等待的时间。", "对方一忙，你这边就完全停下来。先接回一项能独立完成的任务。"], ["同伴也在争取同一个机会，提前说清资源和成果怎么分，能少一层误会。", "双方愿意把各自擅长的部分拿出来交换，原先的竞争有了合作余地。"], ["气氛轻松时说出真实需要，对方更容易听进去。试着从一次具体感受讲起。", "本来想提醒对方，开口却成了批评。把评价换成自己希望看到的行动。"], ["你看出了旧规则的问题，做一个能比较效果的样例，比争论更有说服力。", "为了避免出错一直照着旧例走，可以先确认哪些规则允许变通。"], ["第一次收到主动回应，是值得继续培养的小苗。给下一次接触留个机会。", "开头还没站稳就遇到阻力。先补齐最基本的条件，再判断能否重启。"], ["换个环境或重新介绍自己，会让别人看到此前忽略的一面。", "看起来换了新开始，遇到熟悉的情境又回到旧习惯。先改一个反复出现的动作。"], ["身份变了，别人对你的期待也跟着变。问清接下来要独立承担什么。", "已经有了新的身份，难做的决定却仍然交给别人。选一件小事自己负责到底。"], ["从旁观学习走到独立负责，第一次完整交付比多看一遍示范更有用。", "少了熟悉的人帮忙就难以推进。把对方平时替你做的那一步练熟。"], ["能调动的资源比较充足，适合完成一直需要集中精力的大事，同时安排好交接。", "拿高峰时的速度要求现在的自己，容易越赶越乱。重新估算能稳定完成的量。"], ["以前轻松做到的事开始费力，先保留最重要的部分，观察哪里消耗最大。", "中断的安排开始恢复，先看看下一轮能否保持这个节奏。"], ["同一个环节反复出问题，先找出它第一次出现时发生了什么变化。", "原先谈不下去的话题终于能继续聊。下一步要看双方有没有兑现谈好的改变。"], ["同一种办法已经多次走到尽头，先处理好未完成的承诺，给这段过程收个尾。", "原本停下来的联系重新出现，先问清这次有哪些条件和以前不同。"], ["把暂时用不上的成果归档，留好记录，等条件合适时还能重新启用。", "之前藏着的问题浮出来了。先核对影响范围，再决定哪些事需要公开说明。"], ["旧路已经走完，换个目标或做法，过去积累的能力仍有用处。", "眼前出现了转圜的机会，先确认它能解决根本问题，还是只够应付这一次。"], ["想法还在成形，先找少数可信的人试谈，听听哪部分最难理解。", "原定计划中断，先弄清缺的是时间、资源，还是继续做下去的意愿。"], ["事情需要一段准备期。把练习、休息和下一次检验的时间都留出来。", "为了赶上期待中的进度，一直挪用原本留给恢复的时间。先减掉一项负担。"], ["一次次按约出现、按时交付，让人愿意把更重要的事交给你。", "说过的话和实际做法对不上，先从一件小承诺重新建立可信度。"], ["面对取舍仍然愿意守约，哪怕要拒绝另一份临时邀请。", "答应了两件时间重叠的事，拖到最后才改口会伤信任。尽早说明限制。"], ["环境变了，你能迅速找到另一条路。把这次有效的调整记下来。", "只盯着原先的路径，容易漏掉已经出现的替代方案。换个人问问做法。"], ["给别人尝试和犯错的余地，往往能换来对方下一次主动承担。", "刚有一点进步就被否定，久了容易不敢再试。先给一次完整练习的机会。"], ["主动招呼、介绍和回应，让初来的人知道自己可以怎样参与。", "对方接收到的可能只有沉默。若你仍愿意继续，给出一句清楚而有礼的回应。"]]];
 function focusFields(theme){
  return ({money:['财富','事业'],rest:['健康','身体'],love:['感情'],wed:['感情'],again:['感情'],job:['事业'],project:['事业'],exam:['学业','事业']})[theme]||['核心述象']
 }
 function bookText(n,r,theme){
- const fields=focusFields(theme)
+ const fields=theme==='study'?[]:focusFields(theme)
  return bookCards[n][r].map(line=>{
   const split=line.indexOf('：'),field=line.slice(0,split),text=line.slice(split+1)
   if(split<0)return '<p>'+esc(line)+'</p>'
@@ -3057,7 +3064,7 @@ function sideReading(v,b){
  ]
  const generic=['把这份优势做成一个别人愿意付费的具体成果。先拿样品和报价去问一位真正有需求的人，看看对方愿不愿意约定交付日期。','把这个隐患放到最忙的一周去看。遇到临时加单或反复修改，先确认你能否保住主业时间，哪些要求必须另计费用。','用第二次合作检验这个趋势。看看对方是否愿意按原价再来，以及自己能否在同样的时间内稳定交付。']
  return '<section class="box expanded"><small>补充分析 · 副业投入</small><h2>'+(exact?'可以先接一单试水，暂时别扩大投入':'先算清一单的代价，再决定是否继续')+'</h2><p>'+(exact?'这组三张牌里，最值得试的是自己做主的空间。最大的风险也来自这里，一开始觉得什么都能自己决定，接了单才发现时间全由客户安排。':esc(throughLine(b)))+'</p>'+
- draw.map(({n,r},i)=>'<div class="insight"><strong>'+esc(v[i])+' · '+cards[n].t+' '+directionText(r)+'</strong><p>'+(!r&&n===[0,7,1][i]?specific[i]:plain[n][r]+'。'+generic[i])+'</p></div>').join('')+
+ draw.map(({n,r},i)=>'<div class="insight"><strong>'+esc(v[i])+' · '+cards[n].t+' '+directionText(r)+'</strong><p>'+(!r&&n===[0,7,1][i]?specific[i]:plain[n][r]+'。'+cardExamples[n][r]+generic[i])+'</p></div>').join('')+
  '<h3>把沟通和返工也算进去</h3><p>举个例子，一单收 600 元，制作花 4 小时，看起来每小时 150 元。再算上沟通、修改和催款的 6 小时，每小时就只剩 60 元，还没扣材料费。</p><p>试完第一单，用实际到账减去直接成本，再除以全部工时。如果达到你给周末时间定的底价，又没有挤占休息，可以再接一单。否则先缩小交付范围或重谈价格。</p></section>'
 }
 function fieldReading(n,r,theme,i){
@@ -3081,7 +3088,7 @@ function fieldReading(n,r,theme,i){
  const prev=s===4?i-2:i-1
  if(prev>=0)role='回看「'+spreads[s][prev+1]+'」里的「'+tips[draw[prev].n][draw[prev].r][0]+'」。如果这一环发生变化，也要重新判断「'+key+'」这个走向。'
  }
- return '<p>'+esc(role||tips[n][r][1]+'。')+'</p>'
+ return '<p>'+esc(cardExamples[n][r])+'</p><p>'+esc(role||tips[n][r][1]+'。')+'</p>'
 }
 function comboAnalysis(v){
  const hits=combinations(draw)
@@ -3107,8 +3114,8 @@ main.innerHTML=`<div class=row><h1>解牌记录</h1><button class=outline onclic
 function reopen(i){round=null;({s,q,draw,note,id,intent=-1,gua="",coins=["",""]}=historyList[i]);coins=[...coins];stage=3;guided=false;quiet=false;done=true;go(0)}
 function removeItem(i){modal('删除这条记录？',`<p>删除后无法恢复。</p><button class=outline onclick="if(persist(historyList.filter((_,j)=>j!==${i}))){dlg.close();records()}else this.textContent='删除失败'">确认删除</button>`)}
 function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([historyList.map(x=>[new Date(x.id).toLocaleString(),spreads[x.s][0],x.q,...x.draw.map((d,i)=>spreads[x.s][i+1]+' '+cards[d.n].t+(d.r?'逆':'顺')+'位'),x.gua||'',...(x.coins||[]),x.note].filter(Boolean).join('\n')).join('\n\n')],{type:'text/plain'}));a.download='参述牌记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-function findIndexCard(t){document.querySelectorAll('.indexCard').forEach(x=>x.hidden=!x.dataset.key.includes(t.trim()))}
+function findIndexCard(t){document.querySelectorAll('.indexCard').forEach(x=>x.hidden=!(x.dataset.key+bookKeywords(lib,Number(x.dataset.index))).includes(t.trim()))}
 function library(){
-main.innerHTML=`<h1>牌典</h1><div class=tabs>${['单牌 50','牌间组合 31'].map((t,i)=>`<button class="${i===lib?'on':''}" onclick="lib=${i};library()">${t}</button>`).join('')}<button onclick="practice()">组合练习</button><button onclick="guide()">玩法与卦象</button></div>`+(`<input placeholder="搜索牌号、牌名或分类" oninput="findIndexCard(this.value)"><div class="indexCards">${[cards,rels][lib].map((c,i)=>`<article class="indexCard" data-key="${c.n}${c.t}${c.g}${lib?relGroup(i)+members(c).map(n=>cards[n].t).join(''):family(i)}"><h3>${c.n} · ${c.t}</h3>${lib?relImages(c,[])+relationSides(i):compareCard(i,null,false)}<button onclick="detail(${lib},${i})">查看手册笔记</button></article>`).join('')}</div>`)}
+main.innerHTML=`<h1>牌典</h1><div class=tabs>${['单牌 50','牌间组合 31'].map((t,i)=>`<button class="${i===lib?'on':''}" onclick="lib=${i};library()">${t}</button>`).join('')}<button onclick="practice()">组合练习</button><button onclick="guide()">玩法与卦象</button></div>`+(`<input placeholder="搜索牌号、牌名、分类或原文" oninput="findIndexCard(this.value)"><div class="indexCards">${[cards,rels][lib].map((c,i)=>`<article class="indexCard" data-index="${i}" data-key="${c.n}${c.t}${c.g}${lib?relGroup(i)+members(c).map(n=>cards[n].t).join(''):family(i)}"><h3>${c.n} · ${c.t}</h3>${lib?relImages(c,[])+relationSides(i,null,false):compareCard(i,null,false)}<button onclick="detail(${lib},${i})">查看完整原文与解读</button></article>`).join('')}</div>`)}
 go(0)
 </script></html>
