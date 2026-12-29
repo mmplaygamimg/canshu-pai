@@ -553,6 +553,47 @@ main .academy .shortLessons button span{line-height:1.35}
  main .academy .tutorial button{margin-top:4px;padding-block:6px}
 }
 @media(max-width:720px) and (max-height:640px){main .academy>.lessons{margin:4px 0}main .academy .shortLessons{margin-top:4px}}
+main.home:has(.homeAsk){padding:0 18px 28px}
+.journey.homeAsk{max-width:675px;margin:auto;display:block}
+.homeAsk .front{height:145px}
+.homeAsk .front h1{font-size:38px}
+main .homeAsk .prompt{max-width:none;text-align:left;margin:12px 0 0;padding:0}
+main .homeAsk textarea{display:block;border:1px solid #94a89a;padding:14px 15px;width:100%;font:16px/1.5 var(--sans);background:#fffef9;border-radius:10px;margin:0;resize:vertical}
+.homeAsk .row,.sampleHead{display:flex;align-items:center;justify-content:space-between}
+.homeAsk .row{margin:3px 0}
+.homeAsk .browseAsk,.sampleHead button,.autoAgain{padding:8px 0;font-size:13px;color:#86422c}
+.homeAsk .spreadLine{margin:0;padding:5px 0 0;align-items:center}
+.homeAsk .spreadLine>span{font-size:13px;color:var(--quiet)}
+.homeAsk .spreadLine .expert{font:600 16px var(--sans);color:var(--pine);padding:8px 0}
+.homeAsk .spreadLine .expert span{color:#944027;font:400 13px var(--sans)}
+.homeAsk .roles{font-size:13px;line-height:1.6;text-align:right}
+.homeAsk .contextForm{margin:0}
+.homeAsk #suggestion{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.homeAsk #suggestion>*{grid-column:1/-1;min-width:0}
+.homeAsk #suggestion .contextForm:not(:has(input[type=text])):not(:has(>label)):not(:has(details[open])){grid-column:1}
+.homeAsk #suggestion .contextForm:not(:has(>label)):not(:has(details[open]))+.howAsk:not([open]){grid-column:2;text-align:right}
+.homeAsk #suggestion .autoAgain{text-align:right;padding:2px 0}
+.homeAsk .entryActions{margin:8px 0 0}
+.sampleHead{margin:18px 0 0;color:#53645c;font-size:13px}
+.sampleHead b{font-weight:400}
+.homeAsk .options{grid-template-columns:1fr}
+.journey.homeAsk .options button{min-height:45px;padding:8px 0}
+.journey.homeAsk .options button b{font:400 15px/1.5 var(--sans)}
+.sampleTopics{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.sampleTopics button{padding:7px 0;border-radius:4px}
+@media(max-width:720px){
+ .homeAsk .front{height:clamp(70px,13svh,112px);margin:0 -18px}
+ .homeAsk .front h1{font-size:clamp(24px,7vw,32px)}
+ .homeAsk .front>div{top:28%}
+ .homeAsk .spreadLine .expert{font-size:15px}
+}
+@media(max-height:680px){
+ .homeAsk .front{height:65px}
+ main .homeAsk .prompt{margin-top:6px}
+ main .homeAsk textarea{padding:9px 12px}
+ .sampleHead{margin:6px 0 0}
+ .journey.homeAsk .options button{min-height:40px;padding:5px 0}
+}
 </style>
 <svg id="paper"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header><button class="brand" onclick="go(0)"><img class="brandMark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIj4KIDxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQ3IiBmaWxsPSIjZmFmNGUzIiBzdHJva2U9IiMxYTQ5NDAiIHN0cm9rZS13aWR0aD0iNCIvPgogPGNsaXBQYXRoIGlkPSJzZWFsIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NCIvPjwvY2xpcFBhdGg+CiA8ZyBjbGlwLXBhdGg9InVybCgjc2VhbCkiPgogIDxjaXJjbGUgY3g9IjYyIiBjeT0iMjgiIHI9IjEyIiBmaWxsPSIjYmM0YjMyIi8+CiAgPHBhdGggZD0iTTMgNjMgMzQgMjVsMjUgMzEgMTctMTYgMjMgMjV2MzBIM1oiIGZpbGw9IiM3ZDliODciLz4KICA8cGF0aCBkPSJNMCA1OXExNy0xMiAzNC0zNGwtOSAyMyAxMC04IDE2IDIycTE4LTEwIDI5LTI0bDIxIDIwdjQzSDBaIiBmaWxsPSIjMTk0ODNmIi8+CiAgPHBhdGggZD0iTTMgNTdRMjkgNTUgNTAgNzAgNzEgNTUgOTcgNTdNMTAgNjhxMTggMCAzMyA5bTE0IDBxMTUtOSAzMy05IiBzdHJva2U9IiNmYWY0ZTMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTM3IDg1aDI2IiBzdHJva2U9IiNkOWFkNmQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiA8L2c+Cjwvc3ZnPgo=" alt=""><span>参述<small>参一象，述万物。</small></span></button><nav></nav><button id="help" onclick="guide()">使用指南</button></header><main></main><dialog></dialog>
@@ -617,7 +658,7 @@ function landscape(){
 }
 window.addEventListener('resize',landscape)
 function frontispiece(){
- return '<div class="front"><canvas aria-hidden="true" class="scrollArt"></canvas><div><h1>今日何问<span>？</span></h1></div></div><div class="folioIndex"><span>选择问法</span><button class="expert" onclick="choose()">直接选牌阵 ›</button></div>'
+ return '<div class="front"><canvas aria-hidden="true" class="scrollArt"></canvas><div><h1>今日何问<span>？</span></h1></div></div>'
 }
 function woodcut(type){
  const prints={
@@ -692,38 +733,91 @@ function startOver(){contextData={};questionStem=null;spreadPicked=false;round=n
 function selectPlan(i){spreadPicked=true;if(guided&&intent!==i&&q===currentPlan()[3])q='';intent=i;s=i>=14?extra[i-14][0]:i;guided=true;stageTo(1)}
 function topic(i){category=i;welcome()}
 function heading(t){return `<div class=center><i class=line></i><h1>${t}</h1><i class=line></i></div>`}
-function welcome(){
+let sampleRound=0
+const sampleSets=[
+ [[9,'这段关系会怎样发展？'],[3,'我现在适合换工作吗？'],[4,'留在原团队还是转岗，怎么选？']],
+ [[2,'备考进度总是落后，问题卡在哪里？'],[16,'周末接副业值得投入吗？'],[8,'我适合和朋友一起开店吗？']],
+ [[0,'这个项目接下来会怎样发展？'],[17,'收入稳定，为什么总存不下钱？'],[10,'我们总为小事争吵，该怎么调整？']],
+ [[1,'这周适合开始学一门新课吗？'],[7,'未来三个月事业上有哪些机会？'],[22,'最近压力大，怎样照顾自己？']]
+]
+function recommendedPlan(text){
+ const t=text.replace(/\s/g,'')
+ if(!t)return 0
+ for(const batch of sampleSets)for(const [i,title] of batch)if(t===title)return i
+ const exact=[...plans.map(x=>x[0]),...extra.map(x=>x[1])].indexOf(t)
+ if(exact>=0)return exact
+ const rules=[
+ [11,/要不要分手|分开还是继续|继续还是分开|还要继续这段|这段关系.*继续吗/],
+ [4,/二选一|两个(方案|工作|机会|选择|岗位|offer)|选哪|怎么选|如何选|还是(?!否|不太|没有)|方案[Aa].*方案[Bb]/i],
+ [17,/存不下|存不到|月光族/],[18,/回款|尾款/],[16,/副业|兼职|接单/],[15,/涨薪|加薪|涨工资/],[19,/改善收支|减少开支/],[14,/财运|收支|收入趋势/],
+ [21,/晚睡|作息.*(打乱|不规律)/],[22,/压力大|压力太大/],[23,/新的生活习惯/],[20,/精力|健康|睡眠|作息/],
+ [8,/合作|合伙|一起开店/],[10,/相处.*调整|争吵|吵架/],[2,/为什么|为何|卡在|卡住|阻碍|问题出在|不顺|瓶颈/],
+ [3,/要不要|该不该|值不值得|值得.*吗|是否应该|适合.*(换工作|辞职|跳槽|转岗)/],
+ [1,/能不能|可不可以|是否|适合.*吗|能.*吗|会.*吗|可以.*吗/],
+ [9,/感情|关系|恋爱|复合|婚姻|对象|伴侣/],[5,/下一步|怎么做|怎么办|如何行动/],[7,/工作|事业|升职|跳槽|职业/]]
+ return rules.find(([,re])=>re.test(t))?.[0]??0
+}
+function setRecommended(i){
+ intent=i;s=i>=14?extra[i-14][0]:i
+}
+function recommendation(){
  const [ask,why,vague,example,hint]=currentPlan()
- let content
- if(stage===0){
- requestAnimationFrame(landscape);content=frontispiece()+`
-<div class="topics">${groups.map(([t],i)=>`<button aria-pressed="${category===i}" onclick="topic(${i})" aria-label="${t}">${["常见","收支","健康","是非","发展","选择","事业","感情"][i]}</button>`).join('')}</div>
-<div class="options">${groups[category].slice(1).map(i=>{let p=i<14?plans[i]:extra[i-14].slice(1);return `<button onclick="selectPlan(${i})"><span><b>${p[0]}</b></span><span class=arrow>›</span></button>`}).join('')}</div>
-`
- }else{
- content=`<section class="box prompt fastAsk">
- <div class="askTitle"><h1>${ask}</h1>${woodcut('brush')}</div>
- <p class="askHint">${hint}</p>
- ${quiet?'':`<textarea aria-label="我的问题" rows=3 maxlength=160 placeholder="写下你的问题…" oninput="q=this.value;warn('')">${esc(q)}</textarea>`}
- <div class=row><label class=quiet><input type=checkbox ${quiet?'checked':''} onchange="quiet=this.checked;if(quiet)q='';welcome()">只在心中默念</label>${quiet?'':'<button class=outline onclick="exampleText()">用示例改写</button>'}</div>
- <details class="howAsk"><summary>怎么问更具体？</summary><div class=sample><small>比较宽泛</small><p>${vague}</p><small class=red>可以这样问</small><p>${example}</p></div></details>
- ${contextForm()}<div class=spreadLine><b>${spreads[s][0]}</b><button class=expert onclick="choose()">换牌阵 ›</button></div>
- <small class="roles">${spreads[s].slice(1).join('　·　')}</small>
+ return `<div class=spreadLine><span>${spreadPicked?'已选牌阵':'推荐牌阵'}</span><button class=expert onclick="choose()">${spreads[s][0]}　<span>更换 ›</span></button></div>
+ <small class=roles>${spreads[s].slice(1).join(' · ')}</small>
  ${s===2?coinHint(s):''}
+ ${spreadPicked?'<button class=autoAgain onclick="resumeRecommend()">恢复自动推荐</button>':''}
+ ${contextForm()}
+ <details class=howAsk><summary>问法与牌阵说明</summary><p>${hint}</p><div class=sample><small>比较宽泛</small><p>${vague}</p><small>可以这样问</small><p>${example}</p></div>
+ ${quiet?'':'<button class=outline onclick="exampleText()">用示例改写</button>'}
+ <p>${why}</p>${s===2?'':coinHint(s)}<p>在线起牌时，默念一次问题，洗一次牌，共三遍。已有实体牌，直接按牌位录入。</p></details>`
+}
+function updateAsk(value){
+ q=value;warn('')
+ if(spreadPicked)return
+ const i=recommendedPlan(value)
+ if(i===intent)return
+ setRecommended(i)
+ $('#suggestion').innerHTML=recommendation()
+}
+function resumeRecommend(){spreadPicked=false;setRecommended(recommendedPlan(q));welcome()}
+function sampleList(){
+ return sampleSets[sampleRound].map(([i,t],j)=>`<button onclick="fillSample(${i},this.firstElementChild.textContent)"><span><b>${t}</b></span><span class=arrow>›</span></button>`).join('')
+}
+function fillSample(i,text){
+ if(q.trim()&&!sampleSets.flat().some(x=>x[1]===q)&&!confirm('用这条示例替换已写的问题？'))return
+ quiet=false;q=text
+ if(!spreadPicked)setRecommended(i)
+ welcome()
+ const box=$('.prompt textarea');box.focus({preventScroll:true});box.setSelectionRange(q.length,q.length);box.scrollIntoView({block:'nearest'})
+}
+function browseQuestions(i=category){
+ category=i
+ modal('按主题找问法',`<div class="topics sampleTopics">${groups.map(([t],j)=>`<button aria-pressed="${j===i}" onclick="browseQuestions(${j})">${t}</button>`).join('')}</div>`+groups[i].slice(1).map(n=>{
+ const p=n<14?plans[n]:extra[n-14].slice(1)
+ return `<button class=list onclick="dlg.close();fillSample(${n},this.firstElementChild.textContent)"><b>${p[0]}</b><small>${p[1]}</small></button>`
+ }).join(''))
+}
+function welcome(){
+ if(!spreadPicked&&intent<0)setRecommended(recommendedPlan(q))
+ requestAnimationFrame(landscape)
+ main.innerHTML=`<div class="journey homeAsk">${frontispiece()}
+ <section class="prompt fastAsk">
+ ${quiet?'':`<textarea aria-label="我的问题" maxlength=160 rows=2 placeholder="写下此刻最想问的事…" oninput="if(!event.isComposing)updateAsk(this.value)" oncompositionend="updateAsk(this.value)">${esc(q)}</textarea>`}
+ <div class=row><label class=quiet><input type=checkbox ${quiet?'checked':''} onchange="quiet=this.checked;q='';if(!spreadPicked)setRecommended(0);welcome()">只在心中默念</label><button class="browseAsk" onclick="browseQuestions()">按主题找问法 ›</button></div>
+ <div id=suggestion aria-live="polite">${recommendation()}</div>
  <div role=alert class=red id=warn></div>
  <div class="actions entryActions" role=group aria-label="选择起牌方式"><button class=primary onclick="review()">在线起牌</button><button class=enterPhysical onclick="review(true)">实体牌</button></div>
- <div class="backAsk"><button onclick="startOverKeepingQuestion()">‹ 换个问法</button><details><summary>起牌说明</summary><p>${why}</p>${s===2?"":coinHint(s)}<p>在线起牌时，默念一次问题，洗一次牌，共三遍。已有实体牌，直接按牌位录入。</p></details></div>
- ${kind()>=0?`<small>${notices[kind()]}</small>`:''}</section>`
- }
- main.innerHTML='<div class=journey>'+content+'</div>'+(stage===0?'<footer class=brandNote>第三方研习工具 · 推荐配合正版参述牌使用</footer>':'')
+ </section>
+ <div class=sampleHead><b>不知道怎么问？</b><button onclick="sampleRound=(sampleRound+1)%sampleSets.length;$('.options').innerHTML=sampleList()">换一批 ↻</button></div>
+ <div class=options>${sampleList()}</div></div><footer class=brandNote>第三方研习工具 · 推荐配合正版参述牌使用</footer>`
 }
-function startOverKeepingQuestion(){contextData={};if(q===currentPlan()[3])q="";spreadPicked=false;guided=false;intent=-1;s=0;stageTo(0)}
+
 function exampleText(){let el=$('.prompt textarea');if(el.value.trim()&&!confirm('用示例替换当前问题？'))return;el.value=q=currentPlan()[3];el.focus();el.select();warn('')}
 function warn(t){$('#warn').textContent=t}
 function review(physical=false){
 q=quiet?'':q.trim()
 if(!quiet&&!q)return warn('写下一个问题，或勾选「只在心中默念」。')
-if(!spreadPicked)return choose()
+guided=true
 if(s===4&&contextData.a&&contextData.a===contextData.b)return warn('两个方案相同，请换一个方案或留空。')
 if(s!==4){delete contextData.a;delete contextData.b}
 if(blocked())return warn('这个问题不适合用参述牌判断。请换一个关于自身行动的问题。')
@@ -735,13 +829,13 @@ function returnTo(n){if(draw.length&&!confirm('返回后将清空本次录入的
 function applyChoice(i){
 if(draw.length&&!confirm('切换牌阵会清空本次录入的牌，继续吗？'))return
 dlg.close()
-if(i!==s||!guided)intent=i
+if(i!==s||intent<0)intent=i
 s=i;spreadPicked=true;guided=true;draw=[];manual=false
 stageTo(1)}
-function guide(){modal('使用指南',`<h3>参述 · 东方文化研习工具</h3><p>参述由第三方独立开发，与参述牌出版方及节目官方无隶属关系。建议购买正版参述牌配合练习，牌面与规则以正版实体牌及随附手册为准。</p><p>先选最接近的问法，参照示例写下自己的问题，也可以只在心中默念。每种问法都配有牌阵，想调整时点「换个牌阵」。选择「在线起牌」开始第一遍洗牌，每洗一遍默念一次问题，共三遍。依次点选牌背，翻完最后一张就能看到结论。如果使用自己的牌，在同一提问页点「实体牌」，直接进入牌位录入。按实际牌面选择牌名与方向，核对后点下一张。点上方牌位可以修改，全部录好后点「查看解读」。</p><p>解读按牌位排列，先看综合解读，再查手册原文、组合及逐张分析。推荐根据所选困惑匹配。解读按问题关键词匹配本地主题，结合牌位和抽到的方向展开。牌义是象征性的自省素材，不能用于诊断、投资或预测事实。</p><p>记录保存在当前浏览器，可在记录页导出。</p>`+['起牌规则与卦象参断','数字读法（个人约定）'].map((t,i)=>`<details><summary>${t}</summary><p>${esc(info[i?3:0].replaceAll('### ','').replace('',''))}</p></details>`).join('')+guaAtlas())}
+function guide(){modal('使用指南',`<h3>参述 · 东方文化研习工具</h3><p>参述由第三方独立开发，与参述牌出版方及节目官方无隶属关系。建议购买正版参述牌配合练习，牌面与规则以正版实体牌及随附手册为准。</p><p>在首页写下问题，或点下方的示例改写。系统按关键词推荐牌阵，点「更换」可以自己选定。也可以只在心中默念。选择「在线起牌」开始第一遍洗牌，每洗一遍默念一次问题，共三遍。依次点选牌背，翻完最后一张就能看到结论。如果使用自己的牌，在同一提问页点「实体牌」，直接进入牌位录入。按实际牌面选择牌名与方向，核对后点下一张。点上方牌位可以修改，全部录好后点「查看解读」。</p><p>解读按牌位排列，先看综合解读，再查手册原文、组合及逐张分析。推荐根据所选困惑匹配。解读按问题关键词匹配本地主题，结合牌位和抽到的方向展开。牌义是象征性的自省素材，不能用于诊断、投资或预测事实。</p><p>记录保存在当前浏览器，可在记录页导出。</p>`+['起牌规则与卦象参断','数字读法（个人约定）'].map((t,i)=>`<details><summary>${t}</summary><p>${esc(info[i?3:0].replaceAll('### ','').replace('',''))}</p></details>`).join('')+guaAtlas())}
 function go(i){page=i;document.title='参述 · '+['起牌','牌典','记录','学习'][i];$('header > nav').innerHTML=['起牌','牌典','记录','学习'].map((t,j)=>`<button class="${i===j?'on':''}" onclick="go(${j})">${ico(t)+t}</button>`).join('');main.className=i?'':'home';[home,library,records,()=>learn()][i]();scrollTo(0,0)}
 function reset(i=0){contextData={};questionStem=null;round=null;s=i;stage=3;gua="";coins=["",""];castOnline=false;draw=[];manual=done=false;id=0;note='';dlg.close();go(0)}
-function choose(){modal('选择牌阵',spreads.map(([t,...v],i)=>`<button class=list onclick="applyChoice(${i})">${plans[i][0]} ${spreadPicked&&i===s?' · 当前':''}<small>${t}<br>${v.join('　')}</small>${coinHint(i)}</button>`).join(''))}
+function choose(){modal('选择牌阵',spreads.map(([t,...v],i)=>`<button class=list onclick="applyChoice(${i})">${plans[i][0]} ${i===s?' · 当前':''}<small>${t}<br>${v.join('　')}</small>${coinHint(i)}</button>`).join(''))}
 const plain=[["事情刚起步，方向还有选择的余地", "头绪太多，眼前的细节遮住了大方向"], ["你有机会主导方向，带着事情往前走", "更适合配合他人，先从辅助角色做起"], ["像藤蔓借力生长，灵活调整更容易推进", "原有做法变得僵硬，留给变化的空间太少"], ["优势容易被看见，适合站出来表达主张", "原来的影响力减弱，想法暂时难被看见"], ["方向虽不显眼，细微的线索能照亮下一步", "看似有指引，但信息纷杂，容易误判"], ["基础扎实，可以承接更长远的安排", "看似稳固的前提正在松动"], ["有耐心也有空间，让新事物慢慢成长", "缺少持续的支持，投入暂时难有起色"], ["适合果断取舍，打破旧的做法", "旧习惯成了束缚，改变的动力不足"], ["细节和品质是优势，值得继续打磨", "细节疏漏，可能掩盖原本的价值"], ["资源和信息流动起来，发展空间变大", "原有渠道受阻，事情容易停在原地"], ["细小而持续的付出正在发挥作用", "事情来得太急太多，容易超出掌控"], ["表面安静，背后已有新的想法或联系", "无效的牵扯正在消耗注意力"], ["进展虽慢，已有的成果可以逐步积累", "消耗快于积累，原有储备容易流失"], ["新的行动机会出现，适合主动探索", "动力减弱，原定行动可能难以展开"], ["交流的窗口打开，容易建立新联系", "沟通遇到阻隔，关系容易产生误会"], ["条件正在变化，仍有转圜的空间", "原来的办法太固定，难以跟上变化"], ["情况多变，灵活应对能找到突破口", "局面缺少变化，重复旧方法难有进展"], ["热情与关注度正高，行动容易得到回应", "热度渐退，继续强推可能适得其反"], ["已有成果适合整理、保留和继续培养", "原有积累不稳，资源可能分散流失"], ["变化带来行动机会，适合调整做法", "习惯沿用旧办法，改变迟迟没有发生"], ["重视品质和呈现，长处容易被看见", "做工或表达不够细致，影响整体印象"], ["力量正在积聚，适合集中精力办一件事", "原来的热情冷却，支持也在减弱"], ["流动和交流带来新的可能", "联系或进展中断，暂时缺少推动力"], ["经验、学习或他人的帮助能提供支持", "原以为可靠的帮助，可能反而带来限制"], ["独立思考能发现不同寻常的办法", "过多的照顾可能削弱自主判断"], ["清楚的规则与责任能让局面稳定", "表面有规矩，实际执行可能并不公平"], ["压力也是挑战，考验决断和承担能力", "压力让人退缩，行动缺少把握"], ["回报来自持续劳动，重在稳定积累", "收入与支出节奏不稳，积累容易被消耗"], ["额外机会可能来自合作或新的收入渠道", "额外机会有限，回报更依赖实际付出"], ["彼此实力相近，既能合作也可能竞争", "过度依赖或暗中较劲，容易失去主见"], ["竞争和冲动可能加快资源消耗", "互助与分工有助于减轻个人负担"], ["温和地表达才华，更容易得到回应", "表达容易带刺，好意也可能引发摩擦"], ["有打破常规的创造力，也容易言辞过直", "更倾向照旧做事，新想法不易展现"], ["新事物刚萌芽，有继续成长的空间", "开始所需的条件不足，计划容易搁浅"], ["旧阶段正在过去，适合尝试新的方式", "放不下旧习惯，更新的脚步受阻"], ["能力逐渐成熟，开始准备承担责任", "对成长或承担责任仍有回避"], ["可以独立处理事情，把能力用到实践中", "对外部帮助依赖较多，自主空间有限"], ["势头正盛，有力量推进重要的事", "高峰后的消耗显现，原有势头减弱"], ["原有动力逐渐减弱，继续推进更费力", "低迷正在缓解，行动的力量逐步回来"], ["积累的问题开始显露，需要停下来处理", "原来的问题逐渐缓解，节奏有望恢复"], ["旧的路径走到尽头，事情陷入僵局", "僵局出现松动，事情有了新的走法"], ["适合收拢成果，暂时低调蓄力", "原来藏着的事开始显露，储备也有消耗"], ["旧路接近尽头，转变中仍有新可能", "眼前虽有转机，背后仍有不稳的因素"], ["想法正在成形，还需要安静准备", "计划尚未成熟，过早公开容易中断"], ["当前重在休整和培养条件，成果需要时间", "消耗多于补充，原有节奏难以维持"], ["信守承诺、包容差异，有助于稳定合作", "承诺与实际有落差，信任容易动摇"], ["讲原则、敢取舍，有助于推动改变", "迟疑或失信让原来的约定难以落实"], ["能随环境变化调整，找到可行的方向", "思路被旧经验困住，局面难以流动"], ["善意与持续照料让新事物有机会成长", "成长过程受到干扰，缺少延续的条件"], ["热情又得体的表达能带动彼此回应", "冷淡或失礼容易让双方拉开距离"]]
 function meaning(n,r){return `<span class="meaning"><b>${tips[n][r][0]}</b>${plain[n][r]}。</span>`}
 function home(){
