@@ -195,6 +195,28 @@
 .frameColumns button{display:grid;justify-items:center;gap:8px}
 .frameColumns button[aria-pressed=true]{background:#f0e3c7;border-color:#935336}
 .edgeCrop{height:clamp(28px,10vw,38px)}
+.lineEntry,.lineChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.lineEntry button.box{width:100%;text-align:left;padding:15px;margin:0;font-size:14px}
+.lineEntry h3{margin:6px 0}
+.lessonDeck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px auto;max-width:490px;text-align:center}
+.lessonDeck .framed{width:min(100%,116px);height:auto;margin:7px auto}
+.lessonDeck select,.lessonDeck button{width:100%;font-size:15px;padding:7px 1px;min-height:42px}
+.lessonDeck small,.lessonDeck b{font-size:13px}
+.lessonDeck button{margin:6px 0}
+.linesBoard{display:grid;grid-template-columns:1.25fr repeat(2,1fr);align-items:center;text-align:center;gap:12px 4px;padding:14px 6px;margin:14px auto;background:#f4efdf;border:1px solid #daceaf;border-radius:12px;max-width:540px;font-size:15px}
+.linesBoard button{font-size:14px;min-height:42px;padding:4px 2px}
+.linesBoard button[aria-pressed=true],.lineChoices button.correct{background:#28544a;color:#fff;opacity:1}
+.linesBoard small{font-size:12px}
+.yaoLabel{font-size:14px;white-space:nowrap}
+.yaoLabel em{font-style:normal;font-size:11px;color:#994e37;margin-left:1px}
+.strokeBit{display:block;height:8px;width:min(83%,72px);background:#244b43;margin:auto;border-radius:2px}
+.strokeBit.bit0{background:linear-gradient(90deg,#244b43 41%,transparent 41% 59%,#244b43 59%)}
+.waitBit{color:#9f442d}
+.testPair{display:flex;max-width:200px;margin:16px auto}
+.lineChoices button{padding:10px 3px;font-size:16px;min-height:46px}
+#lineExam{scroll-margin-top:68px}
+.autoTip{display:block;line-height:1.65}
+@media(max-width:370px){.yaoLabel small{display:block}.lessonDeck select,.lessonDeck button,.lessonDeck b{font-size:13px}.linesBoard{font-size:13px}.lessonDeck small{font-size:11px}}
 </style>
 <canvas></canvas><svg id="paper"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header><button class="brand" onclick="go(0)"><img class="brandMark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgODgiIGZpbGw9Im5vbmUiPgogPGcgc3Ryb2tlPSIjZmFmN2VlIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHJlY3QgeD0iMTAiIHk9IjE0IiB3aWR0aD0iNDMiIGhlaWdodD0iNjMiIHJ4PSI3IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjIgMzEuNSA0NS41KSIgZmlsbD0iI2I0OGI1MCIvPgogIDxyZWN0IHg9IjQ3IiB5PSIxNCIgd2lkdGg9IjQzIiBoZWlnaHQ9IjYzIiByeD0iNyIgdHJhbnNmb3JtPSJyb3RhdGUoMjIgNjguNSA0NS41KSIgZmlsbD0iIzM0Njc1YyIvPgogPC9nPgogPHBhdGggZD0ibTEwIDI5IDkgMjJtNzEtMjItOSAyMiIgc3Ryb2tlPSIjZmZmMWNlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogPHJlY3QgeD0iMjIiIHk9IjIiIHdpZHRoPSI1NiIgaGVpZ2h0PSI4NCIgcng9IjkiIGZpbGw9IiNmYWY3ZWUiLz4KIDxyZWN0IHg9IjI2IiB5PSI2IiB3aWR0aD0iNDgiIGhlaWdodD0iNzYiIHJ4PSI2IiBmaWxsPSIjZmZmOGU5IiBzdHJva2U9IiMxOTNmMzciIHN0cm9rZS13aWR0aD0iNCIvPgogPGNpcmNsZSBjeD0iNTIiIGN5PSIzMCIgcj0iMTEiIGZpbGw9IiNiZDQ4MmUiLz4KIDxwYXRoIGZpbGw9IiM3NDk1ODkiIGQ9Ik0yOCA1MiAzNiA0MFEzOCAzNyA0MCA0MEw0OSA1MSA2MSAzNlE2MyAzMyA2NSAzNkw3MiA0NlY2OEgyOFoiLz4KIDxwYXRoIGZpbGw9IiMxOTNmMzciIGQ9Ik0yNyA2MVEzMiA1NyA0MyA0M1E0NSA0MCA0NyA0M1E1NiA1NiA2NSA1OUw3MyA1NVY3NlE3MyA4MSA2NyA4MUgzM1EyNyA4MSAyNyA3NloiLz4KIDxwYXRoIGQ9Ik03MiA1M1E0MiA2MCA1MSA2NVE2MiA3MSAzOCA4MEg0OVE2OCA3MCA1NiA2NVE0OCA2MiA3MiA1M1oiIGZpbGw9IiNmZmYzZDUiLz4KPC9zdmc+Cg==" alt=""><span>参述牌</span></button><nav></nav><button id="help" onclick="guide()">使用指南</button></header><main></main><dialog></dialog>
@@ -282,7 +304,7 @@ const kind=()=>intent<14?-1:intent<20?0:intent<24?1:2
 const currentPlan=()=>intent>=14?extra[intent-14].slice(1):plans[s]
 let castOnline=false,preferPhysical=false,spreadPicked=false,stage=0,category=0,quiet=false,guided=false,gua='',coins=['','']
 function stageTo(n){stage=n;go(0)}
-function startOver(){preferPhysical=false;spreadPicked=false;round=null;intent=-1;q="";quiet=false;guided=false;category=0;stage=0;done=manual=false;s=0;draw=[];note=gua="";coins=["",""];castOnline=false;dlg.close();go(0)}
+function startOver(){questionStem=null;preferPhysical=false;spreadPicked=false;round=null;intent=-1;q="";quiet=false;guided=false;category=0;stage=0;done=manual=false;s=0;draw=[];note=gua="";coins=["",""];castOnline=false;dlg.close();go(0)}
 function selectPlan(i){preferPhysical=false;spreadPicked=true;if(guided&&intent!==i&&q===currentPlan()[3])q='';intent=i;s=i>=14?extra[i-14][0]:i;guided=true;stageTo(1)}
 function topic(i){category=i;welcome()}
 function heading(t){return `<div class=center><i class=line></i><h1>${t}</h1><i class=line></i></div>`}
@@ -320,7 +342,7 @@ if(!quiet&&!q)return warn('写下一个问题，或勾选「只在心中默念�
 if(!spreadPicked)return choose()
 if(blocked())return warn('这个问题不适合用参述牌判断。请换一个关于自身行动的问题。')
 draw=[];done=manual=false;id=0;note=gua='';coins=['',''];castOnline=false
-if(physical){stage=3;pick(0);return}
+questionStem=readingStem(new Date());if(physical){stage=3;pick(0);return}
 finish()}
 function blocked(){return /有没有病|有病吗|得了什么病|是不是怀孕|要不要停药|能不能停药|会不会得病|是不是癌|股票.*涨|股票.*跌|股价|涨停|彩票|赌博|赌注|押注|买哪只股|诊断疾病/.test(q)}
 function returnTo(n){if(draw.length&&!confirm('返回后将清空本次录入的牌，继续吗？'))return;if(n===0){guided=false;quiet=false}manual=false;draw=[];stageTo(n)}
@@ -332,7 +354,7 @@ s=i;spreadPicked=true;guided=true;draw=[];manual=false
 stageTo(1)}
 function guide(){modal('使用指南',`<p>先选最接近的问法，参照示例写下自己的问题，也可以只在心中默念。每种问法都配有牌阵，想调整时点「换个牌阵」。每默念一次问题，亲手点一次洗牌，共三遍。依次点选牌背，翻完最后一张就能看到结论。使用实体牌时，点「用自己的实体牌」，选择问法并输入问题，点「录入实体牌」。按实际牌面选择牌名与方向，核对后点下一张。点上方牌位可以修改，全部录好后点「查看解读」。</p><p>解读按牌位排列，先展示手册原文，再分析牌位与同向组合。推荐根据所选困惑匹配。解读按问题关键词匹配本地主题，结合牌位和抽到的方向展开。牌义是象征性的自省素材，不能用于诊断、投资或预测事实。</p><p>记录保存在当前浏览器，可在记录页导出。</p>`+['起牌规则与卦象参断','数字读法（个人约定）'].map((t,i)=>`<details><summary>${t}</summary><p>${esc(info[i?3:0].replaceAll('### ','').replace('',''))}</p></details>`).join('')+guaAtlas())}
 function go(i){page=i;document.title='参述牌 · '+['起牌','牌典','记录','学习'][i];$('nav').innerHTML=['起牌','牌典','记录','学习'].map((t,j)=>`<button class="${i===j?'on':''}" onclick="go(${j})">${ico(t)+t}</button>`).join('');main.className=i?'':'home';[home,library,records,()=>learn()][i]();scrollTo(0,0)}
-function reset(i=0){round=null;s=i;stage=3;gua="";coins=["",""];castOnline=false;draw=[];manual=done=false;id=0;note='';dlg.close();go(0)}
+function reset(i=0){questionStem=null;round=null;s=i;stage=3;gua="";coins=["",""];castOnline=false;draw=[];manual=done=false;id=0;note='';dlg.close();go(0)}
 function choose(){modal(preferPhysical&&stage===0?'实体牌 · 选择问法':'选择牌阵',spreads.map(([t,...v],i)=>`<button class=list onclick="applyChoice(${i})">${plans[i][0]} ${spreadPicked&&i===s?' · 当前':''}<small>${t}<br>${v.join('　')}</small>${coinHint(i)}</button>`).join(''))}
 const plain=[["事情刚起步，方向还有选择的余地", "头绪太多，眼前的细节遮住了大方向"], ["你有机会主导方向，带着事情往前走", "更适合配合他人，先从辅助角色做起"], ["像藤蔓借力生长，灵活调整更容易推进", "原有做法变得僵硬，留给变化的空间太少"], ["优势容易被看见，适合站出来表达主张", "原来的影响力减弱，想法暂时难被看见"], ["方向虽不显眼，细微的线索能照亮下一步", "看似有指引，但信息纷杂，容易误判"], ["基础扎实，可以承接更长远的安排", "看似稳固的前提正在松动"], ["有耐心也有空间，让新事物慢慢成长", "缺少持续的支持，投入暂时难有起色"], ["适合果断取舍，打破旧的做法", "旧习惯成了束缚，改变的动力不足"], ["细节和品质是优势，值得继续打磨", "细节疏漏，可能掩盖原本的价值"], ["资源和信息流动起来，发展空间变大", "原有渠道受阻，事情容易停在原地"], ["细小而持续的付出正在发挥作用", "事情来得太急太多，容易超出掌控"], ["表面安静，背后已有新的想法或联系", "无效的牵扯正在消耗注意力"], ["进展虽慢，已有的成果可以逐步积累", "消耗快于积累，原有储备容易流失"], ["新的行动机会出现，适合主动探索", "动力减弱，原定行动可能难以展开"], ["交流的窗口打开，容易建立新联系", "沟通遇到阻隔，关系容易产生误会"], ["条件正在变化，仍有转圜的空间", "原来的办法太固定，难以跟上变化"], ["情况多变，灵活应对能找到突破口", "局面缺少变化，重复旧方法难有进展"], ["热情与关注度正高，行动容易得到回应", "热度渐退，继续强推可能适得其反"], ["已有成果适合整理、保留和继续培养", "原有积累不稳，资源可能分散流失"], ["变化带来行动机会，适合调整做法", "习惯沿用旧办法，改变迟迟没有发生"], ["重视品质和呈现，长处容易被看见", "做工或表达不够细致，影响整体印象"], ["力量正在积聚，适合集中精力办一件事", "原来的热情冷却，支持也在减弱"], ["流动和交流带来新的可能", "联系或进展中断，暂时缺少推动力"], ["经验、学习或他人的帮助能提供支持", "原以为可靠的帮助，可能反而带来限制"], ["独立思考能发现不同寻常的办法", "过多的照顾可能削弱自主判断"], ["清楚的规则与责任能让局面稳定", "表面有规矩，实际执行可能并不公平"], ["压力也是挑战，考验决断和承担能力", "压力让人退缩，行动缺少把握"], ["回报来自持续劳动，重在稳定积累", "收入与支出节奏不稳，积累容易被消耗"], ["额外机会可能来自合作或新的收入渠道", "额外机会有限，回报更依赖实际付出"], ["彼此实力相近，既能合作也可能竞争", "过度依赖或暗中较劲，容易失去主见"], ["竞争和冲动可能加快资源消耗", "互助与分工有助于减轻个人负担"], ["温和地表达才华，更容易得到回应", "表达容易带刺，好意也可能引发摩擦"], ["有打破常规的创造力，也容易言辞过直", "更倾向照旧做事，新想法不易展现"], ["新事物刚萌芽，有继续成长的空间", "开始所需的条件不足，计划容易搁浅"], ["旧阶段正在过去，适合尝试新的方式", "放不下旧习惯，更新的脚步受阻"], ["能力逐渐成熟，开始准备承担责任", "对成长或承担责任仍有回避"], ["可以独立处理事情，把能力用到实践中", "对外部帮助依赖较多，自主空间有限"], ["势头正盛，有力量推进重要的事", "高峰后的消耗显现，原有势头减弱"], ["原有动力逐渐减弱，继续推进更费力", "低迷正在缓解，行动的力量逐步回来"], ["积累的问题开始显露，需要停下来处理", "原来的问题逐渐缓解，节奏有望恢复"], ["旧的路径走到尽头，事情陷入僵局", "僵局出现松动，事情有了新的走法"], ["适合收拢成果，暂时低调蓄力", "原来藏着的事开始显露，储备也有消耗"], ["旧路接近尽头，转变中仍有新可能", "眼前虽有转机，背后仍有不稳的因素"], ["想法正在成形，还需要安静准备", "计划尚未成熟，过早公开容易中断"], ["当前重在休整和培养条件，成果需要时间", "消耗多于补充，原有节奏难以维持"], ["信守承诺、包容差异，有助于稳定合作", "承诺与实际有落差，信任容易动摇"], ["讲原则、敢取舍，有助于推动改变", "迟疑或失信让原来的约定难以落实"], ["能随环境变化调整，找到可行的方向", "思路被旧经验困住，局面难以流动"], ["善意与持续照料让新事物有机会成长", "成长过程受到干扰，缺少延续的条件"], ["热情又得体的表达能带动彼此回应", "冷淡或失礼容易让双方拉开距离"]]
 function meaning(n,r){return `<span class="meaning"><b>${tips[n][r][0]}</b>${plain[n][r]}。</span>`}
@@ -417,7 +439,7 @@ else {stage=3;return shuffleDeck()}
 done=true;id=Date.now();home();scrollTo(0,0)}
 function askAgain(){
  const saved=historyList.find(x=>x.id===id)
- if(saved&&saved.note===note&&(saved.gua||'')===gua&&JSON.stringify(saved.coins||['',''])===JSON.stringify(coins))return startOver()
+ if(saved&&(saved.questionStem??null)===questionStem&&saved.note===note&&(saved.gua||'')===gua&&JSON.stringify(saved.coins||['',''])===JSON.stringify(coins))return startOver()
  modal('再问一问',`<p>开始新问题前，要保存这次解读和感悟吗？</p><button class=primary onclick="if(save())startOver();else this.nextElementSibling.textContent='保存失败，请返回保留本次解读。'">保存并继续</button><p role=status></p><button class=outline onclick="startOver()">不保存，直接开始</button>`)
 }
 function newRound(){modal('重新起牌','<p>离开后未保存的内容会丢失。同一问题建议保留第一次的牌面。</p><button class=outline onclick="startOver()">开始新问题</button>')}
@@ -427,7 +449,7 @@ function detail(group,i,r=0){
  modal(c.n+' '+c.t,`<small>${group?'关系':'单牌'} · ${c.g} · ${c.page}</small>${body}<p class=tip>${focus?notices[kind()]:'书页转录可能存在误字，仅供自我反思。'}</p>`)
 }
 const tips=[[["新的起点", "先写下最想实现的目标，细节留到下一步"], ["方向混乱", "暂停增加新任务，重新确认最初的目的"]], [["主动带头", "明确一件由你来负责的事，并约好反馈时间"], ["退居辅助", "先确认你能提供哪些支持，再决定是否接手"]], [["柔韧生长", "换一种更灵活的表达方式，给对方留出回应空间"], ["僵化受阻", "找出一条已经不适用的旧做法，试着放下它"]], [["公开表达", "把想法讲给关键的人听，看看哪里还需解释"], ["光芒减弱", "先在小范围内收集反馈，再决定是否公开"]], [["微光引路", "选一个小切口，把最困惑的一点弄明白"], ["信号混杂", "把听说的消息与亲自确认的事实分开"]], [["基础稳固", "把已经奏效的方法记下来，作为下一步的基础"], ["根基松动", "先检查最依赖的那个条件是否还在"]], [["包容滋养", "给刚起步的事情留一段不被打断的时间"], ["支持不足", "先补足最缺的一项资源，再考虑扩展"]], [["果断变革", "删掉一个拖慢进度的环节"], ["固守旧法", "用一次小测试看看旧方法还有没有用"]], [["精细打磨", "选一个最影响体验的细节，认真改一遍"], ["细节粗糙", "交付前按清单重新核对一遍"]], [["顺势流动", "找到目前进展最顺的渠道，先沿它推进"], ["停滞不前", "查清事情卡在哪个人或哪一步"]], [["润物无声", "用一个持续的小行动代替一次大承诺"], ["情绪漫溢", "先缓一缓，等能说清需求时再沟通"]], [["暗中酝酿", "留意还没被说出口的需求，先听再回应"], ["精力枯竭", "减少一次没有必要的消耗"]], [["缓慢积累", "记录每天的一点进展，过一周再比较"], ["消耗过快", "列出近期消耗最大的三件事，先减一件"]], [["行动萌发", "安排一次实地了解或主动联络"], ["动力不足", "把第一步缩到十分钟内能完成"]], [["人际机会", "主动打开一次轻松的对话"], ["沟通受阻", "先确认双方是否愿意继续交流"]], [["变化蓄势", "为关键条件的变化准备一个备选方案"], ["缺少弹性", "找到一个可以协商的条件"]], [["灵活调整", "做一次小范围试验，根据反馈调整"], ["一成不变", "尝试换个时间或顺序来处理"]], [["热度正盛", "抓住已有关注，把一件事落实下来"], ["热度回落", "了解对方的真实意愿，避免强推"]], [["稳定积累", "整理已有成果，留一份可复用的备份"], ["资源流失", "核对投入和去向，先堵住最明显的缺口"]], [["变革启动", "先推动阻力最小的一处改变"], ["守旧迟疑", "写清维持原状的代价"]], [["讲究品质", "先定义怎样才算完成，再做最后打磨"], ["品质下滑", "请一位熟悉情况的人帮你检查遗漏"]], [["积蓄热力", "把分散的力量集中到一个目标上"], ["热情冷却", "回顾最初的动机，看看是否值得继续"]], [["流动与远行", "试着接触一个新的环境或渠道"], ["流动受阻", "查明缺的是信息、时间还是协助"]], [["学习与支持", "带着具体问题向有经验的人请教"], ["支持变牵绊", "核实建议是否适合自己的处境"]], [["独立洞察", "给自己一段独处时间，记录不同寻常的想法"], ["过度依赖", "选一件惯常由别人包办的小事自己完成"]], [["规则与责任", "把各自的责任和边界写清楚"], ["规则失衡", "重新核对约定，保留重要的书面信息"]], [["迎接挑战", "把最困难的任务拆成可检查的阶段"], ["压力下退缩", "先争取一项具体支持，别独自硬撑"]], [["稳定回报", "盘点持续投入已经带来的实际收获"], ["开支失衡", "复查最近的支出，找出能省去的一项"]], [["外部机会", "先核实机会的来源和附带条件"], ["回归劳动", "重新估算完成这件事需要的时间与精力"]], [["独立协作", "约好分工，并保留自己的判断"], ["过度依附", "写下你自己真正同意和不同意的地方"]], [["竞争与消耗", "采取行动前先划定能承受的投入上限"], ["互助与自主", "找一个能互补的人，谈清各自能做什么"]], [["温和表达", "用一件具体作品或一句真诚的话表达心意"], ["言语尖锐", "发出消息前，删掉对人的评价，留下事实"]], [["创新突破", "提出一个不同的办法，同时听完反对意见"], ["循规蹈矩", "给熟悉的流程留一点试验空间"]], [["新事萌芽", "做出第一个可以看见的小成果"], ["启动困难", "先确认启动所需的条件是否齐备"]], [["去旧迎新", "清理一项已经过时的安排"], ["留恋旧习", "看看哪些习惯正在拖慢改变"]], [["成长担当", "为即将承担的责任补一项技能"], ["回避责任", "说清楚目前能承担多少，避免含糊答应"]], [["独立实践", "独立完成一件可以检验能力的任务"], ["依赖外援", "为外援暂时缺席准备替代方案"]], [["力量充足", "把最重要的一件事放在精力最好的时段"], ["高峰回落", "适当减少承诺，给自己留出余量"]], [["势头渐弱", "缩小目标，优先维持最重要的部分"], ["状态回升", "从一件曾经搁置的小事恢复节奏"]], [["问题浮现", "先处理已经显现的问题，给自己留出休息时间"], ["逐步恢复", "记录哪种调整起了作用，逐步恢复日常安排"]], [["陷入僵局", "暂停无效的重复尝试，评估是否该结束这一阶段"], ["僵局松动", "抓住刚出现的突破口，试着向前走一步"]], [["收敛蓄力", "先整理成果，暂缓对外公布"], ["消耗与显露", "检查信息的公开范围，保护仍需保密的部分"]], [["绝境转化", "把原方案放到一边，重新找一条可行的路"], ["转机伴随隐忧", "为初见起色的事情保留退路"]], [["计划酝酿", "先私下准备一个小样，等条件成熟再分享"], ["计划中断", "确认最容易半途而废的环节，提前准备补救办法"]], [["休养积蓄", "在日程里留出一段恢复精力的时间"], ["过度透支", "取消一个非必要安排，先把休息补回来"]], [["诚信承载", "把答应过的事情列出来，先兑现其中一项"], ["信任受损", "重新核实关键承诺，避免只靠口头保证"]], [["果断守约", "确定一条双方都能遵守的标准"], ["迟疑失信", "给决定设一个期限，并复核彼此的承诺"]], [["顺势适应", "根据眼下的条件调整一次计划"], ["思路僵化", "找一个持不同意见的人听听看法"]], [["生长与善意", "给值得培养的事情安排持续的照料"], ["成长受阻", "找出正在打断进展的因素，先减少一次干扰"]], [["热情与礼节", "用得体的方式表达你的积极态度"], ["冷淡疏离", "先尊重距离，确认合适的沟通时机"]]]
-const chapters=['入门','单牌','牌阵','牌间组合','卦象与数字','练习','零基础']
+const chapters=['入门','单牌','牌阵','牌间组合','卦象与数字','练习与测试','零基础']
 const sequences=[
 '把三张牌连成一句话。现在处在什么阶段，过程中需要留意什么，哪些因素会影响结果？第三张呈现的是可能走向。',
 '先明确一个行动。手册把顺位看作可尝试，逆位看作有阻力。问事实时还要另外核实。',
@@ -456,13 +478,14 @@ function learn(k=chapter){
  const area=$('#course')
  if(k===6)return basics()
  if(!k)area.innerHTML=`<section class="tutorial"><div><span>零基础　·　已完成 ${completed.length} / 7 课</span><h2>从甲乙、子丑开始</h2><p>从生肖认地支，再看懂牌名里的五行。</p><button onclick="unitGo(unit)">${unit||completed.length?"继续学习":"开始第一课"}　→</button></div><div class=fan>${[11,1,2].map(n=>art(n)).join('')}</div></section>
- <div class=modules>${[['认清单牌','50 张','看图辨方向，对照顺逆位'],['选择牌阵','14 种','看摆法，学会按牌位提问'],['看牌间关系','31 组','辨别同向的合、冲与刑'],['卦象与数字','进阶','学取卦、顺逆币与数字读法'],['随堂练习','自测','先想答案，再看依据']].map(([t,n,d],i)=>`<button class="box" onclick="learn(${i+1})"><small>${n}　›</small><h3>${t}</h3>${d}</button>`).join('')}<button class=box onclick="exampleLesson()"><small>示范　›</small><h3>三牌连读</h3>用副业问题学会串联牌义</button></div><p class=tip>课程依据资料库手册整理。案例和练习为教学示例，学习进度单独保存在当前浏览器。</p>`
+ <div class="lineEntry"><button class="box" onclick="learn(4)"><small>看演示　›</small><h3>学取卦</h3>换牌看左右卦怎么变</button><button class="box" onclick="beginLineTest()"><small>随机 5 题　›</small><h3>取卦测试</h3>从认爻到读顺逆币</button></div><div class=modules>${[['认清单牌','50 张','看图辨方向，对照顺逆位'],['选择牌阵','14 种','看摆法，学会按牌位提问'],['看牌间关系','31 组','辨别同向的合、冲与刑'],['卦象与数字','进阶','学取卦、顺逆币与数字读法'],['随堂练习','自测','先想答案，再看依据']].map(([t,n,d],i)=>`<button class="box" onclick="learn(${i+1})"><small>${n}　›</small><h3>${t}</h3>${d}</button>`).join('')}<button class=box onclick="exampleLesson()"><small>示范　›</small><h3>三牌连读</h3>用副业问题学会串联牌义</button></div><p class=tip>课程依据资料库手册整理。案例和练习为教学示例，学习进度单独保存在当前浏览器。</p>`
  else if(k<=3){
  let choices=k===1?families:k===3?[...new Set(rels.map((_,i)=>relGroup(i)))]:['1 张','3 张','4 张','5 张','6 张','7 张']
  area.innerHTML=`<p>${['','先看牌名和编号，再对照两个方向的含义。','选一个问题，看看每张牌应该放在哪里。','只用天干、地支单牌配对。所有成员必须同为顺位或同为逆位。'][k]}</p><input type=search aria-label="搜索课程" placeholder="${['','找牌号、牌名或关键词','找牌阵名称或问题','找关系或组成牌，例如甲木'][k]}" value="${esc(term)}" oninput="term=this.value;catalog()"><div class="tabs choices">${['',...choices].map(t=>`<button class="${facet===t?'on':''}" onclick="facet='${t}';learn()">${t||'全部'}</button>`).join('')}</div><div id=items></div>`
  catalog()
  }else if(k===4){
- area.innerHTML=`<section class=box><h2>从牌框到卦象</h2><p>基础解读只看牌面。要做进阶参断，先用三张牌的牌框取卦，再在线抛两枚顺逆币或录入实体币。三牌问题分析的第三张建议要结合卦象和币面。</p><p>${esc(info[0].split('### 高阶玩法：')[1].split('### 提问')[0].replace('卦象参断法（牌框）','').replace('','').trim())}</p></section>${guaAtlas()}<section class=box><h2>数字读法</h2><p>这是资料库中的个人约定，手册没有收录数字专章。先确定方法，再抽牌。</p><p>例题　18 未土逆、37 帝旺顺、16 巳火顺</p><p>牌号相加为 18 + 37 + 16 = 71。若预先约定只取一位数，7 + 1 = 8。中间牌的核心数为 37。顺逆不改变牌号。</p><details><summary>展开约定与校验方法</summary><p>${esc(info[3].split('\n').slice(1).join('\n'))}</p></details></section>`
+ area.innerHTML=`<section class="box" id="lineLesson"></section><section class=box><h2>从牌框到卦象</h2><p>基础解读只看牌面。要做进阶参断，先用三张牌的牌框取卦，再在线抛两枚顺逆币或录入实体币。三牌问题分析的第三张建议要结合卦象和币面。</p><p>${esc(info[0].split('### 高阶玩法：')[1].split('### 提问')[0].replace('卦象参断法（牌框）','').replace('','').trim())}</p></section>${guaAtlas()}<section class=box><h2>数字读法</h2><p>这是资料库中的个人约定，手册没有收录数字专章。先确定方法，再抽牌。</p><p>例题　18 未土逆、37 帝旺顺、16 巳火顺</p><p>牌号相加为 18 + 37 + 16 = 71。若预先约定只取一位数，7 + 1 = 8。中间牌的核心数为 37。顺逆不改变牌号。</p><details><summary>展开约定与校验方法</summary><p>${esc(info[3].split('\n').slice(1).join('\n'))}</p></details></section>`
+ paintLesson()
  }else quiz()
 }
 function catalog(){
@@ -514,7 +537,7 @@ const problems=[
 ['申和子都是顺位，可以直接按申子辰合读吗？',['还缺辰土顺位','可以'],0,'三合需要三张成员都出现，且方向一致。',3,16]]
 function quiz(){
  let [t,opts,right,why,k,i]=problems[quizIndex]
- $('#course').innerHTML=`<section class=box><small>随堂练习　${quizIndex+1} / ${problems.length}</small><h2>${t}</h2>${opts.map((o,j)=>`<button class=list onclick="answer(${j})">${o}</button>`).join('')}<div aria-live=polite id=feedback></div></section>`
+ $('#course').innerHTML=`<button class="outline" onclick="beginLineTest()">取卦测试 · 随机 5 题 →</button><section class=box><small>随堂练习　${quizIndex+1} / ${problems.length}</small><h2>${t}</h2>${opts.map((o,j)=>`<button class=list onclick="answer(${j})">${o}</button>`).join('')}<div aria-live=polite id=feedback></div></section>`
 }
 function answer(j){
  let [t,opts,right,why,k,i]=problems[quizIndex]
@@ -758,6 +781,11 @@ function storeFrame(n,form){
  try{localStorage.setItem('cs-yao-v1-'+n,bits)}catch{form.querySelector('[role=alert]').textContent='未能保存，请检查浏览器存储。';return}
  document.querySelectorAll('.framed[data-card="'+n+'"] svg').forEach(el=>el.outerHTML=frameSvg(n))
  dlg.close()
+ if(document.querySelector('#coinBody')&&draw.some(d=>d.n===n)){
+  if(gua!=='中宫')gua=''
+  refreshPair()
+  document.querySelectorAll('.peek').forEach(btn=>{if(btn.querySelector('.framed')?.dataset.card===String(n))btn.querySelector('small').textContent='放大看爻线'})
+ }
 }
 
 // 顺序与手册第126至145页一致。爻线由上到下绘制。
@@ -847,12 +875,12 @@ function coinHint(i){
 }
 const faces=['顺风','逆水']
 function coinPanel(){
- return '<section id="coinStep" class="box"><details '+(s===2||gua||coins.some(Boolean)?'open':'')+'><summary>'+(s===2?'第 3 张建议 · 取卦与抛币':'可选 · 取卦与抛两枚顺逆币')+'</summary><div id="coinBody">'+coinBody()+'</div></details></section>'
+ return '<section id="coinStep" class="box"><details open><summary>'+(s===2?'第 3 张建议 · 取卦与抛币':'三牌取卦 · 顺逆币可选')+'</summary><div id="coinBody">'+coinBody()+'</div></details></section>'
 }
 function coinBody(){
  const settled=coins.every(Boolean), center=gua==='中宫'
- return '<p>'+(s===2?'把「'+cards[draw[2].n].t+'」的建议与卦象一起看。':'三张牌合成一卦。')+'币面只决定卦象的方向，不改变牌的正逆位。</p>'+
- '<div class="coinTools"><button class="outline" onclick="frameGuide()">看牌框取卦</button><select aria-label="已知卦象" onchange="setPalace(this.value)"><option value="">已知卦象，直接选</option>'+palaces.map(p=>'<option '+(p.name===gua?'selected':'')+'>'+p.name+'</option>').join('')+'</select></div>'+
+ return autoFrames()+'<p>'+(s===2?'把「'+cards[draw[2].n].t+'」的建议与卦象一起看。':'三张牌合成一卦。')+'币面只决定卦象的方向，不改变牌的正逆位。</p>'+
+ '<div class="coinTools"><button class="outline" onclick="frameGuide()">核对牌框</button><select aria-label="已知卦象" onchange="setPalace(this.value)"><option value="">已知卦象，直接选</option>'+palaces.map(p=>'<option '+(p.name===gua?'selected':'')+'>'+p.name+'</option>').join('')+'</select></div>'+
  '<div class="castPair">'+coins.map((c,i)=>'<span class="medal '+(c==='逆水'?'water':'')+'" aria-label="第'+(i+1)+'枚 '+(c||'未抛')+'">'+(c||'顺逆')+'</span>').join('')+'</div>'+
  (!castOnline?'<div class="coinTools">'+(!coins.some(Boolean)&&!center?'<button class="primary" onclick="tossPair()">抛两枚顺逆币</button>':'')+'<button class="outline" onclick="realCoins()">'+(coins.some(Boolean)||center?'修改实体币':'录入实体币')+'</button></div>':'<small>已在线抛币 · 本次保留第一次落面</small>')+
  '<div id="coinout" aria-live="polite">'+coinText()+'</div>'+
@@ -891,7 +919,7 @@ function coinText(){
  const p=palaces.find(x=>x.name===gua),center=gua==='中宫'
  const side=coins.every(Boolean)&&coins[0]===coins[1]?Number(coins[0]==='逆水'):-1
  const head=center?'中宫 · 游魂':p?p.name:''
- if(!coins.every(Boolean))return center?'<p>中宫 · 游魂。币面未明，暂不判方向。</p><p>'+p.core+'</p>':'<p class=tip>'+(p?head+' · 请抛币或录入两枚落面。':'先看牌框选卦，再抛币。也可以先抛币，之后补选卦象。')+'</p>'
+ if(!coins.every(Boolean))return center?'<p>中宫 · 游魂。币面未明，暂不判方向。</p><p>'+p.core+'</p>':'<p class=tip>'+(p?head+' · 请抛币或录入两枚落面。':'可先选用上方卦象，也可以先抛币。')+'</p>'
  if(side<0)return '<h3>'+esc(head?head+' · ':'')+'一顺一逆，局势未明</h3><p>暂不套用顺面或逆面。先看眼前有哪些条件还没确定，等有新信息再判断。</p>'
  const direction=side?'逆面':'顺面'
  if(!p)return '<h3>双'+coins[0]+' · 读'+direction+'</h3><p>落面已保留。请在上方取卦或选卦，查看对应建议。</p>'
@@ -903,15 +931,14 @@ function readingStem(date){
  const days=(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-Date.UTC(2026,11,29))/86400000
  return ((days+3)%10+10)%10
 }
-function frameGuide(){
- const day=new Date(id||Date.now()),stem=readingStem(day)
+function frameGuide(column=-1){
+ const day=new Date(id||Date.now()),stem=currentStem()
  modal('按三张牌的边框取卦','<div id="frameHelp"><label>提问日 · '+(day.getMonth()+1)+'月'+day.getDate()+'日　<select aria-label="日天干" onchange="showEdges(+this.value)">'+[...stems].map((t,i)=>'<option value="'+i+'" '+(stem===i?'selected':'')+'>'+t+'日</option>').join('')+'</select></label><small>按本地日期推算，可按万年历调整。</small><div id="edges"></div></div>')
  showEdges(stem)
+ if(column>=0)fillColumn(dlg.querySelectorAll('.frameColumns button')[column])
 }
 function showEdges(stem){
- const edge=[3,3,2,2,2,0,1,1,0,0][stem]
- const pairs=draw.map(({n,r})=>linePair(n,r,edge))
- const columns=[0,1].map(i=>pairs.map(x=>x[i]).reverse().join(''))
+ const {edge,columns}=stackFrames(draw,stem)
  $('#edges').innerHTML='<p>取每张牌的<b>'+['下','右','上','左'][edge]+'边</b>。下图已把这条边转到底部。按手册，男性读左列，女性读右列，三张保持同一列。</p><small>从第 1 张开始，连线选阳，断线选阴。问号需核对实体牌。</small><div class="coinTools frameColumns">'+columns.map((bits,j)=>{
  const match=palaces.find(p=>p.lines===bits)
  return '<button class="outline" onclick="fillColumn(this)" data-bits="'+bits+'">'+(match?yaoIcon(bits):'')+(j?'右卦':'左卦')+' · '+(match?match.name:'待补线')+'</button>'
@@ -934,7 +961,94 @@ function pickLine(btn){
 function updateLines(){
  const bits=[...dlg.querySelectorAll('.edgeRow [aria-pressed=true]')].reverse().map(x=>x.value).join('')
  const p=palaces.find(x=>x.lines===bits)
- $('#frameResult').innerHTML=bits.length<3?'还需选 '+(3-bits.length)+' 条线':'<button class=primary onclick="dlg.close();setPalace(\''+p.name+'\')">确认取卦 · '+p.name+'</button>'
+ $('#frameResult').innerHTML=bits.length<3?'还需选 '+(3-bits.length)+' 条线':'<button class=primary onclick="questionStem=Number(document.querySelector(&quot;#frameHelp select&quot;).value);dlg.close();setPalace(\''+p.name+'\')">确认取卦 · '+p.name+'</button>'
+}
+
+// 三牌只计算一次取边规则，教学示例、练习、实体牌与线上牌共用。
+const dayEdges=[3,3,2,2,2,0,1,1,0,0]
+const turnSides=['保持原方向','顺时针转 90°','倒转 180°','逆时针转 90°']
+const levels=['初爻','二爻','上爻']
+let questionStem=null
+function currentStem(){return questionStem??readingStem(new Date(id||Date.now()))}
+function stackFrames(ds,gan){
+ const edge=dayEdges[gan]
+ const pairs=ds.map(({n,r})=>linePair(n,r,edge))
+ const columns=[0,1].map(i=>pairs.map(x=>x[i]).reverse().join(''))
+ const matches=columns.map(bits=>palaces.find(p=>p.lines===bits))
+ return {gan,edge,pairs,columns,matches,same:!!matches[0]&&matches[0]===matches[1]}
+}
+function stemMenu(g,handler){
+ return '<select aria-label="日天干" onchange="'+handler+'">'+[...stems].map((t,i)=>'<option value="'+i+'" '+(g===i?'selected':'')+'>'+t+'日</option>').join('')+'</select>'
+}
+function lineMark(bit){
+ return bit==='?'?'<b class="waitBit">待核</b>':'<span class="strokeBit bit'+bit+'" role="img" aria-label="'+(bit==='1'?'阳爻':'阴爻')+'"></span>'
+}
+function frameDiagram(ds,f,live=false){
+ const {gan,edge,pairs,matches,same}=f
+ const names=matches.map((p,i)=>{
+ const label=p?p.name:'缺爻 · 补录'
+ if(!live)return '<strong>'+(p?label:'待补线')+'</strong>'
+ if(same)return '<strong>'+label+'</strong>'
+ return '<button class="outline" '+(p?'aria-pressed="'+(gua===p.name)+'"':'')+' onclick="'+(p?'setPalace(palaces['+(p.num-1)+'].name)':'frameGuide('+i+')')+'">'+(p&&gua===p.name?'✓ ':'')+label+'</button>'
+ })
+ return '<div class="linesBoard"><small>牌序 · 从下往上</small><small>左卦</small><small>右卦</small>'+
+ [2,1,0].map(i=>'<div class="yaoLabel"><small>'+levels[i]+'</small> '+cards[ds[i].n].t+'<em>'+(ds[i].r?'逆':'正')+'</em></div>'+[0,1].map(j=>lineMark(pairs[i][j])).join('')).join('')+
+ '<b>'+stems[gan]+'日 · '+edgeNames[edge]+'边</b>'+names.join('')+'</div>'
+}
+function autoFrames(){
+ const f=stackFrames(draw,currentStem())
+ const missing=draw.filter((d,i)=>f.pairs[i].includes('?')).map(d=>cards[d.n].t)
+ if(f.same&&!gua)gua=f.matches[0].name
+ const tip=gua==='中宫'?'币未落稳，按中宫解读。':missing.length?(missing.join('、')+'的爻线待核。可按实体牌补线或直接选卦。'):f.same?'两卦相同，已自动取'+f.matches[0].name+'。':'按手册，男性取左卦，女性取右卦。点卦名即可选用。'
+ return '<small class=autoTip>按提问日取'+edgeNames[f.edge]+'边，'+turnSides[f.edge]+'。第 1 张在最下方。</small>'+frameDiagram(draw,f,true)+'<small class="autoTip">'+(gua&&gua!=='中宫'&&!f.matches.some(p=>p?.name===gua)?'已手动选用'+gua+'。':tip)+'</small>'
+}
+let demoDay=readingStem(new Date()),lessonDraw=[{n:1,r:0},{n:12,r:1},{n:23,r:0}],demoFace=0
+function lessonDeck(ds,editable){
+ return '<div class="lessonDeck">'+ds.map(({n,r},i)=>'<div><small>第 '+(i+1)+' 张'+(editable?' · '+levels[i]:'')+'</small>'+art(n,r)+(editable?'<select aria-label="第'+(i+1)+'张牌" onchange="lessonDraw['+i+'].n=+this.value;paintLesson()">'+cards.map((c,j)=>readFrame(j).includes('?')?'':'<option value="'+j+'" '+(j===n?'selected':ds.some(d=>d.n===j)?'disabled':'')+'>'+c.n+' '+c.t+'</option>').join('')+'</select><button class="outline" onclick="lessonDraw['+i+'].r^=1;paintLesson()">'+directionText(r)+' ↻</button>':'<b>'+cards[n].t+' · '+directionText(r)+'</b>')+'</div>').join('')+'</div>'
+}
+const coinCases=['双顺风','双逆水','一顺一逆','堆叠或卡住']
+const coinRules=['按顺面解读','按逆面解读','局势未明，暂不定方向','转为中宫']
+function paintLesson(){
+ const root=$('#lineLesson')
+ if(!root)return
+ const f=stackFrames(lessonDraw,demoDay)
+ root.innerHTML='<small>手册 · 卦象参断法</small><h2>三张牌怎样组成一卦？</h2><p>先看提问当天的日天干。甲乙取左，丙丁戊取上，庚辛取右，己壬癸取下。</p><label>日天干　'+stemMenu(demoDay,'demoDay=+this.value;paintLesson()')+'</label><p>取每张牌的<b>'+edgeNames[f.edge]+'边</b>，'+turnSides[f.edge]+'。牌按抽到的正逆位摆，逆位不扶正。</p>'+
+ lessonDeck(lessonDraw,true)+'<p>每张牌贡献左右各一条线。连线为阳，断线为阴。第 1 张在最下方，第 3 张在最上方。</p>'+frameDiagram(lessonDraw,f)+
+ '<p>'+(f.same?'左右相同，都读'+f.matches[0].name+'。':'左列为'+f.matches[0].name+'，右列为'+f.matches[1].name+'。按书中规则，男性读左卦，女性读右卦。')+'</p><h3>两枚顺逆币怎么读？</h3><div class="tabs">'+coinCases.map((t,i)=>'<button class="'+(demoFace===i?'on':'')+'" onclick="demoFace='+i+';paintLesson()">'+t+'</button>').join('')+'</div><p class="insight">'+coinRules[demoFace]+'。'+(demoFace<2?[...new Set(f.matches)].map(p=>p.name+' · '+palaceBook[p.num-1][2][demoFace][0]+'。').join('<br>'):demoFace===3?'两币落面可辨时按原规则判断，无法辨认时不强定方向。':'先等条件明确，保留第一次的落面。')+'</p><button class="primary" onclick="beginLineTest()">试试自己排卦 →</button>'
+}
+let frameExam
+function beginLineTest(){
+ if(chapter!==5)learn(5)
+ const pool=cards.map((_,i)=>i).filter(i=>!readFrame(i).includes('?'))
+ const random=n=>Math.floor(Math.random()*n)
+ const ds=levels.map(()=>({n:pool.splice(random(pool.length),1)[0],r:random(2)}))
+ const gan=random(10),side=random(2),face=random(4),f=stackFrames(ds,gan)
+ const sideName=side?'右':'左'
+ const qs=[
+ [stems[gan]+'日，取牌框的哪一边？',edgeNames.map(t=>t+'边'),f.edge,'甲乙左，丙丁戊上，庚辛右，己壬癸下。'],
+ ['哪一张牌的爻线排在最下面？',['第一张','第二张','第三张'],0,'从下向上依次是初爻、二爻、上爻。'],
+ ['取'+edgeNames[f.edge]+'边，'+turnSides[f.edge]+'。第一张牌贡献的'+sideName+'爻是什么？',['阴爻 · 断线','阳爻 · 连线'],Number(f.pairs[0][side]),'按牌面实际方向读，逆位时边框也跟着旋转。'],
+ ['把三张牌的'+sideName+'列从下往上叠，会得到哪一卦？',palaces.filter(p=>p.lines).map(p=>yaoIcon(p.lines)+p.name),palaces.filter(p=>p.lines).indexOf(f.matches[side]),'从初爻到上爻依次为'+f.pairs.map(x=>x[side]==='1'?'阳':'阴').join('、')+'。'],
+ ['两枚币出现「'+coinCases[face]+'」，该怎么读？',coinRules,face,'双顺风读顺面，双逆水读逆面。一顺一逆先等，堆叠或卡住转中宫。']
+ ]
+ frameExam={ds,qs,f,index:0,score:0}
+ lineQuestion()
+}
+function lineQuestion(){
+ const {ds,qs,index,f,score}=frameExam
+ const [title,opts]=qs[index]
+ $('#course').innerHTML='<section class="box" id="lineExam"><small>取卦测试 · '+(index+1)+' / 5　已答对 '+score+' 题</small><h2>'+title+'</h2>'+lessonDeck(ds,false)+(index===3?'<p>'+stems[f.gan]+'日，取'+edgeNames[f.edge]+'边，'+turnSides[f.edge]+'。</p>':'')+'<div class="lineChoices">'+opts.map((t,i)=>'<button class="outline" onclick="gradeLine('+i+')">'+t+'</button>').join('')+'</div><div role="status"></div></section>'
+ $('#lineExam').scrollIntoView({block:'start'})
+}
+function gradeLine(pick){
+ const e=frameExam,[title,opts,answer,why]=e.qs[e.index]
+ const buttons=document.querySelectorAll('.lineChoices button')
+ if(buttons[pick].disabled)return
+ if(pick===answer)e.score++
+ buttons.forEach((b,i)=>{b.disabled=true;b.classList.toggle('correct',i===answer)})
+ const end=e.index===4,out=$('#lineExam [role=status]')
+ out.innerHTML='<h3>'+(pick===answer?'答对了':'正确答案为 '+opts[answer].replace(/<[^>]*>/g,''))+'</h3><p>'+why+'</p>'+(e.index===3?frameDiagram(e.ds,e.f):e.index===2?'<p>第一张的左、右爻</p><div class="testPair">'+[...e.f.pairs[0]].map(lineMark).join('')+'</div>':'')+(end?'<h3>本轮答对 '+e.score+' / 5</h3><button class="primary" onclick="beginLineTest()">换一组牌再测</button> <button class="outline" onclick="learn(4)">复习取卦</button>':'<button class="primary" onclick="frameExam.index++;lineQuestion()">下一题 →</button>')
+ out.scrollIntoView({block:'nearest'})
 }
 
 let round=null
@@ -3280,10 +3394,10 @@ let j=[0,0,2,2,0,4,4,3,4,2,3,0,3,4][s]
 return `<div class=result>${actualDraw(v)}${draw.length===3?coinPanel():""}${bookPanel(v)}${comboPanel(v)}<div id="analysis">${expandedReading(v,brief,j)}${comboAnalysis(v)}</div><button class="askAgain" onclick="askAgain()">再问一问　→</button><div class="studyCompare"><h2>学习对照 · 正位与逆位</h2><p>每张牌只抽到一个方向。红框是本次结果，另一侧仅供学习。</p>${spreadPairs(v)}${compareSpread(v)}</div><div class="tabs"><button onclick="lesson(2,s)">学习这个牌阵</button><button onclick="practice()">组合练习</button></div><section class=box><h2>我的感悟</h2><textarea rows=3 placeholder="想记住什么？下一步打算怎么做？" oninput="note=this.value">${esc(note)}</textarea><div class=row><button class=primary onclick="save()">保存记录</button><button class=outline onclick="askAgain()">再问一问</button></div><p id=status class=tip></p></section></div>`
 }
 function persist(list){try{localStorage.setItem('cs-trial-records',JSON.stringify(list));historyList=list;return true}catch{return false}}
-function save(){let ok=persist([{id,s,q,intent,draw,note,gua,castOnline,coins:[...coins]},...historyList.filter(x=>x.id!==id)]);$('#status').textContent=ok?'已保存在本机浏览器，可在「记录」中查看。':'保存失败，请检查浏览器本地存储设置。';return ok}
+function save(){let ok=persist([{id,s,q,intent,draw,note,gua,questionStem,castOnline,coins:[...coins]},...historyList.filter(x=>x.id!==id)]);$('#status').textContent=ok?'已保存在本机浏览器，可在「记录」中查看。':'保存失败，请检查浏览器本地存储设置。';return ok}
 function records(){
 main.innerHTML=`<div class=row><h1>解牌记录</h1><button class=outline onclick="download()" ${historyList.length?'':'disabled'}>导出记录</button></div><p class=muted>${storageOK?'仅存于当前浏览器，清理浏览数据前请导出。':'浏览器存储不可用。'}</p>`+(historyList.map(({id,s,q,draw,note},i)=>`<div class=box><small>${new Date(id).toLocaleString()} · ${spreads[s][0]}</small><h3 style="overflow-wrap:anywhere">${esc(q)||'未填写问题'}</h3><p>${draw.map(d=>cards[d.n].t+(d.r?'逆':'顺')).join(' → ')}</p><p>${esc(note)}</p><div class=row><button class=outline onclick="reopen(${i})">查看解读</button><button class=red onclick="removeItem(${i})">删除</button></div></div>`).join('')||'<section class=box>还没有记录。解读后点击「保存记录」，就可以在这里回看。<p><button class=outline onclick="go(0)">去起牌</button></p></section>')}
-function reopen(i){round=null;({s,q,draw,note,id,intent=-1,gua="",castOnline=false,coins=["",""]}=historyList[i]);coins=[...coins];stage=3;guided=false;quiet=false;done=true;go(0)}
+function reopen(i){round=null;({s,q,draw,note,id,intent=-1,gua="",questionStem=null,castOnline=false,coins=["",""]}=historyList[i]);coins=[...coins];stage=3;guided=false;quiet=false;done=true;go(0)}
 function removeItem(i){modal('删除这条记录？',`<p>删除后无法恢复。</p><button class=outline onclick="if(persist(historyList.filter((_,j)=>j!==${i}))){dlg.close();records()}else this.textContent='删除失败'">确认删除</button>`)}
 function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([historyList.map(x=>[new Date(x.id).toLocaleString(),spreads[x.s][0],x.q,...x.draw.map((d,i)=>spreads[x.s][i+1]+' '+cards[d.n].t+(d.r?'逆':'顺')+'位'),x.gua||'',...(x.coins||[]),x.note].filter(Boolean).join('\n')).join('\n\n')],{type:'text/plain'}));a.download='参述牌记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function findIndexCard(t){document.querySelectorAll('.indexCard').forEach(x=>x.hidden=!(x.dataset.key+bookKeywords(lib,Number(x.dataset.index))).includes(t.trim()))}
