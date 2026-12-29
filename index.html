@@ -226,6 +226,24 @@
 .node{border:1px solid currentColor;border-radius:10px;padding:8px 3px;background:#fffaf1}
 .node small{display:block;font-weight:400;color:#485047}
 .phase0{color:#246049}.phase1{color:#a23d29}.phase2{color:#795034}.phase3{color:#84631b}.phase4{color:#275878}
+#followForm{display:flex;align-items:end;gap:8px;margin:16px 0 6px}
+#followForm label{flex:1;min-width:0}
+#followForm input,.reviewTools input{width:100%;font-size:16px;min-width:0;padding:12px 8px;margin:6px 0 0}
+#followForm button{flex:none;width:auto;margin:0;padding:12px 16px}
+#responses p,.reviewEdit,.workshop,[data-record]{overflow-wrap:anywhere;white-space:pre-line}
+.reviewTools button[aria-pressed=true],.caseChoice.correct{background:#204c41;color:white;opacity:1}
+[data-record][hidden]{display:none!important}
+[data-record] .row{flex-wrap:wrap}
+.reviewEdit textarea{display:block;width:100%;margin:12px 0}
+.caseCards{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.caseCards>div{width:29%;max-width:104px;text-align:center;font-size:13px}
+.caseCards img{display:block;width:100%;margin:6px auto}
+.caseChoice{display:block;width:100%;text-align:left;margin-bottom:8px;white-space:normal}
+.workshop .tabs,.reviewTools .tabs,.verdict .tabs{display:flex;flex-wrap:wrap;gap:5px}
+.workshop .tabs button,.reviewTools .tabs button{font-size:14px;padding:7px 10px}
+.workshop summary{padding:12px 0}
+.caseCards .framed{display:block;width:100%;height:auto;margin:5px auto}
+.caseCards .framed img{margin:0}
 </style>
 <canvas></canvas><svg id="paper"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header><button class="brand" onclick="go(0)"><img class="brandMark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgODgiIGZpbGw9Im5vbmUiPgogPGcgc3Ryb2tlPSIjZmFmN2VlIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHJlY3QgeD0iMTAiIHk9IjE0IiB3aWR0aD0iNDMiIGhlaWdodD0iNjMiIHJ4PSI3IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjIgMzEuNSA0NS41KSIgZmlsbD0iI2I0OGI1MCIvPgogIDxyZWN0IHg9IjQ3IiB5PSIxNCIgd2lkdGg9IjQzIiBoZWlnaHQ9IjYzIiByeD0iNyIgdHJhbnNmb3JtPSJyb3RhdGUoMjIgNjguNSA0NS41KSIgZmlsbD0iIzM0Njc1YyIvPgogPC9nPgogPHBhdGggZD0ibTEwIDI5IDkgMjJtNzEtMjItOSAyMiIgc3Ryb2tlPSIjZmZmMWNlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogPHJlY3QgeD0iMjIiIHk9IjIiIHdpZHRoPSI1NiIgaGVpZ2h0PSI4NCIgcng9IjkiIGZpbGw9IiNmYWY3ZWUiLz4KIDxyZWN0IHg9IjI2IiB5PSI2IiB3aWR0aD0iNDgiIGhlaWdodD0iNzYiIHJ4PSI2IiBmaWxsPSIjZmZmOGU5IiBzdHJva2U9IiMxOTNmMzciIHN0cm9rZS13aWR0aD0iNCIvPgogPGNpcmNsZSBjeD0iNTIiIGN5PSIzMCIgcj0iMTEiIGZpbGw9IiNiZDQ4MmUiLz4KIDxwYXRoIGZpbGw9IiM3NDk1ODkiIGQ9Ik0yOCA1MiAzNiA0MFEzOCAzNyA0MCA0MEw0OSA1MSA2MSAzNlE2MyAzMyA2NSAzNkw3MiA0NlY2OEgyOFoiLz4KIDxwYXRoIGZpbGw9IiMxOTNmMzciIGQ9Ik0yNyA2MVEzMiA1NyA0MyA0M1E0NSA0MCA0NyA0M1E1NiA1NiA2NSA1OUw3MyA1NVY3NlE3MyA4MSA2NyA4MUgzM1EyNyA4MSAyNyA3NloiLz4KIDxwYXRoIGQ9Ik03MiA1M1E0MiA2MCA1MSA2NVE2MiA3MSAzOCA4MEg0OVE2OCA3MCA1NiA2NVE0OCA2MiA3MiA1M1oiIGZpbGw9IiNmZmYzZDUiLz4KPC9zdmc+Cg==" alt=""><span>参述牌</span></button><nav></nav><button id="help" onclick="guide()">使用指南</button></header><main></main><dialog></dialog>
@@ -490,7 +508,7 @@ function learn(k=chapter){
  const area=$('#course')
  if(k===6)return basics()
  if(!k)area.innerHTML=`<section class="tutorial"><div><span>零基础　·　已完成 ${completed.length} / 7 课</span><h2>从甲乙、子丑开始</h2><p>从生肖认地支，再看懂牌名里的五行。</p><button onclick="unitGo(unit)">${unit||completed.length?"继续学习":"开始第一课"}　→</button></div><div class=fan>${[11,1,2].map(n=>art(n)).join('')}</div></section>
- <div class="lineEntry"><button class="box" onclick="learn(4)"><small>看演示　›</small><h3>学取卦</h3>换牌看左右卦怎么变</button><button class="box" onclick="beginLineTest()"><small>随机 5 题　›</small><h3>取卦测试</h3>从认爻到读顺逆币</button></div><button class="outline" onclick="trialLesson()">模拟解牌 · 先自己解，再看参考</button><div class=modules>${[['认清单牌','50 张','看图辨方向，对照顺逆位'],['选择牌阵','14 种','看摆法，学会按牌位提问'],['看牌间关系','31 组','辨别同向的合、冲与刑'],['卦象与数字','进阶','学取卦、顺逆币与数字读法'],['随堂练习','自测','先想答案，再看依据']].map(([t,n,d],i)=>`<button class="box" onclick="learn(${i+1})"><small>${n}　›</small><h3>${t}</h3>${d}</button>`).join('')}<button class=box onclick="exampleLesson()"><small>示范　›</small><h3>三牌连读</h3>用副业问题学会串联牌义</button></div><p class=tip>课程依据资料库手册整理。案例和练习为教学示例，学习进度单独保存在当前浏览器。</p>`
+ <div class="lineEntry"><button class="box" onclick="learn(4)"><small>看演示　›</small><h3>学取卦</h3>换牌看左右卦怎么变</button><button class="box" onclick="beginLineTest()"><small>随机 5 题　›</small><h3>取卦测试</h3>从认爻到读顺逆币</button></div><button class="outline" onclick="trialLesson()">模拟解牌 · 5 个案例，先解再对照</button><div class=modules>${[['认清单牌','50 张','看图辨方向，对照顺逆位'],['选择牌阵','14 种','看摆法，学会按牌位提问'],['看牌间关系','31 组','辨别同向的合、冲与刑'],['卦象与数字','进阶','学取卦、顺逆币与数字读法'],['随堂练习','自测','先想答案，再看依据']].map(([t,n,d],i)=>`<button class="box" onclick="learn(${i+1})"><small>${n}　›</small><h3>${t}</h3>${d}</button>`).join('')}<button class=box onclick="exampleLesson()"><small>示范　›</small><h3>三牌连读</h3>用副业问题学会串联牌义</button></div><p class=tip>课程依据资料库手册整理。案例和练习为教学示例，学习进度单独保存在当前浏览器。</p>`
  else if(k<=3){
  let choices=k===1?families:k===3?[...new Set(rels.map((_,i)=>relGroup(i)))]:['1 张','3 张','4 张','5 张','6 张','7 张']
  area.innerHTML=`<p>${['','先看牌名和编号，再对照两个方向的含义。','选一个问题，看看每张牌应该放在哪里。','只用天干、地支单牌配对。所有成员必须同为顺位或同为逆位。'][k]}</p><input type=search aria-label="搜索课程" placeholder="${['','找牌号、牌名或关键词','找牌阵名称或问题','找关系或组成牌，例如甲木'][k]}" value="${esc(term)}" oninput="term=this.value;catalog()"><div class="tabs choices">${['',...choices].map(t=>`<button class="${facet===t?'on':''}" onclick="facet='${t}';learn()">${t||'全部'}</button>`).join('')}</div><div id=items></div>`
@@ -3553,7 +3571,7 @@ function further(){
  topics.push('A 和 B 应该怎么试？')
  answers.push((contextData.a||'方案 A')+'先试着'+actAt(1)+'；'+(contextData.b||'方案 B')+'先试着'+actAt(2)+'。给两边相同的试行时间，再比较「'+keyAt(3)+'」和「'+keyAt(4)+'」哪项有了现实依据。')
  }
- return '<section id="further" class="box"><small>沿用这一组牌 · 不重新抽牌</small><h2>继续追问</h2>'+topics.map((x,i)=>'<details><summary>'+x+'</summary><p>'+esc(answers[i])+'</p></details>').join('')+'</section>'
+ return '<section id="further" class="box"><small>沿用这一组牌 · 不重新抽牌</small><h2>继续追问</h2>'+askPanel()+topics.map((x,i)=>'<details><summary>'+x+'</summary><p>'+esc(answers[i])+'</p></details>').join('')+'</section>'
 }
 function reviewFields(){
  return '<h3>回看这次解读</h3><label>复盘时间　<select onchange="contextData.days=Number(this.value)">'+[0,7,30,90,180].map(d=>'<option value="'+d+'" '+(contextData.days===d?'selected':'')+'>'+(d?d+' 天后':'暂不安排')+'</option>').join('')+'</select></label><small>保存后在「记录」中标出到期日，仅在本机显示。</small><textarea rows=3 placeholder="后来发生了什么？哪条判断需要修正？" oninput="contextData.outcome=this.value">'+esc(contextData.outcome||'')+'</textarea>'
@@ -3561,10 +3579,120 @@ function reviewFields(){
 function reviewInfo(x){
  const c=x.contextData||{},date=new Date(x.id)
  date.setDate(date.getDate()+(Number(c.days)||0))
- return (contextLines(c,x.s)?'<p class="caseNote">'+esc(contextLines(c,x.s))+'</p>':'')+(c.days?'<b class="red">'+(c.outcome?'已填写复盘':date<=new Date()?'待复盘':'计划复盘')+' · '+date.toLocaleDateString()+'</b>':'')+(c.outcome?'<p>'+esc(c.outcome)+'</p>':'')
+ return (contextLines(c,x.s)?'<p class="caseNote">'+esc(contextLines(c,x.s))+'</p>':'')+(c.days?'<b class="red">'+(reviewState(x))+' · '+date.toLocaleDateString()+'</b>':'')+(c.outcome?'<p>'+esc(c.outcome)+'</p>':'')
 }
-function trialLesson(){
- modal('模拟解牌 · 副业要不要接','<p>周末只有一天空闲，客户想长期约稿，但没有约定改稿次数。要不要接第一单？</p>'+lessonDeck([0,7,1].map(n=>({n,r:0})),false)+'<p>从左到右分别是做的好处、做的风险和最终趋势。为什么庚金正位也值得小心？</p><textarea rows=4 placeholder="写下你的判断和理由，仅作本次练习"></textarea><details><summary>对照参考解读</summary><p>太极给了重新定规则的空间。庚金落在风险位，答应得太快可能把时间全部交给客户。甲木希望自己能决定方向，因此试接一单前，可以先写明修改次数和交稿日期。</p><p>甲庚同为正位，符合手册的甲庚相冲。金克木则是扩展的五行视角，提醒你留意取舍会如何限制自主权。</p><button class=outline onclick="lesson(3,5)">查组合原文</button></details>')
+
+function askPanel(){
+ return '<form id="followForm" onsubmit="return followAsk(this)"><label>围绕这组牌继续问<input name="query" maxlength="120" required placeholder="例如，'+(s===4?'方案 B 有什么风险？':draw.length===1?'这张牌为什么这样解？':'第二张牌在提醒什么？')+'"></label><button class="primary">解答</button></form><small>本机按牌名、牌位、风险、行动或时间匹配。保存记录时保留最近 10 次追问。</small><div id="responses" aria-live="polite">'+followLog()+'</div>'
+}
+function followLog(){
+ return (contextData.follow||[]).map(([question,reply])=>'<div class="insight"><strong>'+esc(question)+'</strong><p>'+esc(reply)+'</p></div>').join('')
+}
+function followAnswer(t){
+ const risk=/风险|注意|小心|阻碍|困难|代价|卡在|隐患/.test(t)
+ const time=/何时|什么时候|多久|几月|哪天|时间|婚期|哪年/.test(t)
+ const action=/下一步|怎么做|怎么办|行动|建议|先做|开始/.test(t)
+ const see=/判断|进展|信号|观察|验证/.test(t)
+ const why=/为什么|怎么解|含义|意思|这张牌|正位|逆位|解读/.test(t)
+ const focus=draw.flatMap(({n},i)=>t.includes(cards[n].t)||(spreads[s][i+1].length>1&&t.includes(spreads[s][i+1]))||new RegExp('第['+(i+1)+'一二三四五六七'[i]+'](张|个|位)').test(t)?[i]:[])
+ const desc=i=>roleName(i)+'（'+cards[draw[i].n].t+' · '+directionText(draw[i].r)+'）'
+ const ab=s===4?[1,2].filter(i=>t.toUpperCase().includes(i===1?'A':'B')||(contextData[i===1?'a':'b']&&t.includes(contextData[i===1?'a':'b']))):[]
+ if(/他想|她想|他爱|她爱|在哪儿|在哪里|肯定|保证|一定会/.test(t))return '牌面无法确认他人的想法、位置或保证结果。可以核实的是具体行动。'+themeStep()
+ if(ab.length===2||s===4&&!focus.length&&!ab.length&&/选哪|对比|比较|哪个好|怎么选|风险/.test(t)){
+ return [1,2].map(i=>desc(i)+'提示「'+keyAt(i)+'」，到结果位要看「'+keyAt(i+2)+'」能否落实。'+observations[draw[i+2].n][draw[i+2].r]+'？').join('\n')+'\n'+(priorities[contextData.goal]||'给两个方案留出同样的试行时间，再比较实际代价。')
+ }
+ if(ab.length===1&&(!focus.length||risk)){
+ const i=ab[0]
+ return desc(i)+'提示「'+keyAt(i)+'」。'+actAt(i)+'。\n'+desc(i+2)+'指向「'+keyAt(i+2)+'」。'+(risk?'需要核实的是，过程中的投入能否换来这个结果。':'')+observations[draw[i+2].n][draw[i+2].r]+'？'
+ }
+ if(!focus.length&&/组合|相冲|相合|相刑|五行|相克|相生/.test(t)){
+ const hits=combinations(draw).map(h=>h.c.t+' · '+directionText(h.r)+'。'+pairNotes[h.i][h.r]+'。')
+ return (hits.join('\n')||'这一组牌没有满足手册同向条件的固定组合。')+(elementLinks().length?'\n另从五行看，'+linkStory(elementLinks()[0]):'')
+ }
+ if(!focus.length&&!risk&&!action&&!time&&!see&&!why)return ''
+ const i=focus[0]??(risk?concernIndex():anchorIndex()),d=draw[i]
+ const start=desc(i)+'指向「'+keyAt(i)+'」。'+plain[d.n][d.r]+'。'
+ if(focus.length>1){
+ const j=focus[1],link=linkOf(i,j)
+ return start+'\n'+desc(j)+'提示「'+keyAt(j)+'」。'+(link?linkStory(link):actAt(j)+'。')
+ }
+ if(time)return start+'牌面无法给出具体日期。可以把下一次复盘定在一周后，先核对这一点。'+observations[d.n][d.r]+'？'
+ if(see)return start+'先记录现在的情况，再对照这个问题。'+observations[d.n][d.r]+'？'
+ if(risk){
+ const pair=elementLinks().find(x=>x.includes(i))
+ return start+(pair?linkStory(pair):cardExamples[d.n][d.r])+'\n'+actAt(i)+'。'
+ }
+ return start+(action?actAt(i)+'。'+themeStep():'举个例子，'+cardExamples[d.n][d.r]+'\n放在「'+roleName(i)+'」这个位置，可以这样做。'+actAt(i)+'。')
+}
+function followAsk(form){
+ const t=form.elements.query.value.trim(),reply=t&&followAnswer(t)
+ if(!reply){$('#responses').innerHTML='<p>暂时没识别出你想问哪一点。试试输入「'+cards[draw[0].n].t+'是什么意思」或「下一步怎么做」。</p>'+followLog();return false}
+ contextData.follow=[[t,reply],...(contextData.follow||[])].slice(0,10)
+ $('#responses').innerHTML=followLog()
+ form.reset();form.elements.query.blur()
+ $('#status').textContent='追问已更新，点「保存记录」可保留本次问答。'
+ return false
+}
+function reviewState(x){
+ const c=x.contextData||{}
+ if(c.outcome?.trim())return '已复盘'
+ if(!c.days)return '未安排'
+ const due=new Date(x.id);due.setDate(due.getDate()+c.days);due.setHours(0,0,0,0)
+ return due<=new Date()?'待复盘':'已安排'
+}
+function historyTools(){
+ return '<div class="reviewTools"><input type="search" aria-label="搜索解牌记录" placeholder="搜索问题、牌名、方案或感悟" oninput="filterRecords()"><div class="tabs">'+['全部','待复盘','已安排','已复盘','未安排'].map((k,i)=>'<button aria-pressed="'+(!i)+'" onclick="filterRecords(this)" data-state="'+k+'">'+k+' '+historyList.filter(x=>!i||reviewState(x)===k).length+'</button>').join('')+'</div><p hidden>没有符合条件的记录。</p></div>'
+}
+function filterRecords(btn){
+ const box=$('.reviewTools')
+ if(btn)box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
+ const state=box.querySelector('[aria-pressed=true]').dataset.state,t=box.querySelector('input').value.trim().toLowerCase()
+ let count=0
+ main.querySelectorAll('[data-record]').forEach(el=>{
+ const x=historyList[+el.dataset.record]
+ el.hidden=!(state==='全部'||reviewState(x)===state)||!el.innerText.toLowerCase().includes(t)
+ if(!el.hidden)count++
+ })
+ box.querySelector('p').hidden=!!count
+}
+function editReview(i){
+ const x=historyList[i]
+ modal('回看与复盘','<div class="reviewEdit"><h3>'+esc(x.q||spreads[x.s][0])+'</h3>'+x.draw.map(({n,r},j)=>'<p>'+esc(spreads[x.s][j+1])+' · '+cards[n].t+directionText(r)+'　'+tips[n][r][0]+'</p>').join('')+(x.note?'<p>当时的感悟　'+esc(x.note)+'</p>':'')+'<label>后来发生了什么？<textarea rows="5" placeholder="哪条判断有帮助？有什么超出预期？">'+esc(x.contextData?.outcome||'')+'</textarea></label><button class="primary" onclick="commitReview('+i+')">保存复盘</button><p role="status"></p></div>')
+}
+function commitReview(i){
+ const x=historyList[i],outcome=$('.reviewEdit textarea').value.trim()
+ const revised={...x,contextData:{...x.contextData,outcome}}
+ if(!persist(historyList.map((y,j)=>i===j?revised:y))){$('.reviewEdit [role=status]').textContent='保存失败，请检查浏览器存储。';return}
+ if(id===x.id)contextData.outcome=outcome
+ dlg.close();records()
+ const el=main.querySelector('[data-record="'+i+'"]')
+ el.scrollIntoView({block:'center'});el.querySelector('small').textContent+=' · 复盘已保存 ✓'
+}
+const workshops=[
+ ['副业取舍','周末只有一天空闲，客户想长期约稿，没约定改稿次数。要不要接第一单？',3,[0,7,1],'为什么庚金正位也值得小心？',['正位一定有利，可以全部接下','它在风险位，过快定案可能丢掉主动权','甲木和庚金相冲，所以必须拒绝'],1,'太极给了重新定规则的空间。庚金落在风险位，答应太快可能把时间全部交给客户。甲木落在趋势位，提醒你保留主动权。试接一单前，先写明修改次数和交稿日期。甲庚同为正位，符合手册的甲庚相冲。'],
+ ['婚期判断','我们最近能冷静讨论未来了，明年能结婚吗？',1,[-39],'病逆位的「逐步恢复」能说明什么？',['可以把沟通改善当作信号，再确认双方意愿','逆位就是不能结婚','关系恢复代表婚期已定'],0,'先读这张牌在逆位的含义，再放回可行性这个位置。以前一谈就争执，现在愿意听完，说明阻力可能松动。两人是否都愿意结婚、有没有共同的时间表，仍要单独确认。'],
+ ['同向组合','合作双方对交付标准有分歧，能直接按甲庚相冲解吗？',2,[1,-7,2],'哪一种分析符合本次牌面？',['有甲庚就一定相冲','两张牌方向不同，所以五行也改变了','不成立固定组合，仍可另外观察金克木'],2,'先核对牌和方向。甲木正位、庚金逆位不满足手册的同向条件。五行生克是另一层观察。乙木在建议位，可以试着给对方两个可选交付标准，找出双方都能接受的部分。'],
+ ['两币判向','分析学习卡点时，第三张是建议牌。两枚币分别落在顺风和逆水。',2,[0,1,7],'已经取到卦象，应该读哪一面？',['依第三张牌正位选顺面','暂不定卦的顺逆，保留建议牌的线索','反复抛到两枚相同为止'],1,'牌的正逆和币的落面分开判断。一顺一逆表示局势未明。可以结合庚金的取舍，先停掉一种耗时却很少订正错题的练习，再观察学习效果。'],
+ ['两份工作','A 是留下，B 是转岗。两边都想争取，应该怎样比较？',4,[0,1,2,5,8],'哪两张连起来看转岗这条路？',['第 3 张和第 5 张','第 2 张和第 3 张','第 4 张和第 5 张'],0,'第一张是共同起点。A 看甲木到戊土，留任能否靠主动承担工作积累稳定基础？B 看乙木到辛金，能否借助协作打磨一项专业技能？分别向两个团队问清下一季度能独立负责什么，再比较。']
+]
+let caseMarks={}
+try{caseMarks=JSON.parse(localStorage.getItem('cs-workshops')||'{}')||{}}catch{}
+function trialLesson(i=0){
+ const [name,story,spread,nums,prompt,choices]=workshops[i]
+ const ds=nums.map(n=>({n:Math.abs(n),r:+(n<0)}))
+ modal('模拟解牌 · '+name,'<div class="workshop"><small>教学案例 · 已答对 '+workshops.filter((_,j)=>caseMarks[j]===1).length+' / '+workshops.length+'</small><div class="tabs">'+workshops.map(([n],j)=>'<button class="'+(i===j?'on':'')+'" onclick="trialLesson('+j+')">'+n+(caseMarks[j]===1?' ✓':caseMarks[j]===0?' · 待练':'')+'</button>').join('')+'</div><p>'+story+'</p><div class="caseCards">'+ds.map(({n,r},j)=>'<div><small>'+spreads[spread][j+1]+'</small>'+art(n,r)+'<b>'+cards[n].t+directionText(r)+'</b></div>').join('')+'</div><h3>'+prompt+'</h3>'+choices.map((c,j)=>'<button class="outline caseChoice" onclick="gradeWorkshop('+i+','+j+')">'+c+'</button>').join('')+'<details><summary>写下自己的理由（选填）</summary><textarea rows="3" placeholder="仅作本次练习，换题后清空"></textarea></details><div id="caseFeedback" aria-live="polite"></div></div>')
+}
+function gradeWorkshop(i,j){
+ const [,,,,,choices,key,why]=workshops[i]
+ caseMarks[i]=+(j===key)
+ let saved=true
+ try{localStorage.setItem('cs-workshops',JSON.stringify(caseMarks))}catch{saved=false}
+ const buttons=dlg.querySelectorAll('.caseChoice')
+ buttons.forEach((b,k)=>{b.disabled=true;b.classList.toggle('correct',k===key)})
+ const next=workshops.findIndex((_,n)=>caseMarks[n]!==1&&n!==i)
+ dlg.querySelector('.workshop small').textContent='教学案例 · 已答对 '+workshops.filter((_,n)=>caseMarks[n]===1).length+' / '+workshops.length
+ $('#caseFeedback').innerHTML='<div class="insight"><b>'+(key===j?'答对了':'再看一下牌位与条件')+'</b><p>'+choices[key]+'</p><p>'+why+'</p>'+(saved?'':'<small>进度仅本次有效</small>')+'</div>'+(key!==j?'<button class="outline" onclick="trialLesson('+i+')">再练一次</button>':'')+(next>=0?'<button class="primary" onclick="trialLesson('+next+')">下一题 · '+workshops[next][0]+'</button>':'<button class="primary" onclick="dlg.close()">结束练习</button>')+(i===0?'<button class="outline" onclick="lesson(3,5)">查组合原文</button>':'')
+ $('#caseFeedback').scrollIntoView({block:'nearest'})
 }
 
 function reading(){
@@ -3576,10 +3704,10 @@ return `<div class=result>${actualDraw(v)}${quickRead()}${draw.length===3?coinPa
 function persist(list){try{localStorage.setItem('cs-trial-records',JSON.stringify(list));historyList=list;return true}catch{return false}}
 function save(){let ok=persist([{id,s,q,intent,draw,note,gua,questionStem,contextData:{...contextData},castOnline,coins:[...coins]},...historyList.filter(x=>x.id!==id)]);$('#status').textContent=ok?'已保存在本机浏览器，可在「记录」中查看。':'保存失败，请检查浏览器本地存储设置。';return ok}
 function records(){
-main.innerHTML=`<div class=row><h1>解牌记录</h1><button class=outline onclick="download()" ${historyList.length?'':'disabled'}>导出记录</button></div><p class=muted>${storageOK?'仅存于当前浏览器，清理浏览数据前请导出。':'浏览器存储不可用。'}</p>`+(historyList.map(({id,s,q,draw,note},i)=>`<div class=box><small>${new Date(id).toLocaleString()} · ${spreads[s][0]}</small><h3 style="overflow-wrap:anywhere">${esc(q)||'未填写问题'}</h3><p>${draw.map(d=>cards[d.n].t+(d.r?'逆':'顺')).join(' → ')}</p><p>${esc(note)}</p>${reviewInfo(historyList[i])}<div class=row><button class=outline onclick="reopen(${i})">查看解读</button><button class=red onclick="removeItem(${i})">删除</button></div></div>`).join('')||'<section class=box>还没有记录。解读后点击「保存记录」，就可以在这里回看。<p><button class=outline onclick="go(0)">去起牌</button></p></section>')}
+main.innerHTML=`<div class=row><h1>解牌记录</h1><button class=outline onclick="download()" ${historyList.length?'':'disabled'}>导出记录</button></div><p class=muted>${storageOK?'仅存于当前浏览器，清理浏览数据前请导出。':'浏览器存储不可用。'}</p>`+(historyList.length?historyTools():'')+(historyList.map(({id,s,q,draw,note},i)=>`<div class=box data-record="${i}"><small>${new Date(id).toLocaleString()} · ${spreads[s][0]}</small><h3 style="overflow-wrap:anywhere">${esc(q)||'未填写问题'}</h3><p>${draw.map(d=>cards[d.n].t+(d.r?'逆':'顺')).join(' → ')}</p><p>${esc(note)}</p>${reviewInfo(historyList[i])}<div class=row><button class=outline onclick="reopen(${i})">查看解读</button><button class=outline onclick="editReview(${i})">写复盘</button><button class=red onclick="removeItem(${i})">删除</button></div></div>`).join('')||'<section class=box>还没有记录。解读后点击「保存记录」，就可以在这里回看。<p><button class=outline onclick="go(0)">去起牌</button></p></section>')}
 function reopen(i){contextData={...historyList[i].contextData};round=null;({s,q,draw,note,id,intent=-1,gua="",questionStem=null,castOnline=false,coins=["",""]}=historyList[i]);coins=[...coins];stage=3;guided=false;quiet=false;done=true;go(0)}
 function removeItem(i){modal('删除这条记录？',`<p>删除后无法恢复。</p><button class=outline onclick="if(persist(historyList.filter((_,j)=>j!==${i}))){dlg.close();records()}else this.textContent='删除失败'">确认删除</button>`)}
-function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([historyList.map(x=>[new Date(x.id).toLocaleString(),spreads[x.s][0],x.q,contextLines(x.contextData||{},x.s),x.contextData?.outcome,...x.draw.map((d,i)=>spreads[x.s][i+1]+' '+cards[d.n].t+(d.r?'逆':'顺')+'位'),x.gua||'',...(x.coins||[]),x.note].filter(Boolean).join('\n')).join('\n\n')],{type:'text/plain'}));a.download='参述牌记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([historyList.map(x=>[new Date(x.id).toLocaleString(),spreads[x.s][0],x.q,contextLines(x.contextData||{},x.s),x.contextData?.outcome,...(x.contextData?.follow||[]).flat(),...x.draw.map((d,i)=>spreads[x.s][i+1]+' '+cards[d.n].t+(d.r?'逆':'顺')+'位'),x.gua||'',...(x.coins||[]),x.note].filter(Boolean).join('\n')).join('\n\n')],{type:'text/plain'}));a.download='参述牌记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function findIndexCard(t){document.querySelectorAll('.indexCard').forEach(x=>x.hidden=!(x.dataset.key+bookKeywords(lib,Number(x.dataset.index))).includes(t.trim()))}
 function library(){
 main.innerHTML=`<h1>牌典</h1><div class=tabs>${['单牌 50','牌间组合 31'].map((t,i)=>`<button class="${i===lib?'on':''}" onclick="lib=${i};library()">${t}</button>`).join('')}<button onclick="practice()">组合练习</button><button onclick="guide()">玩法与卦象</button></div>`+(`<input placeholder="搜索牌号、牌名、分类或原文" oninput="findIndexCard(this.value)"><div class="indexCards">${[cards,rels][lib].map((c,i)=>`<article class="indexCard" data-index="${i}" data-key="${c.n}${c.t}${c.g}${lib?relGroup(i)+members(c).map(n=>cards[n].t).join(''):family(i)}"><h3>${c.n} · ${c.t}</h3>${lib?relImages(c,[])+relationSides(i,null,false):compareCard(i,null,false)}<button onclick="detail(${lib},${i})">查看完整原文与解读</button></article>`).join('')}</div>`)}
