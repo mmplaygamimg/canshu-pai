@@ -421,6 +421,138 @@ header .brand span{font-size:22px}
 main .academy .shortLessons{grid-template-columns:1fr}
 main .result .verdict{padding:17px}
 }
+
+/* 辅助层与首屏布局 */
+.brandNote,main .muted,main .tip,main .caseNote,.result .verdict>small,.result .verdict summary,.academy #counter{font:400 13px/1.5 var(--sans);letter-spacing:0;color:var(--quiet)}
+.journey .fastAsk p.askHint,.fastAsk .roles,.fastAsk .howAsk p,.fastAsk .backAsk p{font:400 13px/1.5 var(--sans)}
+main .fastAsk .howAsk summary,main .fastAsk .contextForm summary,.fastAsk .row label,.fastAsk .row button.outline,.fastAsk .backAsk button,.fastAsk .backAsk summary{font-size:13px;padding:6px 0}
+.fastAsk .contextForm label,.fastAsk .contextForm small,.fastAsk .spreadLine button{font-size:13px}
+main.home:has(.result){padding-top:12px}
+.home:has(.result)>.center .title{font-size:19px;padding:2px 8px;line-height:1.35;letter-spacing:1px}
+.home:has(.result)>.muted{margin:3px auto 0;max-width:640px}
+main .result{margin-top:12px}
+.result .actualDraw{gap:7px}
+.result .actualDraw article{padding:6px;width:min(145px,30%);border-radius:7px}
+.result .actualDraw .peek{margin:0 auto 3px}
+.result .actualDraw .art{width:min(92%,92px);margin:5px auto}
+.result .actualDraw strong{font:600 15px/1.4 var(--sans)}
+.result .actualDraw em{display:inline-block;margin:0 auto;vertical-align:1px;font-size:12px;padding:2px 4px}
+.actualDraw small,.actualDraw .planName{font:400 12px/1.4 var(--sans);display:block}
+main .result .verdict{margin:12px auto;padding:16px 19px}
+.result .verdict h2{margin:4px 0 8px;font-size:23px;line-height:1.32}
+.result .verdict p{font-size:14px;line-height:1.62;margin:7px 0}
+.result .verdict .caseNote{padding:0;background:none;font-size:12px;line-height:1.5}
+.result .verdict .nextAction{padding:10px 12px;margin:10px 0;font-size:15px;line-height:1.5}
+.nextAction b{display:inline;margin-right:6px}
+.result .verdict summary{cursor:pointer;padding:8px 0;color:#365c50}
+.result .verdict .tabs{margin:6px 0;display:flex;gap:2px 12px;justify-content:start}
+.result .verdict .tabs button{font-size:13px;min-height:34px;padding:0;border:0;color:#24594d}
+.result .verdict>small{font-size:12px}
+.result .verdict details{border-top:1px solid #dfe1d7}
+.comparePaths summary b{color:#163f35;margin-right:10px;font-size:14px}
+.result .verdict .comparePaths summary{font-size:13px}
+.academy .tutorial p,.academy .tutorial span,.academy .shortLessons small,.academy .modules button.box{font:400 13px/1.5 var(--sans)}
+.academy .shortLessons button{padding:10px 0;min-height:44px}
+@media(max-width:720px){
+ header{height:86px;padding-top:7px}
+ header>nav{top:45px;height:41px}
+ header>nav button{font-size:14px}
+ header #help{font-size:12px}
+ .front{height:clamp(88px,14svh,116px)}
+ .front h1{font-size:clamp(25px,7.6vw,32px)}
+ .folioIndex{margin:0}
+ .folioIndex span,.folioIndex button.expert{font-size:13px}
+ .folioIndex button.expert{padding:10px 0 10px 12px}
+ .journey .topics{padding:3px;margin:0 0 3px}
+ .journey .topics button{font-size:14px;line-height:36px}
+ .journey .options button{padding:7px 0;min-height:clamp(43px,6.25svh,52px)}
+ .journey .options button b{font-size:16px}
+ .journey .options button .arrow{font-size:20px}
+ .brandNote{margin:14px 0 0;font-size:12px}
+ main.home:has(.fastAsk){padding-top:6px}
+ .journey .askTitle h1{font-size:22px}
+ .fastAsk .askTitle .print{height:32px}
+ .fastAsk p.askHint{margin:3px 0 10px}
+ main .fastAsk textarea{padding:11px 12px;font-size:16px;line-height:1.45;margin:0}
+ .fastAsk .spreadLine{margin-top:8px;padding-top:8px}
+ .fastAsk .entryActions{margin-top:13px}
+ .fastAsk .backAsk{margin-top:5px}
+ .fastAsk .contextForm input,.fastAsk .contextForm select{padding:6px}
+ main:not(.home){padding-top:15px}
+ main:not(.home) h1{font-size:24px}
+ main>.tabs,.academy>.lessons{margin:10px 0 12px;padding:3px 0}
+ main>.tabs button,.academy>.lessons button{padding:7px 0;font-size:13px}
+ .academy .tutorial{padding:14px}
+ .academy .tutorial h2{margin:5px 0}
+ main .academy .shortLessons{margin:10px 0 18px}
+ .academy .shortLessons span{font-size:16px}
+ .home:has(.result)>.center .title{font-size:17px}
+ main.home:has(.result){padding-top:8px}
+ .home:has(.result)>.muted{font-size:13px;margin-top:1px}
+ main .result{margin-top:8px}
+ .result .actualDraw{gap:4px}
+ .result .actualDraw article{width:calc((100% - 8px)/3);padding:5px 2px}
+ .result .actualDraw article:only-child{width:146px}
+ .result .actualDraw .art{width:min(90%,clamp(64px,10svh,86px));margin:4px auto}
+ .result .actualDraw article:only-child .art{width:clamp(75px,12svh,102px)}
+ .result .actualDraw strong{font-size:14px}
+ .result .actualDraw:has(article:nth-child(4)) article{width:calc((100% - 12px)/4)}
+ .result .actualDraw:has(article:nth-child(5)):not(:has(article:nth-child(7))) article{width:calc((100% - 8px)/3)}
+ .result .actualDraw:has(article:nth-child(4)) .art{width:clamp(44px,6.5svh,62px)}
+ .result .actualDraw:has(article:nth-child(4)) small{font-size:12px}
+ .result .actualDraw:has(article:nth-child(4)) strong{font-size:13px}
+ .result .actualDraw .planName{display:none}
+ main .result .verdict{padding:12px 14px;margin-top:9px}
+ .result .verdict h2{font-size:20px}
+ .result .verdict .tabs{gap:0 9px}
+ .result .verdict .tabs button{font-size:12px}
+}
+@media(max-width:720px){.actualDraw:has(article:nth-child(4)) .positionNumber{display:none}}
+main .academy .shortLessons button{height:auto;min-height:44px;padding:8px 0;line-height:1.35}
+main .academy .shortLessons button span{line-height:1.35}
+.result .actualDraw:has(article:nth-child(5)):not(:has(article:nth-child(6))) article{width:calc((100% - 28px)/5)}
+@media(max-width:720px){
+ .result .actualDraw:has(article:nth-child(5)):not(:has(article:nth-child(6))) article{width:calc((100% - 16px)/5);padding-inline:0}
+ .result .actualDraw:has(article:nth-child(5)):not(:has(article:nth-child(6))) strong{display:flex;flex-direction:column;gap:2px}
+ .result .actualDraw:has(article:nth-child(5)):not(:has(article:nth-child(6))) .art{width:min(88%,58px)}
+ .result .actualDraw:has(article:nth-child(5)):not(:has(article:nth-child(6))) .peek{display:flex;flex-direction:column;align-items:center}
+ .result .actualDraw:has(article:nth-child(5)):not(:has(article:nth-child(6))) .peek small{font-size:12px}
+ main .academy .shortLessons{grid-template-columns:1fr 1fr;gap:0 16px}
+ main .academy .shortLessons button{min-height:52px;flex-direction:column;align-items:flex-start;gap:2px}
+ .shortLessons button small{font-size:12px}
+ .academy .shortLessons button span{font-size:15px}
+}
+@media(max-width:720px) and (max-height:640px){
+ .front{height:72px}
+ .front>div{top:23%}
+ .front h1{font-size:23px}
+ .journey .options button{min-height:40px;padding:4px 0}
+ .journey .topics button{line-height:34px}
+ .folioIndex button.expert{padding-block:8px}
+ .result .actualDraw .art{width:55px}
+ .result .verdict p{line-height:1.5}
+ .result .verdict .nextAction{font-size:14px;margin:6px 0;padding:7px}
+ .result .verdict h2{font-size:18px}
+ main .result .verdict{padding:10px}
+}
+@media(max-width:720px){
+ .result .actualDraw:has(article:nth-child(5)):not(:has(article:nth-child(6))) article{display:flex;flex-direction:column}
+ .result .actualDraw:has(article:nth-child(5)):not(:has(article:nth-child(6))) strong{margin-top:auto}
+}
+@media(max-width:720px) and (max-height:640px){
+ .journey .folioIndex{margin:0}
+ .journey .front{height:44px}
+ .journey .front>div{top:12%}
+ .journey .front h1{font-size:21px}
+ .home:has(.result)>.center{margin:0}.home:has(.result)>.center .title{font-size:14px;padding:0}.home:has(.result)>.center .line{display:none}
+ .home:has(.result)>.muted{font-size:14px;font-weight:600}
+ .home:has(.result) .verdict>small:first-child{display:none}.result .actualDraw:has(article:nth-child(5)):not(:has(article:nth-child(6))) .peek .art{width:42px}
+ main .academy .tutorial p,.academy .tutorial .print{display:none}
+ main .academy .tutorial{padding:9px 10px}
+ main .academy .tutorial h2{margin:2px 0}
+ main .academy .tutorial button{margin-top:4px;padding-block:6px}
+}
+@media(max-width:720px) and (max-height:640px){main .academy>.lessons{margin:4px 0}main .academy .shortLessons{margin-top:4px}}
 </style>
 <svg id="paper"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 <header><button class="brand" onclick="go(0)"><img class="brandMark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIj4KIDxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQ3IiBmaWxsPSIjZmFmNGUzIiBzdHJva2U9IiMxYTQ5NDAiIHN0cm9rZS13aWR0aD0iNCIvPgogPGNsaXBQYXRoIGlkPSJzZWFsIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NCIvPjwvY2xpcFBhdGg+CiA8ZyBjbGlwLXBhdGg9InVybCgjc2VhbCkiPgogIDxjaXJjbGUgY3g9IjYyIiBjeT0iMjgiIHI9IjEyIiBmaWxsPSIjYmM0YjMyIi8+CiAgPHBhdGggZD0iTTMgNjMgMzQgMjVsMjUgMzEgMTctMTYgMjMgMjV2MzBIM1oiIGZpbGw9IiM3ZDliODciLz4KICA8cGF0aCBkPSJNMCA1OXExNy0xMiAzNC0zNGwtOSAyMyAxMC04IDE2IDIycTE4LTEwIDI5LTI0bDIxIDIwdjQzSDBaIiBmaWxsPSIjMTk0ODNmIi8+CiAgPHBhdGggZD0iTTMgNTdRMjkgNTUgNTAgNzAgNzEgNTUgOTcgNTdNMTAgNjhxMTggMCAzMyA5bTE0IDBxMTUtOSAzMy05IiBzdHJva2U9IiNmYWY0ZTMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTM3IDg1aDI2IiBzdHJva2U9IiNkOWFkNmQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiA8L2c+Cjwvc3ZnPgo=" alt=""><span>参述<small>参一象，述万物。</small></span></button><nav></nav><button id="help" onclick="guide()">使用指南</button></header><main></main><dialog></dialog>
@@ -985,7 +1117,7 @@ function changeCount(){
  showSample()
 }
 function actualDraw(v){
- return '<div class="actualDraw">'+draw.map(({n,r},i)=>`<article><small>${pad(i+1)} · ${v[i]}</small>${optionTag(i)}<button class="peek" aria-label="放大查看${cards[n].t}的爻线" onclick="framePeek(${n},${r})">${art(n,r)}${readFrame(n).includes('?')?'<small>补录爻线</small>':''}</button><strong>${cards[n].t} <em>${directionText(r)}</em></strong></article>`).join('')+'</div>'
+ return '<div class="actualDraw">'+draw.map(({n,r},i)=>`<article><small><span class="positionNumber">${pad(i+1)} · </span>${v[i]}</small>${optionTag(i)}<button class="peek" aria-label="放大查看${cards[n].t}的爻线" onclick="framePeek(${n},${r})">${art(n,r)}${readFrame(n).includes('?')?'<small>补录爻线</small>':''}</button><strong>${cards[n].t} <em>${directionText(r)}</em></strong></article>`).join('')+'</div>'
 }
 
 // 每条边转到牌底后的左右顺序。下、右（顺时针）、上（倒转）、左（逆时针）。
@@ -3710,9 +3842,9 @@ function decisionRead(){
  const heading=pressure(3)===pressure(4)?(pressure(1)===pressure(2)?'先比较两条路各自的代价':'先验证较容易启动的'+(pressure(1)?b:a)):'先考察'+(pressure(3)?b:a)+'的可行性'
  const plan=paths.map(([name,i,j])=>{
  const turn=pressure(i)?pressure(j)?'过程中已经出现阻力，结果位也提醒你保留退路。':'启动时的困难更值得先处理，后续才有转圜空间。':pressure(j)?'开头容易推进，后续能否维持才是关键。':'过程和结果都有可用的条件，适合先小范围验证。'
- return '<div class="insight"><strong>'+(i===1?'A':'B')+' · '+esc(name)+'</strong><p>'+keyAt(i)+' → '+keyAt(j)+'。'+turn+'</p><p>'+actAt(i)+'。到下一阶段，再看能否做到「'+actAt(j)+'」。</p></div>'
+ return '<details class="comparePaths"><summary><b>'+esc(name)+'</b>'+keyAt(i)+' → '+keyAt(j)+'</summary><p>'+turn+'</p><p>'+actAt(i)+'。到下一阶段，再看能否做到「'+actAt(j)+'」。</p></details>' 
  }).join('')
- return '<h2>'+esc(heading)+'</h2><p>当前的「'+keyAt(0)+'」是两个方案共同的起点。'+actAt(0)+'。</p>'+plan+'<p><b>放在一起比较</b>　'+(priorities[contextData.goal]||'假设两边都要多花一个月，哪种过程仍能接受？再看哪个结果值得付出这段时间。')+'</p><small>比较依据是过程和结果两处牌意中的阻力，无法据此给出成功概率。</small>'
+ return '<h2>'+esc(heading)+'</h2><p>当前的「'+keyAt(0)+'」是两个方案共同的起点。'+actAt(0)+'。</p>'+plan+'<p class="nextAction"><b>比较</b> '+(priorities[contextData.goal]||'假设两边都要多花一个月，哪种过程仍能接受？再看哪个结果值得付出这段时间。')+'</p><small>比较依据是过程和结果两处牌意中的阻力，无法据此给出成功概率。</small>'
 }
 function quickRead(){
  const t=readingTheme(),k=anchorIndex(),j=concernIndex(),c=contextData
@@ -3737,10 +3869,12 @@ function quickRead(){
  }
  const hit=combinations(draw)[0]
  const reason=hit?'<p><b>'+hit.c.t+' · '+directionText(hit.r)+'</b>　'+pairNotes[hit.i][hit.r]+'。</p>':''
- return '<section class="box verdict"><small>本次解读</small>'+(s===4?decisionRead():'<h2>'+esc(title)+'</h2><p>'+esc(body)+'</p>')+(info?'<p class="caseNote">'+esc(info)+'</p>':'')+reason+
- (status?'<p><b>结合目前的状态</b>　'+status+'</p>':'')+
- (c.fact?'<p>把「'+esc(c.fact)+'」作为约束。如果这条条件不能改变，先排除需要打破它才能成立的做法。</p>':'')+
- (s!==4?'<p class="nextAction"><b>下一步</b> '+(priorities[c.goal]||themeStep())+'</p>':'')+
+ return '<section class="box verdict"><small>本次解读</small>'+(s===4?decisionRead():'<h2>'+esc(title)+'</h2><p>'+esc(body)+'</p>') + 
+  (s!==4?'<p class="nextAction"><b>下一步</b> '+(priorities[c.goal]||themeStep())+'</p>':'')+
+ (info?'<p class="caseNote">'+esc(info)+'</p>':'')+
+ (reason||status||c.fact?'<details><summary>结合牌面与背景看原因</summary>'+reason+
+ (status?'<p>'+status+'</p>':'')+
+ (c.fact?'<p>把「'+esc(c.fact)+'」作为约束。如果这条条件不能改变，先排除需要打破它才能成立的做法。</p>':'')+'</details>':'')+
  '<div class="tabs">'+jumpBook('originals','手册原文')+(elementLinks().length?jumpBook('relations','五行关系'):draw.some(d=>d.n>=33&&d.n<=44)?jumpBook('relations','阶段提示'):'')+jumpBook('analysis','逐张分析')+jumpBook('further','继续追问')+jumpBook('review','保存与复盘')+'</div><small>由本地规则整理，供学习参考。</small></section>'
 }
 function jointRead(){
